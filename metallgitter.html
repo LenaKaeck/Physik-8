@@ -186,8 +186,23 @@
       atoms.push({
         ex: CX0 + i * DX, ey: CY0 + j * DY, x: 0, y: 0,
         p1: rnd(0, 6.28), p2: rnd(0, 6.28), f1: rnd(9, 15), f2: rnd(9, 15),
-        th: rnd(0, 6.28)
+        th: 0, jx: rnd(-6, 6), jy: rnd(-6, 6)
       });
+    }
+    // Elektron-Platz im Kunststoff: Richtung mit dem meisten Abstand zu den Nachbarn
+    for (var k = 0; k < atoms.length; k++) {
+      var best = 0, bd = -1;
+      for (var q = 0; q < 12; q++) {
+        var ang = q * Math.PI / 6 + rnd(-0.2, 0.2);
+        var px = atoms[k].ex + atoms[k].jx + Math.cos(ang) * 27, py = atoms[k].ey + atoms[k].jy + Math.sin(ang) * 27, m = 1e9;
+        for (var o = 0; o < atoms.length; o++) {
+          if (o === k) continue;
+          var d = Math.hypot(px - atoms[o].ex - atoms[o].jx, py - atoms[o].ey - atoms[o].jy);
+          if (d < m) m = d;
+        }
+        if (m > bd + rnd(0, 3)) { bd = m; best = ang; }
+      }
+      atoms[k].th = best;
     }
   }
 
@@ -238,8 +253,8 @@
         a.x = a.ex + amp * Math.sin(t * a.f1 * fr + a.p1);
         a.y = a.ey + amp * Math.sin(t * a.f2 * fr + a.p2);
       } else {
-        a.x = a.ex + 1.2 * Math.sin(t * a.f1 + a.p1);
-        a.y = a.ey + 1.2 * Math.sin(t * a.f2 + a.p2);
+        a.x = a.ex + a.jx + 1.2 * Math.sin(t * a.f1 + a.p1);
+        a.y = a.ey + a.jy + 1.2 * Math.sin(t * a.f2 + a.p2);
       }
     }
   }
@@ -291,7 +306,7 @@
     var sh = shift * 5;   // höchstens minimal nach rechts
     for (var k = 0; k < bound.length; k++) {
       var a = atoms[k], b = bound[k];
-      var base = a.th, r = 25;
+      var base = a.th, r = 27;
       b.x = a.x + Math.cos(base) * r + sh + 3 * Math.sin(t * 23 + a.p1 * 3);
       b.y = a.y + Math.sin(base) * r + 3 * Math.sin(t * 27 + a.p2 * 3);
     }
@@ -356,7 +371,10 @@
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('+', a.x, a.y + 1);
       } else {
-        circle(a.x, a.y, R_ATOM, '#9ca3af', '#6b7280', 2);
+        circle(a.x, a.y, R_ATOM, '#DC2626', '#9b1c1c', 2);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+', a.x, a.y + 1);
       }
     }
 
@@ -374,7 +392,10 @@
       for (i = 0; i < bound.length; i++) {
         e = bound[i];
         if (follow && i === followIdx) { fp = e; continue; }
-        circle(e.x, e.y, 6, '#2563EB', '#1b4bb0', 1.5);
+        circle(e.x, e.y, R_EL, '#2563EB', '#1b4bb0', 1.5);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('−', e.x, e.y + 0.5);
       }
     }
 
@@ -388,10 +409,10 @@
         ctx.strokeStyle = 'rgba(217,119,6,' + (0.9 * al).toFixed(3) + ')';
         ctx.lineWidth = 2 + 4 * al; ctx.stroke();
       }
-      var r = metal ? 11 : 9;
+      var r = 11;
       circle(fp.x, fp.y, r, '#FACC15', '#92400e', 3);
       ctx.fillStyle = '#92400e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      if (metal) { ctx.font = 'bold 18px sans-serif'; ctx.fillText('−', fp.x, fp.y + 0.5); }
+      ctx.font = 'bold 18px sans-serif'; ctx.fillText('−', fp.x, fp.y + 0.5);
     }
 
     // geladene Enden
@@ -420,14 +441,14 @@
   var TEXT = {
     metOff: 'Die Atomrümpfe bleiben an ihrem Platz. Die freien Elektronen flitzen kreuz und quer durch das Gitter, aber insgesamt in keine bestimmte Richtung.',
     metOn: 'Das linke Ende stößt die Elektronen ab, das rechte zieht sie an. Deshalb bewegen sie sich insgesamt von links nach rechts: Es fließt Strom.',
-    kunst: 'Im Kunststoff sind alle Elektronen fest an ihre Teilchen gebunden. Auch wenn die Enden geladen sind, können sie nicht wandern: Es fließt kein Strom. Kunststoff ist ein Isolator.'
+    kunst: 'Im Kunststoff ist jedes Elektron fest an sein Atom gebunden. Auch wenn die Enden geladen sind, kann es nicht wandern: Es fließt kein Strom. Kunststoff ist ein Isolator.'
   };
   var LEG_METAL =
     '<div class="item"><span class="dot atom">+</span>Atomrumpf (positiv geladen)</div>' +
     '<div class="item"><span class="dot el">−</span>freies Elektron (negativ geladen)</div>';
   var LEG_KUNST =
-    '<div class="item"><span class="dot teil"></span>Teilchen des Kunststoffs</div>' +
-    '<div class="item"><span class="dot bel"></span>gebundenes Elektron</div>';
+    '<div class="item"><span class="dot atom">+</span>Atomrumpf (positiv geladen)</div>' +
+    '<div class="item"><span class="dot el">−</span>gebundenes Elektron (negativ geladen)</div>';
 
   function setSw(btn, on) {
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
