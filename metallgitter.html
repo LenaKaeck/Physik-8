@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Metallgitter – Wie leitet ein Draht?</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --ink: #1c2733;
+    --head: #1f3a5f;
+    --accent: #e0a100;
+    --btn: #1f5fa8;
+    --btn-dark: #174a86;
+    --pos: #DC2626;
+    --neg: #2563EB;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px 24px; }
+  header { padding: 16px 0 10px; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.15; color: var(--head); }
+
+  .stage { display: flex; gap: 12px; align-items: stretch; margin-top: 6px; }
+  .canvaswrap {
+    flex: 1 1 auto; min-width: 0;
+    background: #fff; border: 2px solid #cfd6df; border-radius: 12px; overflow: hidden;
+  }
+  canvas { display: block; width: 100%; touch-action: manipulation; }
+
+  .thermo {
+    flex: 0 0 104px;
+    background: #fff; border: 2px solid #cfd6df; border-radius: 12px;
+    padding: 10px 6px; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .thermo .t-title { font-size: 16px; font-weight: 700; color: var(--head); }
+  .tube {
+    position: relative; flex: 1 1 auto; width: 26px; min-height: 120px; margin: 8px 0 0;
+    background: #e5e9ef; border: 2px solid #7d8897; border-bottom: 0;
+    border-radius: 13px 13px 0 0; overflow: hidden;
+  }
+  .tube .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 8%; background: #2563EB; }
+  .bulb {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid #7d8897; background: #2563EB; margin-top: -2px;
+  }
+  .t-note { font-size: 16px; line-height: 1.25; font-weight: 700; color: var(--pos); min-height: 40px; margin-top: 6px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0 8px; }
+  .seg { display: inline-flex; border: 2px solid var(--btn); border-radius: 10px; overflow: hidden; }
+  button {
+    font: inherit; font-weight: 600; font-size: 18px;
+    min-height: 48px; padding: 8px 20px;
+    border: 0; border-radius: 10px;
+    background: var(--btn); color: #fff;
+    cursor: pointer; touch-action: manipulation;
+  }
+  button:active { background: var(--btn-dark); }
+  button.zweit { background: #fff; color: var(--btn); border: 2px solid var(--btn); }
+  button.zweit:active { background: #e6eefa; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .seg button { border-radius: 0; background: #fff; color: var(--btn); }
+  .seg button[aria-pressed="true"] { background: var(--btn); color: #fff; }
+  button.sw { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border: 2px solid #7d8897; }
+  button.sw .state {
+    display: inline-block; min-width: 46px; padding: 2px 8px; border-radius: 12px; font-size: 16px;
+    background: #d5dbe3; color: #33404e; text-align: center;
+  }
+  button.sw[aria-pressed="true"] { border-color: var(--btn); background: #e6eefa; }
+  button.sw[aria-pressed="true"] .state { background: var(--btn); color: #fff; }
+
+  .info { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; margin-top: 8px; }
+  .status {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 2px solid #cfd6df; border-radius: 12px; padding: 8px 18px;
+    font-size: 26px; font-weight: 700; color: var(--head);
+  }
+  .badge { min-width: 96px; text-align: center; padding: 4px 16px; border-radius: 10px; font-size: 30px; font-weight: 800; }
+  .badge.nein { background: #e5e7eb; color: #374151; }
+  .badge.ja { background: #dcfce7; color: #166534; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center;
+    background: #fff; border: 2px solid #cfd6df; border-radius: 12px; padding: 8px 18px;
+    flex: 1 1 420px;
+  }
+  .legend .item { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+  .dot { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 800; flex: none; }
+  .dot.atom { width: 34px; height: 34px; background: var(--pos); font-size: 24px; line-height: 1; border: 2px solid #9b1c1c; }
+  .dot.el { width: 22px; height: 22px; background: var(--neg); font-size: 18px; line-height: 1; border: 2px solid #1b4bb0; }
+  .dot.teil { width: 34px; height: 34px; background: #9ca3af; border: 2px solid #6b7280; }
+  .dot.bel { width: 14px; height: 14px; background: var(--neg); border: 2px solid #1b4bb0; }
+
+  .erklaer {
+    margin-top: 10px; background: #fff6d6; border-left: 8px solid var(--accent);
+    border-radius: 6px; padding: 14px 18px; font-size: 22px; line-height: 1.4; font-weight: 600;
+  }
+  .merke-box {
+    margin-top: 10px; background: #e6f4ea; border-left: 8px solid #2e7d32;
+    border-radius: 6px; padding: 14px 18px; font-size: 22px; font-weight: 700; color: #14532d;
+  }
+  .merke-box[hidden] { display: none; }
+  footer { margin-top: 18px; font-size: 14px; color: #5b6775; }
+
+  @media (max-width: 700px) {
+    h1 { font-size: 26px; }
+    .thermo { flex-basis: 84px; }
+    .erklaer, .merke-box { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Metallgitter – Wie leitet ein Draht?</h1></header>
+
+  <div class="stage">
+    <div class="canvaswrap"><canvas id="cv" aria-label="Ausschnitt aus dem Inneren eines Drahts"></canvas></div>
+    <div class="thermo" id="thermo">
+      <div class="t-title">Temperatur</div>
+      <div class="tube"><div class="fill" id="tfill"></div></div>
+      <div class="bulb" id="tbulb"></div>
+      <div class="t-note" id="tnote"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Material">
+      <button id="bMetall" aria-pressed="true">Metall (Kupfer)</button>
+      <button id="bKunst" aria-pressed="false">Kunststoff</button>
+    </div>
+    <button class="sw" id="bLaden" role="switch" aria-pressed="false">Enden laden <span class="state">aus</span></button>
+    <button class="sw" id="bFolgen" role="switch" aria-pressed="false">Ein Elektron verfolgen <span class="state">aus</span></button>
+    <button class="zweit" id="bPause">Pause</button>
+    <button class="zweit" id="bReset">Zurücksetzen</button>
+  </div>
+
+  <div class="info">
+    <div class="status">Fließt Strom? <span class="badge nein" id="badge" aria-live="polite">nein</span></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="erklaer" id="erklaer"></div>
+
+  <div style="margin-top:10px">
+    <button class="zweit" id="bMerke" aria-expanded="false">Merke anzeigen</button>
+  </div>
+  <div class="merke-box" id="merke" hidden>Elektrischer Strom in Metallen ist die gerichtete Bewegung freier Elektronen.</div>
+
+  <footer>Simulation Metallgitter – Physik 8</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Geometrie (logische Koordinaten 1000 x 420) ----------
+  var LW = 1000, LH = 420;
+  var BX0 = 20, BX1 = 980, BY0 = 20, BY1 = 400;     // Drahtkörper
+  var STRIP = 64;                                   // Breite der geladenen Enden
+  var ROWS = 5, COLS = 12;
+  var DX = 69.5, DY = 74, CX0 = 500 - 5.5 * DX, CY0 = 210 - 2 * DY;
+  var R_ATOM = 18, R_EL = 9;
+  var SPEED = 170;      // Zickzack-Tempo (logische px/s)
+  var DRIFT = 60;       // Drift nach rechts (deutlich langsamer als das Zickzack)
+
+  // ---------- Zustand ----------
+  var metal = true, charged = false, follow = false, paused = false;
+  var t = 0, heat = 0, driftF = 0, endsA = 0, shift = 0;
+  var atoms = [], els = [], bound = [];
+  var followIdx = 0, trail = [];
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function buildAtoms() {
+    atoms = [];
+    for (var j = 0; j < ROWS; j++) for (var i = 0; i < COLS; i++) {
+      atoms.push({
+        ex: CX0 + i * DX, ey: CY0 + j * DY, x: 0, y: 0,
+        p1: rnd(0, 6.28), p2: rnd(0, 6.28), f1: rnd(9, 15), f2: rnd(9, 15),
+        th: rnd(0, 6.28)
+      });
+    }
+  }
+
+  function buildElectrons() {
+    els = []; bound = [];
+    var n = atoms.length;
+    for (var k = 0; k < n; k++) {
+      var x, y, ok, tries = 0;
+      do {
+        x = rnd(BX0 + 14, BX1 - 14); y = rnd(BY0 + 14, BY1 - 14); ok = true;
+        for (var a = 0; a < n; a++) {
+          var dx = x - atoms[a].ex, dy = y - atoms[a].ey;
+          if (dx * dx + dy * dy < Math.pow(R_ATOM + R_EL + 8, 2)) { ok = false; break; }
+        }
+      } while (!ok && ++tries < 200);
+      var ang = rnd(0, 6.28), sp = SPEED * rnd(0.8, 1.2);
+      els.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, sp: sp });
+      bound.push({ x: atoms[k].ex, y: atoms[k].ey });
+    }
+  }
+
+  function pickFollow() {
+    if (metal) {
+      // ein Elektron aus dem linken Drittel, damit man die Drift gut sieht
+      var best = [];
+      for (var i = 0; i < els.length; i++) if (els[i].x < 400) best.push(i);
+      followIdx = best.length ? best[Math.floor(Math.random() * best.length)] : 0;
+    } else {
+      followIdx = Math.floor(Math.random() * bound.length);
+    }
+    trail = [];
+  }
+
+  function resetAll() {
+    metal = true; charged = false; follow = false;
+    t = 0; heat = 0; driftF = 0; endsA = 0; shift = 0; trail = [];
+    buildAtoms(); updateAtoms(); buildElectrons();
+    if (paused) { paused = false; }
+    refreshUI();
+  }
+
+  // ---------- Physik ----------
+  function updateAtoms() {
+    var amp = 1.5 + 5.5 * heat, fr = 1 + 0.6 * heat;
+    for (var i = 0; i < atoms.length; i++) {
+      var a = atoms[i];
+      if (metal) {
+        a.x = a.ex + amp * Math.sin(t * a.f1 * fr + a.p1);
+        a.y = a.ey + amp * Math.sin(t * a.f2 * fr + a.p2);
+      } else {
+        a.x = a.ex + 1.2 * Math.sin(t * a.f1 + a.p1);
+        a.y = a.ey + 1.2 * Math.sin(t * a.f2 + a.p2);
+      }
+    }
+  }
+
+  function stepMetal(dt) {
+    var drift = DRIFT * driftF;
+    var xmin = charged ? BX0 + 2 : BX0 + R_EL, xmax = BX1 - R_EL;
+    var ymin = BY0 + R_EL, ymax = BY1 - R_EL;
+    var minD = R_ATOM + R_EL;
+    for (var k = 0; k < els.length; k++) {
+      var e = els[k];
+      e.x += (e.vx + drift) * dt;
+      e.y += e.vy * dt;
+      if (e.y < ymin) { e.y = ymin; e.vy = Math.abs(e.vy); }
+      if (e.y > ymax) { e.y = ymax; e.vy = -Math.abs(e.vy); }
+      if (e.x < xmin) { e.x = xmin; e.vx = Math.abs(e.vx); }
+      if (charged && e.x > BX1 - 8) {
+        // rechts im Ende verschwunden -> links kommt gleichzeitig ein Elektron herein
+        e.x = BX0 + 6; e.y = rnd(ymin, ymax);
+        var an = rnd(-1.2, 1.2); e.vx = Math.cos(an) * e.sp; e.vy = Math.sin(an) * e.sp;
+        if (k === followIdx) trail = [];
+      } else if (e.x > xmax && !charged) { e.x = xmax; e.vx = -Math.abs(e.vx); }
+      // Stöße mit den Atomrümpfen (nur die Nachbarn prüfen)
+      var ci = Math.round((e.x - CX0) / DX), cj = Math.round((e.y - CY0) / DY);
+      for (var j = cj - 1; j <= cj + 1; j++) {
+        if (j < 0 || j >= ROWS) continue;
+        for (var i = ci - 1; i <= ci + 1; i++) {
+          if (i < 0 || i >= COLS) continue;
+          var a = atoms[j * COLS + i];
+          var dx = e.x - a.x, dy = e.y - a.y, d2 = dx * dx + dy * dy;
+          if (d2 < minD * minD) {
+            var d = Math.sqrt(d2) || 0.001, nx = dx / d, ny = dy / d;
+            e.x = a.x + nx * minD; e.y = a.y + ny * minD;
+            var dot = e.vx * nx + e.vy * ny;
+            if (dot < 0) {
+              var vx = e.vx - 2 * dot * nx, vy = e.vy - 2 * dot * ny;
+              var rot = rnd(-0.35, 0.35), c = Math.cos(rot), s = Math.sin(rot);
+              var wx = vx * c - vy * s, wy = vx * s + vy * c;
+              var l = Math.sqrt(wx * wx + wy * wy) || 1;
+              e.vx = wx / l * e.sp; e.vy = wy / l * e.sp;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function stepBound() {
+    var sh = shift * 5;   // höchstens minimal nach rechts
+    for (var k = 0; k < bound.length; k++) {
+      var a = atoms[k], b = bound[k];
+      var base = a.th, r = 25;
+      b.x = a.x + Math.cos(base) * r + sh + 3 * Math.sin(t * 23 + a.p1 * 3);
+      b.y = a.y + Math.sin(base) * r + 3 * Math.sin(t * 27 + a.p2 * 3);
+    }
+  }
+
+  function step(dt) {
+    t += dt;
+    var target = (metal && charged) ? 1 : 0;
+    driftF += (target - driftF) * Math.min(1, dt * 1.8);
+    if (target === 0 && driftF < 0.005) driftF = 0;
+    endsA += ((charged ? 1 : 0) - endsA) * Math.min(1, dt * 4);
+    if (!charged && endsA < 0.005) endsA = 0;
+    var sT = (!metal && charged) ? 1 : 0;
+    shift += (sT - shift) * Math.min(1, dt * 3);
+    if (metal && charged) heat = Math.min(1, heat + dt / 45);
+    else heat = Math.max(0, heat - dt / 30);
+    updateAtoms();
+    if (metal) stepMetal(dt); else stepBound();
+    if (follow) {
+      var p = metal ? els[followIdx] : bound[followIdx];
+      trail.push({ x: p.x, y: p.y });
+      if (trail.length > 80) trail.shift();
+    }
+  }
+
+  // ---------- Zeichnen ----------
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var scale = 1;
+  function resize() {
+    var w = cv.parentNode.clientWidth;
+    var h = Math.round(w * LH / LW);
+    var dpr = window.devicePixelRatio || 1;
+    cv.style.height = h + 'px';
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    scale = cv.width / LW;
+  }
+
+  function circle(x, y, r, fill, stroke, lw) {
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+    ctx.fillStyle = fill; ctx.fill();
+    if (stroke) { ctx.lineWidth = lw || 2; ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+
+  function draw() {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, LW, LH);
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, LW, LH);
+
+    // Drahtkörper
+    ctx.beginPath();
+    ctx.rect(BX0, BY0, BX1 - BX0, BY1 - BY0);
+    ctx.fillStyle = metal ? '#fbe9d7' : '#eceff3'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = metal ? '#c2733a' : '#8a94a3'; ctx.stroke();
+
+    var i, a, e;
+    // Atomrümpfe bzw. Kunststoffteilchen
+    for (i = 0; i < atoms.length; i++) {
+      a = atoms[i];
+      if (metal) {
+        circle(a.x, a.y, R_ATOM, '#DC2626', '#9b1c1c', 2);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('+', a.x, a.y + 1);
+      } else {
+        circle(a.x, a.y, R_ATOM, '#9ca3af', '#6b7280', 2);
+      }
+    }
+
+    var fp = null;
+    if (metal) {
+      for (i = 0; i < els.length; i++) {
+        e = els[i];
+        if (follow && i === followIdx) { fp = e; continue; }
+        circle(e.x, e.y, R_EL, '#2563EB', '#1b4bb0', 1.5);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('−', e.x, e.y + 0.5);
+      }
+    } else {
+      for (i = 0; i < bound.length; i++) {
+        e = bound[i];
+        if (follow && i === followIdx) { fp = e; continue; }
+        circle(e.x, e.y, 6, '#2563EB', '#1b4bb0', 1.5);
+      }
+    }
+
+    // Spur + hervorgehobenes Elektron
+    if (follow && fp) {
+      var n = trail.length;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (i = 1; i < n; i++) {
+        var al = i / n;
+        ctx.beginPath(); ctx.moveTo(trail[i - 1].x, trail[i - 1].y); ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.strokeStyle = 'rgba(217,119,6,' + (0.9 * al).toFixed(3) + ')';
+        ctx.lineWidth = 2 + 4 * al; ctx.stroke();
+      }
+      var r = metal ? 11 : 9;
+      circle(fp.x, fp.y, r, '#FACC15', '#92400e', 3);
+      ctx.fillStyle = '#92400e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (metal) { ctx.font = 'bold 18px sans-serif'; ctx.fillText('−', fp.x, fp.y + 0.5); }
+    }
+
+    // geladene Enden
+    if (endsA > 0.01) {
+      ctx.globalAlpha = 0.92 * endsA;
+      ctx.fillStyle = '#2563EB'; ctx.fillRect(BX0, BY0, STRIP, BY1 - BY0);
+      ctx.fillStyle = '#DC2626'; ctx.fillRect(BX1 - STRIP, BY0, STRIP, BY1 - BY0);
+      ctx.globalAlpha = endsA;
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText('−', BX0 + STRIP / 2, BY0 + 34);
+      ctx.fillText('−', BX0 + STRIP / 2, BY1 - 34);
+      ctx.fillText('+', BX1 - STRIP / 2, BY0 + 34);
+      ctx.fillText('+', BX1 - STRIP / 2, BY1 - 34);
+      ctx.font = 'bold 24px sans-serif';
+      ctx.save(); ctx.translate(BX0 + STRIP / 2, 210); ctx.rotate(-Math.PI / 2);
+      ctx.fillText('links negativ geladen', 0, 1); ctx.restore();
+      ctx.save(); ctx.translate(BX1 - STRIP / 2, 210); ctx.rotate(-Math.PI / 2);
+      ctx.fillText('rechts positiv geladen', 0, 1); ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // ---------- Oberfläche ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var TEXT = {
+    metOff: 'Die Atomrümpfe bleiben an ihrem Platz. Die freien Elektronen flitzen kreuz und quer durch das Gitter, aber insgesamt in keine bestimmte Richtung.',
+    metOn: 'Das linke Ende stößt die Elektronen ab, das rechte zieht sie an. Deshalb bewegen sie sich insgesamt von links nach rechts: Es fließt Strom.',
+    kunst: 'Im Kunststoff sind alle Elektronen fest an ihre Teilchen gebunden. Auch wenn die Enden geladen sind, können sie nicht wandern: Es fließt kein Strom. Kunststoff ist ein Isolator.'
+  };
+  var LEG_METAL =
+    '<div class="item"><span class="dot atom">+</span>Atomrumpf (positiv geladen)</div>' +
+    '<div class="item"><span class="dot el">−</span>freies Elektron (negativ geladen)</div>';
+  var LEG_KUNST =
+    '<div class="item"><span class="dot teil"></span>Teilchen des Kunststoffs</div>' +
+    '<div class="item"><span class="dot bel"></span>gebundenes Elektron</div>';
+
+  function setSw(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('.state').textContent = on ? 'an' : 'aus';
+  }
+
+  function refreshUI() {
+    $('bMetall').setAttribute('aria-pressed', metal);
+    $('bKunst').setAttribute('aria-pressed', !metal);
+    setSw($('bLaden'), charged);
+    setSw($('bFolgen'), follow);
+    $('bPause').textContent = paused ? 'Weiter' : 'Pause';
+    var flows = metal && charged;
+    var b = $('badge'); b.textContent = flows ? 'ja' : 'nein'; b.className = 'badge ' + (flows ? 'ja' : 'nein');
+    $('erklaer').textContent = metal ? (charged ? TEXT.metOn : TEXT.metOff) : TEXT.kunst;
+    $('legend').innerHTML = metal ? LEG_METAL : LEG_KUNST;
+    if (!metal || true) { $('merke').hidden = $('bMerke').getAttribute('aria-expanded') !== 'true'; }
+  }
+
+  function refreshThermo() {
+    var h = heat;
+    $('tfill').style.height = (8 + 92 * h).toFixed(1) + '%';
+    var col = 'hsl(' + Math.round(220 - 220 * h) + ',85%,50%)';
+    $('tfill').style.background = col; $('tbulb').style.background = col;
+    $('tnote').textContent = h > 0.06 ? 'Der Draht wird warm.' : '';
+  }
+
+  function setMode(m) {
+    if (metal === m) return;
+    metal = m; trail = [];
+    if (follow) pickFollow();
+    updateAtoms(); if (!metal) stepBound();
+    refreshUI();
+  }
+
+  $('bMetall').onclick = function () { setMode(true); };
+  $('bKunst').onclick = function () { setMode(false); };
+  $('bLaden').onclick = function () { charged = !charged; refreshUI(); };
+  $('bFolgen').onclick = function () { follow = !follow; if (follow) pickFollow(); refreshUI(); };
+  $('bPause').onclick = function () { paused = !paused; refreshUI(); };
+  $('bReset').onclick = function () {
+    $('bMerke').setAttribute('aria-expanded', 'false'); $('bMerke').textContent = 'Merke anzeigen';
+    resetAll();
+  };
+  $('bMerke').onclick = function () {
+    var open = this.getAttribute('aria-expanded') !== 'true';
+    this.setAttribute('aria-expanded', open);
+    this.textContent = open ? 'Merke ausblenden' : 'Merke anzeigen';
+    $('merke').hidden = !open;
+  };
+
+  // ---------- Start ----------
+  buildAtoms(); updateAtoms(); buildElectrons(); stepBound();
+  refreshUI(); resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function () { setTimeout(resize, 200); });
+
+  var last = 0;
+  function frame(ts) {
+    var dt = last ? Math.min(0.033, (ts - last) / 1000) : 0.016;
+    last = ts;
+    if (!paused) step(dt);
+    refreshThermo();
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // für Selbsttests in der Konsole
+  window.__sim = { get: function () { return { metal: metal, charged: charged, els: els, bound: bound, atoms: atoms, driftF: driftF, heat: heat }; } };
+})();
+</script>
+</body>
+</html>
