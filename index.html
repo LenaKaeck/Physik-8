@@ -38,6 +38,10 @@
     border-radius:18px;padding:8px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .12s;
   }
   .card:hover{transform:translateY(-3px);}
+  .card.test{background:repeating-linear-gradient(45deg,#b3392f,#b3392f 6px,#9c2f27 6px,#9c2f27 12px);box-shadow:0 0 0 3px var(--coral),var(--shadow);}
+  .card.test .card-inner{background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,0.08),transparent 60%),#5c1f1b;}
+  .card.test .tag{background:var(--coral);}
+  .section-title.test{color:var(--coral);}
   .card:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
   .card-inner{
     background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,0.05),transparent 60%),var(--bg-1);
@@ -119,12 +123,12 @@
     </section>
 
     <section class="section">
-      <h2 class="section-title">Testvorbereitung</h2>
+      <h2 class="section-title test">Testvorbereitung</h2>
       <p class="hours">Elektrische Ladung und elektrischer Strom</p>
       <div class="grid">
-        <a class="card" href="testvorbereitung-elektrizitaet.html">
+        <a class="card test" href="testvorbereitung-elektrizitaet.html">
           <div class="card-inner">
-            <span class="tag">Lernseite · Probetest</span>
+            <span class="tag">Für den Test lernen</span>
             <h2>Fit für den Test: Elektrische Ladung und elektrischer Strom</h2>
             <p>Vier Kapitel mit Erklärungen und über 70 Aufgaben, Probetest mit Auswertung und Spickzettel zum Ausdrucken.</p>
             <span class="play">Lernen</span>
