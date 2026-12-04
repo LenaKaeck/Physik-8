@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit für den Test: Elektrische Ladung und elektrischer Strom</title>
+<style>
+  :root {
+    --bg: #eef1f5; --ink: #1c2733; --head: #1f3a5f; --accent: #e0a100;
+    --card: #ffffff; --edge: #cfd6df; --btn: #1f5fa8; --btn-dark: #174a86;
+    --pos: #DC2626; --neg: #2563EB; --ok: #15803d; --bad: #b91c1c;
+    --merk-bg: #fff6d6;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px; line-height: 1.5; -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 14px 70px; }
+  a { color: var(--btn); }
+  h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; color: var(--head); }
+  h2 { font-size: 26px; color: var(--head); margin: 28px 0 8px; line-height: 1.2; }
+  h3 { font-size: 21px; color: var(--head); margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .topbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0 4px; }
+  .topbar .sp { flex: 1; }
+  button, .btn {
+    font: inherit; font-weight: 600; font-size: 18px; min-height: 48px; padding: 8px 20px;
+    border: 0; border-radius: 10px; background: var(--btn); color: #fff; cursor: pointer;
+    touch-action: manipulation; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  }
+  button:active, .btn:active { background: var(--btn-dark); }
+  button.zweit, .btn.zweit { background: #fff; color: var(--btn); border: 2px solid var(--btn); }
+  button.zweit:active { background: #e6eefa; }
+  button:disabled { background: #9aa6b4; border-color: #9aa6b4; color: #fff; cursor: default; }
+  button:focus-visible, .chip:focus-visible, .slot:focus-visible, .seg:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .intro { background: #fff; border-radius: 12px; border: 2px solid var(--edge); padding: 6px 18px 10px; margin: 12px 0; }
+  .intro ol { margin: 6px 0 6px 0; padding-left: 22px; }
+  .intro li { margin: 4px 0; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 14px 0; }
+  .tile { display: block; background: #fff; border: 2px solid var(--edge); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--ink); min-height: 140px; position: relative; border-top: 8px solid var(--btn); }
+  .tile:hover { border-color: var(--btn); }
+  .tile .nr { font-weight: 700; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: #5b6878; }
+  .tile h3 { margin: 2px 0 4px; font-size: 22px; }
+  .tile p { margin: 2px 0 8px; font-size: 17px; color: #3b4755; }
+  .tile.t1 { border-top-color: #7c3aed; } .tile.t2 { border-top-color: var(--pos); }
+  .tile.t3 { border-top-color: var(--accent); } .tile.t4 { border-top-color: var(--neg); }
+  .tile.tt { border-top-color: #0f766e; } .tile.ts { border-top-color: #475569; }
+  .bar { height: 14px; background: #e3e7ed; border-radius: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ok); width: 0; }
+  .barlbl { font-size: 15px; color: #3b4755; margin-top: 3px; }
+  .home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+  .panel { background: #fff; border: 2px solid var(--btn); border-radius: 10px; padding: 12px 16px; margin: 8px 0; }
+
+  .merk { background: var(--merk-bg); border-left: 8px solid var(--accent); border-radius: 6px; padding: 10px 16px; margin: 14px 0; font-weight: 600; }
+  .merk::before { content: "Merke: "; color: #8a5a00; font-weight: 800; }
+  .lernen { background: #fff; border: 2px solid var(--edge); border-radius: 12px; padding: 4px 18px 14px; }
+  .lernen ul { padding-left: 22px; margin: 6px 0; } .lernen li { margin: 4px 0; }
+  .figs { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 10px 0; }
+  .figs figure { margin: 0; text-align: center; font-size: 16px; max-width: 100%; }
+  .figs figure svg { max-width: 100%; height: auto; background: #fafbfc; border: 1px solid var(--edge); border-radius: 8px; }
+  .figs figcaption { margin-top: 2px; color: #3b4755; }
+  table.daten { border-collapse: collapse; width: 100%; font-size: 17px; margin: 8px 0; display: block; overflow-x: auto; }
+  table.daten th, table.daten td { border: 1px solid var(--edge); padding: 6px 10px; text-align: left; }
+  table.daten th { background: #e9eef5; }
+  .eff { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+  .eff div { border: 2px solid var(--edge); border-radius: 10px; padding: 8px 12px; background: #fafbfc; }
+  .eff b { color: var(--head); }
+  .pos { color: var(--pos); font-weight: 700; } .neg { color: var(--neg); font-weight: 700; }
+
+  .task { background: var(--card); border: 2px solid var(--edge); border-radius: 12px; padding: 12px 16px 14px; margin: 16px 0; }
+  .task.ok { border-color: var(--ok); } .task.bad { border-color: var(--bad); }
+  .thead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 16px; }
+  .thead .nr { font-weight: 800; color: var(--head); }
+  .thead .typ { color: #4b5866; }
+  .thead .stat { margin-left: auto; font-weight: 700; }
+  .afb { font-size: 14px; font-weight: 700; padding: 1px 9px; border-radius: 10px; border: 1px solid; }
+  .afb1 { background: #e3f6e8; color: #166534; border-color: #86d19a; }
+  .afb2 { background: #fdf3c8; color: #854d0e; border-color: #e5c64a; }
+  .afb3 { background: #fde2e2; color: #991b1b; border-color: #ef9a9a; }
+  .frage { font-weight: 600; margin: 4px 0 8px; }
+  .fig { text-align: center; margin: 6px 0 10px; }
+  .fig svg { max-width: 100%; height: auto; background: #fafbfc; border: 1px solid var(--edge); border-radius: 8px; }
+  .fig .two { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .hint { font-size: 16px; color: #4b5866; margin: 4px 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .tippbox { background: #eaf2fd; border: 2px solid var(--btn); border-radius: 8px; padding: 8px 14px; margin-top: 10px; }
+  .fb { border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .fb.ok { background: #e3f6e8; border: 2px solid var(--ok); }
+  .fb.bad { background: #fde8e8; border: 2px solid var(--bad); }
+  .fb.neutral { background: #f1f4f8; border: 2px solid var(--edge); }
+  .fb div { margin: 4px 0; }
+
+  input.gap, select.gap { font: inherit; min-height: 44px; padding: 4px 8px; border: 2px solid #7d8897; border-radius: 8px; background: #fff; color: var(--ink); max-width: 100%; margin: 2px 2px; }
+  input.gap.ok, select.gap.ok { border-color: var(--ok); background: #e3f6e8; }
+  input.gap.bad, select.gap.bad { border-color: var(--bad); background: #fde8e8; }
+  .luecke { line-height: 2.3; }
+  textarea { width: 100%; font: inherit; border: 2px solid #7d8897; border-radius: 8px; padding: 8px 10px; min-height: 130px; resize: vertical; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--edge); border-radius: 10px; padding: 8px 12px; margin: 8px 0; min-height: 48px; cursor: pointer; background: #fff; }
+  .opt input { width: 24px; height: 24px; margin: 3px 0 0; flex: none; }
+  .opt .oc { flex: 1; }
+  .opt .oc svg { max-width: 100%; height: auto; }
+  .opt:has(input:checked) { border-color: var(--btn); background: #eaf2fd; }
+  .opt.right { border-color: var(--ok); background: #e3f6e8; }
+  .opt.wrong { border-color: var(--bad); background: #fde8e8; }
+  .opt .oe { font-size: 16px; margin-top: 3px; }
+  .optgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 12px; }
+  .aussage { background: #f1f4f8; border-left: 6px solid #7d8897; border-radius: 6px; padding: 8px 14px; font-weight: 600; margin: 6px 0; }
+  .rfbtns { display: flex; gap: 10px; margin: 8px 0; }
+  .rfbtns button { background: #fff; color: var(--btn); border: 2px solid var(--btn); flex: 0 0 auto; min-width: 130px; }
+  .rfbtns button.on { background: var(--btn); color: #fff; }
+  .seg { cursor: pointer; border-bottom: 2px dotted #7d8897; padding: 4px 2px; border-radius: 4px; line-height: 2.2; }
+  .seg.on { background: #fde9a8; border-bottom-color: var(--accent); }
+  .seg.found { background: #bfe8c8; } .seg.miss { background: #fbc9c9; text-decoration: underline wavy var(--bad); } .seg.fp { background: #e5e7eb; text-decoration: line-through; }
+  .fehlertext { font-size: 19px; line-height: 2.2; background: #fafbfc; border: 1px solid var(--edge); border-radius: 8px; padding: 6px 12px; }
+
+  .pool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 58px; padding: 8px; border: 2px dashed #9aa6b4; border-radius: 10px; background: #f6f8fb; margin: 8px 0; }
+  .chip { min-height: 44px; padding: 8px 12px; background: #fffdf5; border: 1px solid #d8d0b8; border-radius: 8px; box-shadow: 0 1px 3px rgba(30,40,55,.25); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-size: 17px; line-height: 1.3; }
+  .chip.sel { outline: 3px solid var(--btn); background: #eaf2fd; }
+  .chip.dim { opacity: .35; }
+  .chip.right { background: #e3f6e8; border-color: var(--ok); } .chip.wrong { background: #fde8e8; border-color: var(--bad); }
+  .ghost { position: fixed; z-index: 99999; pointer-events: none; box-shadow: 0 8px 20px rgba(0,0,0,.35); transform: scale(1.05); }
+  .slot { min-height: 54px; padding: 6px; border: 2px dashed #7d8897; border-radius: 10px; background: #e9edf2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; }
+  .slot.over, .pool.over { background: #cfe0f5; border-color: var(--btn); }
+  .slot.has { background: #f6f8fb; border-style: solid; }
+  .zrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .zrow .lbl { flex: 0 0 260px; font-weight: 600; }
+  .zrow .slot { flex: 1 1 220px; min-width: 0; }
+  .chip { max-width: 100%; }
+  @media (max-width: 700px) { .zrow .lbl { flex: 1 1 100%; margin-bottom: -2px; } .zrow .lbl.num { flex: 0 0 36px; } }
+  .zrow .lbl.num { flex: 0 0 40px !important; text-align: center; font-size: 20px; color: var(--head); }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 8px 0; }
+  .bin .lbl { font-weight: 700; text-align: center; margin-bottom: 4px; color: var(--head); }
+  .bin .slot { min-height: 100px; align-content: flex-start; }
+  .locked .chip { cursor: default; }
+  .check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; min-height: 44px; cursor: pointer; }
+  .check input { width: 24px; height: 24px; flex: none; margin-top: 2px; }
+  .muster { background: #f1f4f8; border-left: 6px solid var(--head); border-radius: 6px; padding: 8px 14px; margin: 10px 0; }
+  .muster h4 { margin: 0 0 4px; color: var(--head); }
+
+  .resrow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; margin: 10px 0; }
+  .fuss { text-align: center; color: #5b6878; font-size: 15px; margin-top: 40px; }
+  .spick h3 { margin-top: 18px; border-bottom: 2px solid var(--edge); }
+  .spick li { margin: 6px 0; }
+  .navrow { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+  @media (max-width: 700px) { h1 { font-size: 26px; } h2 { font-size: 23px; } }
+  @media print {
+    body { background: #fff; font-size: 11pt; line-height: 1.3; }
+    .noprint, .topbar, .fuss { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .spick ul { columns: 1; }
+    .spick li { break-inside: avoid; }
+    h1 { font-size: 20pt; } h3 { font-size: 13pt; margin-top: 8pt; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar noprint" id="topbar"></div>
+  <main id="main"></main>
+  <div class="fuss">Testvorbereitung Physik 8 – Elektrische Ladung und Strom</div>
+</div>
+<script>
+(function () {
+'use strict';
+/* ================= SVG-Helfer ================= */
+var POS = '#DC2626', NEG = '#2563EB', uid = 0;
+function svg(w, h, inner) {
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" font-family="Arial, Helvetica, sans-serif" role="img">' + inner + '</svg>';
+}
+function chg(x, y, s, r) {
+  r = r || 11;
+  return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (s === '+' ? POS : NEG) + '" stroke="#fff" stroke-width="1.5"/>' +
+    '<text x="' + x + '" y="' + (y + r * 0.55) + '" text-anchor="middle" font-size="' + (r * 1.6) + '" font-weight="700" fill="#fff">' + (s === '+' ? '+' : '−') + '</text>';
+}
+function txt(x, y, s, size, col, anchor, bold) {
+  return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 14) + '" fill="' + (col || '#1f2937') + '" text-anchor="' + (anchor || 'middle') + '"' + (bold ? ' font-weight="700"' : '') + '>' + s + '</text>';
+}
+function arrowHead(x, y, dx, dy, col, s) {
+  var l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l; s = s || 1;
+  var tx = x + dx * 6 * s, ty = y + dy * 6 * s, bx = x - dx * 4 * s, by = y - dy * 4 * s, px = -dy * 4.5 * s, py = dx * 4.5 * s;
+  return '<polygon points="' + tx.toFixed(1) + ',' + ty.toFixed(1) + ' ' + (bx + px).toFixed(1) + ',' + (by + py).toFixed(1) + ' ' + (bx - px).toFixed(1) + ',' + (by - py).toFixed(1) + '" fill="' + (col || '#1f2937') + '"/>';
+}
+function mark(n, x, y, tx, ty) {
+  return '<line x1="' + x + '" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="#111" stroke-width="1.5"/><circle cx="' + tx + '" cy="' + ty + '" r="3" fill="#111"/>' +
+    '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#fff" stroke="#111" stroke-width="2"/>' + txt(x, y + 5, n, 15, '#111', 'middle', true);
+}
+
+/* Feldlinien: werden numerisch berechnet */
+function fieldSvg(ch, o) {
+  o = o || {};
+  var W = 300, H = 220, out = '';
+  var hasPos = ch.some(function (c) { return c.q > 0; }), sgn = hasPos ? 1 : -1;
+  var src = ch.filter(function (c) { return c.q * sgn > 0; });
+  var N = o.n || 12;
+  src.forEach(function (s, si) {
+    for (var k = 0; k < N; k++) {
+      var a = 2 * Math.PI * k / N + 0.17 + si * 0.09;
+      var x = s.x + Math.cos(a) * 12, y = s.y + Math.sin(a) * 12, pts = [[x, y]];
+      for (var i = 0; i < 800; i++) {
+        var ex = 0, ey = 0;
+        for (var j = 0; j < ch.length; j++) {
+          var dx = x - ch[j].x, dy = y - ch[j].y, r2 = dx * dx + dy * dy + 1e-6, r = Math.sqrt(r2);
+          ex += ch[j].q * dx / (r2 * r); ey += ch[j].q * dy / (r2 * r);
+        }
+        var m = Math.hypot(ex, ey); if (m < 2.5e-5) break;
+        x += sgn * ex / m * 3; y += sgn * ey / m * 3; pts.push([x, y]);
+        if (x < -5 || x > W + 5 || y < -5 || y > H + 5) break;
+        if (ch.length === 2 && ch[0].q === ch[1].q && Math.abs(x - (ch[0].x + ch[1].x) / 2) < 7) break;
+        var hit = false;
+        for (j = 0; j < ch.length; j++) { if (ch[j].q * sgn < 0 && Math.hypot(x - ch[j].x, y - ch[j].y) < 10) hit = true; }
+        if (hit) break;
+      }
+      out += '<polyline fill="none" stroke="#374151" stroke-width="1.6" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+      if (pts.length > 14) {
+        var mi = Math.floor(pts.length * 0.5), d0 = pts[mi - 1], d1 = pts[mi + 1];
+        var fx = (d1[0] - d0[0]) * sgn, fy = (d1[1] - d0[1]) * sgn;
+        if (o.flip) { fx = -fx; fy = -fy; }
+        out += arrowHead(pts[mi][0], pts[mi][1], fx, fy, '#1f2937');
+      }
+    }
+  });
+  ch.forEach(function (c, i) { out += chg(c.x, c.y, (o.signs ? o.signs[i] : (c.q > 0 ? '+' : '-')), 11); });
+  (o.points || []).forEach(function (p) {
+    out += '<circle cx="' + p.x + '" cy="' + p.y + '" r="5" fill="#111"/>' +
+      '<text x="' + (p.x + 8) + '" y="' + (p.y - 6) + '" font-size="18" font-weight="700" fill="#111" stroke="#fff" stroke-width="3" paint-order="stroke">' + p.l + '</text>';
+  });
+  return svg(W, H, out);
+}
+function fieldPlates(o) {
+  o = o || {};
+  var out = '<rect x="60" y="20" width="12" height="160" fill="' + POS + '"/><rect x="228" y="20" width="12" height="160" fill="' + NEG + '"/>';
+  for (var i = 0; i < 6; i++) {
+    out += txt(48, 47 + i * 26, '+', 18, POS, 'middle', true) + txt(252, 47 + i * 26, '−', 18, NEG, 'middle', true);
+  }
+  for (var k = 0; k < 7; k++) {
+    var y = 38 + k * 21;
+    out += '<line x1="72" y1="' + y + '" x2="228" y2="' + y + '" stroke="#374151" stroke-width="1.6"/>';
+    out += o.flip ? arrowHead(150, y, -1, 0, '#1f2937') : arrowHead(150, y, 1, 0, '#1f2937');
+  }
+  if (o.ball) {
+    var b = o.ball, col = b.s === '+' ? POS : (b.s === '-' ? NEG : '#9ca3af');
+    out += '<circle cx="' + b.x + '" cy="' + (b.y || 100) + '" r="14" fill="' + col + '" stroke="#fff" stroke-width="2"/>';
+    if (b.s !== '0') out += txt(b.x, (b.y || 100) + 7, b.s === '+' ? '+' : '−', 22, '#fff', 'middle', true);
+  }
+  return svg(300, 200, out);
+}
+
+/* Atom / Ion */
+function atomSvg(p, e, o) {
+  o = o || {};
+  var out = '', cap = [2, 8, 8, 8], left = e, r = [42, 62, 82], k, i;
+  if (o.hull) out += '<circle cx="100" cy="100" r="90" fill="#eef4ff" stroke="#93a8cf" stroke-dasharray="4 4"/>';
+  for (k = 0; k < 3; k++) out += '<circle cx="100" cy="100" r="' + r[k] + '" fill="none" stroke="#c0c8d4" stroke-width="1.2"/>';
+  out += '<circle cx="100" cy="100" r="26" fill="#fde8e8" stroke="' + POS + '" stroke-width="2"/>';
+  if (!o.marks) out += txt(100, 106, p + ' p', 16, POS, 'middle', true).replace('</text>', '<tspan font-size="11" dy="-6">+</tspan></text>');
+  var epos = [];
+  for (k = 0; k < 3 && left > 0; k++) {
+    var n = Math.min(cap[k], left); left -= n;
+    for (i = 0; i < n; i++) {
+      var a = 2 * Math.PI * i / n + k * 0.6 + 0.3;
+      var ex = 100 + Math.cos(a) * r[k], ey = 100 + Math.sin(a) * r[k]; epos.push([ex, ey]);
+      out += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="5.5" fill="' + NEG + '"/>';
+    }
+  }
+  if (o.marks) {
+    out += mark('1', 22, 22, 100, 100) + mark('2', 178, 22, 100 + 90 * Math.cos(-0.8), 100 + 90 * Math.sin(-0.8)) +
+      mark('3', 178, 180, epos[0][0], epos[0][1]);
+  }
+  return svg(200, 200, out);
+}
+
+/* Elektroskop */
+function elektroSvg(deg, label) {
+  var rad = deg * Math.PI / 180, zx = 75 + 55 * Math.sin(rad), zy = 95 + 55 * Math.cos(rad), out = '';
+  out += '<rect x="22" y="64" width="106" height="104" rx="14" fill="#e8f1fb" stroke="#64748b" stroke-width="3"/>';
+  out += '<line x1="75" y1="34" x2="75" y2="125" stroke="#475569" stroke-width="5"/>';
+  out += '<ellipse cx="75" cy="28" rx="30" ry="6" fill="#94a3b8" stroke="#475569" stroke-width="2"/>';
+  out += '<line x1="75" y1="95" x2="' + zx.toFixed(1) + '" y2="' + zy.toFixed(1) + '" stroke="#111" stroke-width="4" stroke-linecap="round"/>';
+  out += '<circle cx="75" cy="95" r="4" fill="#111"/>';
+  out += '<path d="M 75 155 A 60 60 0 0 1 ' + (75 + 60 * Math.sin(1.3)).toFixed(1) + ' ' + (95 + 60 * Math.cos(1.3)).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-dasharray="3 4"/>';
+  out += txt(75, 188, label || '', 17, '#111', 'middle', true);
+  return svg(150, 196, out);
+}
+
+/* Stromkreis mit Prüfstelle */
+function kreisSvg(on, item) {
+  var o = '', w = '#111';
+  o += '<polyline fill="none" stroke="' + w + '" stroke-width="3" points="40,92 40,40 152,40"/><polyline fill="none" stroke="' + w + '" stroke-width="3" points="188,40 300,40 300,170 230,170"/>';
+  o += '<polyline fill="none" stroke="' + w + '" stroke-width="3" points="40,106 40,170 120,170"/>';
+  o += '<line x1="26" y1="92" x2="54" y2="92" stroke="' + w + '" stroke-width="3"/><line x1="32" y1="106" x2="48" y2="106" stroke="' + w + '" stroke-width="7"/>';
+  o += txt(62, 90, '+', 20, POS, 'start', true) + txt(62, 117, '−', 22, NEG, 'start', true);
+  o += '<circle cx="170" cy="40" r="20" fill="' + (on ? '#fde047' : '#fff') + '" stroke="' + w + '" stroke-width="3"/>';
+  o += '<line x1="156" y1="26" x2="184" y2="54" stroke="' + w + '" stroke-width="2"/><line x1="184" y1="26" x2="156" y2="54" stroke="' + w + '" stroke-width="2"/>';
+  if (on) for (var a = 0; a < 8; a++) { var t = a * Math.PI / 4 + 0.4; o += '<line x1="' + (170 + 26 * Math.cos(t)).toFixed(1) + '" y1="' + (40 + 26 * Math.sin(t)).toFixed(1) + '" x2="' + (170 + 36 * Math.cos(t)).toFixed(1) + '" y2="' + (40 + 36 * Math.sin(t)).toFixed(1) + '" stroke="#eab308" stroke-width="3"/>'; }
+  o += txt(170, 88, 'Glühlampe ' + (on ? '(leuchtet)' : '(aus)'), 14, '#111', 'middle', true);
+  o += '<circle cx="120" cy="170" r="5" fill="' + w + '"/><circle cx="230" cy="170" r="5" fill="' + w + '"/>';
+  o += '<rect x="126" y="156" width="98" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' + txt(175, 176, item || 'Gegenstand', 15, '#111', 'middle', true);
+  o += txt(175, 206, 'Prüfstelle', 15, '#475569', 'middle', true);
+  return svg(340, 214, o);
+}
+
+/* Netzkabel (Querschnitt) */
+function kabelSvg(marks) {
+  var id = 'gy' + (++uid), cx = 110, cy = 130, o = '';
+  o += '<defs><pattern id="' + id + '" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#16a34a"/><rect width="5" height="10" fill="#facc15"/></pattern></defs>';
+  o += '<circle cx="' + cx + '" cy="' + cy + '" r="118" fill="#4b5563" stroke="#1f2937" stroke-width="3"/>';
+  var ad = [[cx, cy - 46, '#8b5a2b'], [cx + 40, cy + 23, '#2563EB'], [cx - 40, cy + 23, 'url(#' + id + ')']];
+  ad.forEach(function (a) {
+    o += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="40" fill="' + a[2] + '" stroke="#111" stroke-width="2"/>';
+    o += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="23" fill="#fde7c8" stroke="#8a5a2b" stroke-width="1"/>';
+    o += '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="7" fill="#c2703d" stroke="#7c3f14" stroke-width="1"/>';
+    for (var i = 0; i < 6; i++) { var t = i * Math.PI / 3; o += '<circle cx="' + (a[0] + 14 * Math.cos(t)).toFixed(1) + '" cy="' + (a[1] + 14 * Math.sin(t)).toFixed(1) + '" r="7" fill="#c2703d" stroke="#7c3f14" stroke-width="1"/>'; }
+  });
+  if (marks) {
+    o += mark('1', 300, 28, cx + 20, 22) + mark('2', 300, 110, cx + 40 + 33, cy + 23 - 18) +
+      mark('3', 300, 190, cx + 40, cy + 23) + mark('4', 300, 250, cx - 40 - 28, cy + 23 + 14);
+    return svg(330, 270, o);
+  }
+  return svg(330, 270, o + txt(110, 266, '', 1));
+}
+
+/* Metallgitter-Modell */
+function metalSvg(mode) {
+  var o = '', i, j, kunst = mode === 'kunst', gel = mode !== 'aus';
+  o += '<rect x="6" y="18" width="26" height="140" rx="5" fill="' + (gel ? NEG : '#cbd5e1') + '"/><rect x="288" y="18" width="26" height="140" rx="5" fill="' + (gel ? POS : '#cbd5e1') + '"/>';
+  o += txt(19, 96, gel ? '−' : '0', 24, '#fff', 'middle', true) + txt(301, 96, gel ? '+' : '0', 24, '#fff', 'middle', true);
+  for (j = 0; j < 3; j++) for (i = 0; i < 5; i++) {
+    var x = 62 + i * 49, y = 44 + j * 46;
+    o += '<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + POS + '" stroke="#fff" stroke-width="1.5"/>' + txt(x, y + 6, '+', 18, '#fff', 'middle', true);
+    if (kunst) o += '<circle cx="' + (x + 19) + '" cy="' + y + '" r="5" fill="' + NEG + '"/><ellipse cx="' + (x + 8) + '" cy="' + y + '" rx="28" ry="19" fill="none" stroke="#94a3b8" stroke-dasharray="3 3"/>';
+  }
+  if (!kunst) {
+    var st = [[40, 67], [100, 67], [160, 90], [235, 67], [70, 113], [135, 135], [200, 113], [262, 113], [110, 22], [230, 22]];
+    var dir = mode === 'strom' ? 1 : (mode === 'falsch' ? -1 : 0), sd = 7;
+    st.forEach(function (s) {
+      var x = s[0], y = s[1], d = 'M' + x + ' ' + y;
+      for (var t = 0; t < 4; t++) {
+        sd = (sd * 9301 + 49297) % 233280; var rx = (sd / 233280 - 0.5) * 22;
+        sd = (sd * 9301 + 49297) % 233280; var ry = (sd / 233280 - 0.5) * 22;
+        x += dir * 15 + rx * 0.8; y += ry * 0.8; x = Math.max(36, Math.min(282, x)); d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      o += '<path d="' + d + '" fill="none" stroke="' + NEG + '" stroke-width="2"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + NEG + '"/>';
+    });
+    if (dir) {
+      var y0 = 172;
+      o += '<line x1="' + (dir > 0 ? 80 : 240) + '" y1="' + y0 + '" x2="' + (dir > 0 ? 240 : 80) + '" y2="' + y0 + '" stroke="#111" stroke-width="3"/>' + arrowHead(dir > 0 ? 240 : 80, y0, dir, 0, '#111', 1.4);
+    }
+  }
+  return svg(320, 186, o);
+}
+
+/* Influenz */
+function influenzSvg(mode) {
+  var o = '<circle cx="75" cy="80" r="52" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>';
+  [[50, 60], [50, 100], [75, 48], [75, 112], [98, 78], [30, 80]].forEach(function (p) { o += txt(p[0], p[1] + 6, '−', 22, NEG, 'middle', true); });
+  o += '<rect x="185" y="52" width="62" height="56" fill="#fff" stroke="#475569" stroke-width="2.5"/>';
+  var l = mode === 'ok' ? '+' : '−', r = mode === 'swap' ? '+' : '−';
+  if (mode === 'ok') { l = '+'; r = '−'; } else if (mode === 'swap') { l = '−'; r = '+'; }
+  var lc = l === '+' ? POS : NEG, rc = r === '+' ? POS : NEG;
+  o += txt(197, 74, l, 22, lc, 'middle', true) + txt(197, 102, l, 22, lc, 'middle', true) + txt(235, 74, r, 22, rc, 'middle', true) + txt(235, 102, r, 22, rc, 'middle', true);
+  o += txt(75, 152, 'Ballon', 15, '#111', 'middle', true) + txt(216, 128, 'Papierschnipsel', 15, '#111', 'middle', true);
+  return svg(300, 160, o);
+}
+
+/* Vogel */
+function vogelSvg(zwei) {
+  var o = '', y1 = zwei ? 56 : 66, y2 = zwei ? 124 : 124, by = zwei ? 90 : 48;
+  o += '<line x1="0" y1="' + y1 + '" x2="320" y2="' + y1 + '" stroke="#111" stroke-width="4"/><line x1="0" y1="' + y2 + '" x2="320" y2="' + y2 + '" stroke="#111" stroke-width="4"/>';
+  o += txt(290, y1 - 8, 'Leitung 1', 14, '#475569', 'middle') + txt(290, y2 + 20, 'Leitung 2', 14, '#475569', 'middle');
+  o += '<ellipse cx="160" cy="' + by + '" rx="22" ry="14" fill="#92400e"/><circle cx="182" cy="' + (by - 8) + '" r="8" fill="#92400e"/><polygon points="189,' + (by - 9) + ' 199,' + (by - 6) + ' 189,' + (by - 4) + '" fill="#f59e0b"/><circle cx="184" cy="' + (by - 10) + '" r="1.8" fill="#fff"/>';
+  if (zwei) o += '<line x1="152" y1="' + (by + 10) + '" x2="150" y2="' + y2 + '" stroke="#92400e" stroke-width="3"/><line x1="168" y1="' + (by - 8) + '" x2="170" y2="' + y1 + '" stroke="#92400e" stroke-width="3"/>';
+  else o += '<line x1="154" y1="' + (by + 10) + '" x2="154" y2="' + y1 + '" stroke="#92400e" stroke-width="3"/><line x1="166" y1="' + (by + 10) + '" x2="166" y2="' + y1 + '" stroke="#92400e" stroke-width="3"/>';
+  return svg(320, 150, o);
+}
+
+/* Verkupfern */
+function verkupfernSvg() {
+  var o = '';
+  o += '<rect x="70" y="86" width="180" height="104" fill="#bfdbfe" opacity=".8"/><path d="M70 60 V190 H250 V60" fill="none" stroke="#475569" stroke-width="3"/>';
+  o += '<rect x="98" y="8" width="124" height="32" rx="6" fill="#e5e7eb" stroke="#111" stroke-width="2"/>';
+  o += txt(112, 32, '−', 24, NEG, 'middle', true) + txt(208, 32, '+', 24, POS, 'middle', true) + txt(160, 30, 'Spannungsquelle', 12, '#111', 'middle');
+  o += '<polyline fill="none" stroke="#111" stroke-width="2.5" points="98,24 84,24 84,70 118,70"/><polyline fill="none" stroke="#111" stroke-width="2.5" points="222,24 236,24 236,70 204,70"/>';
+  o += '<rect x="112" y="66" width="12" height="82" rx="3" fill="#a8a29e" stroke="#44403c" stroke-width="1.5"/><circle cx="118" cy="154" r="10" fill="#a8a29e" stroke="#44403c" stroke-width="1.5"/>';
+  o += '<rect x="198" y="66" width="12" height="100" fill="#c2703d" stroke="#7c3f14" stroke-width="1.5"/>';
+  [[150, 120], [165, 150], [172, 106], [145, 165], [182, 135]].forEach(function (p) { o += chg(p[0], p[1], '+', 7); });
+  o += txt(118, 186, 'A', 20, '#111', 'middle', true) + txt(204, 186, 'B', 20, '#111', 'middle', true);
+  o += txt(160, 206, 'Schlüssel (A) und Kupferplatte (B) in blauer Kupferlösung', 12, '#475569', 'middle');
+  return svg(320, 214, o);
+}
+
+function fig(inner, cap) { return '<figure>' + inner + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>'; }
+var PL = [{ x: 100, y: 110, q: 1 }], MI = [{ x: 100, y: 110, q: -1 }];
+var PM = [{ x: 90, y: 110, q: 1 }, { x: 210, y: 110, q: -1 }];
+var MM = [{ x: 90, y: 110, q: -1 }, { x: 210, y: 110, q: -1 }];
+var PP = [{ x: 90, y: 110, q: 1 }, { x: 210, y: 110, q: 1 }];
+PL[0].x = MI[0].x = 150;
+/* ================= Engine ================= */
+var KEY = 'phys8-testvorb-elektrizitaet-v1', store = { st: {} };
+function loadStore() {
+  try { var s = window.localStorage.getItem(KEY); if (s) { var o = JSON.parse(s); if (o && o.st) store = o; } } catch (e) { /* nicht erlaubt: egal */ }
+}
+function saveStore() { try { window.localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* egal */ } }
+function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function arr(l) { return Array.prototype.slice.call(l); }
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+function norm(s) {
+  return String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[\s"'„“”‚‘’.,;:!?()]/g, '');
+}
+var TYPNAME = { luecke: 'Lückentext', fehler: 'Fehler finden', rf: 'Richtig oder falsch?', mc: 'Multiple Choice', zuordnen: 'Zuordnen', kat: 'Zuordnen', reihe: 'Reihenfolge', offen: 'Offene Aufgabe' };
+var M = {};
+
+/* ---- Lückentext ---- */
+M.luecke = function (box, t) {
+  var gaps = [], RX = /\{([=?])([^}]*)\}/g;
+  var html = t.text.replace(RX, function (m, k, body) {
+    var i = gaps.length;
+    if (k === '=') {
+      var alts = body.split('|');
+      gaps.push({ k: 'in', alts: alts });
+      return '<input class="gap" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ' + (i + 1) + '" style="width:' + Math.min(18, Math.max(7, alts[0].length + 3)) + 'ch">';
+    }
+    var cor = '', opts = body.split('|').map(function (o) { if (o.charAt(0) === '*') { cor = o.slice(1); return cor; } return o; });
+    gaps.push({ k: 'sel', cor: cor });
+    return '<select class="gap" aria-label="Lücke ' + (i + 1) + '"><option value="">…</option>' + shuffle(opts).map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>';
+  });
+  var p = h('p', 'luecke', html); box.appendChild(p);
+  var els = arr(p.querySelectorAll('.gap'));
+  return {
+    check: function () {
+      var ok = true, inc = false;
+      els.forEach(function (el, i) {
+        var g = gaps[i], v = el.value;
+        if (!norm(v)) { inc = true; return; }
+        var good = g.k === 'in' ? g.alts.some(function (a) { return norm(a) === norm(v); }) : v === g.cor;
+        if (!good) ok = false;
+      });
+      if (inc) return { inc: true, msg: 'Fülle zuerst alle Lücken aus.' };
+      els.forEach(function (el, i) {
+        var g = gaps[i], v = el.value;
+        var good = g.k === 'in' ? g.alts.some(function (a) { return norm(a) === norm(v); }) : v === g.cor;
+        el.classList.add(good ? 'ok' : 'bad'); el.disabled = true;
+      });
+      var si = 0, sol = t.text.replace(/\{([=?])([^}]*)\}/g, function () { var g = gaps[si++]; return '<b>' + (g.k === 'in' ? g.alts[0] : g.cor) + '</b>'; });
+      return { ok: ok, sol: sol };
+    }
+  };
+};
+
+/* ---- Multiple Choice ---- */
+M.mc = function (box, t) {
+  var multi = !!t.multi, nok = t.opts.filter(function (o) { return o[1]; }).length, name = 'o' + (++uid);
+  var opts = t.fix ? t.opts.slice() : shuffle(t.opts);
+  box.appendChild(h('div', 'hint', multi ? 'Wähle alle richtigen Antworten aus. Es gibt <b>' + nok + '</b> richtige Antworten.' : 'Es gibt genau <b>eine</b> richtige Antwort.'));
+  var wrap = h('div', t.grid ? 'optgrid' : ''), items = [];
+  opts.forEach(function (o) {
+    var l = h('label', 'opt'), inp = h('input'); inp.type = multi ? 'checkbox' : 'radio'; inp.name = name;
+    var c = h('div', 'oc', o[0]); l.appendChild(inp); l.appendChild(c); wrap.appendChild(l); items.push({ l: l, i: inp, o: o, c: c });
+  });
+  box.appendChild(wrap);
+  return {
+    check: function () {
+      var sel = items.filter(function (x) { return x.i.checked; });
+      if (!sel.length) return { inc: true, msg: 'Wähle zuerst eine Antwort aus.' };
+      var ok = true;
+      items.forEach(function (x) {
+        if (!!x.o[1] !== x.i.checked) ok = false;
+        x.i.disabled = true;
+        if (x.o[1]) x.l.classList.add('right'); else if (x.i.checked) x.l.classList.add('wrong');
+        if (x.o[2] && (x.i.checked || x.o[1])) x.c.appendChild(h('div', 'oe', '→ ' + x.o[2]));
+      });
+      return { ok: ok };
+    }
+  };
+};
+
+/* ---- Richtig oder falsch + Begründung ---- */
+M.rf = function (box, t) {
+  var name = 'r' + (++uid), dec = null;
+  box.appendChild(h('div', 'aussage', t.aussage));
+  var bt = h('div', 'rfbtns'), bR = h('button', '', 'Richtig'), bF = h('button', '', 'Falsch');
+  bR.type = bF.type = 'button'; bt.appendChild(bR); bt.appendChild(bF); box.appendChild(bt);
+  var why = h('div'); why.hidden = true; why.appendChild(h('div', 'frage', 'Welche Begründung passt?'));
+  var items = [];
+  shuffle(t.gruende).forEach(function (g) {
+    var l = h('label', 'opt'), i = h('input'); i.type = 'radio'; i.name = name; l.appendChild(i); l.appendChild(h('div', 'oc', g[0])); why.appendChild(l); items.push({ l: l, i: i, g: g });
+  });
+  box.appendChild(why);
+  function setDec(v) { dec = v; bR.classList.toggle('on', v === true); bF.classList.toggle('on', v === false); why.hidden = false; }
+  bR.onclick = function () { if (!bR.disabled) setDec(true); };
+  bF.onclick = function () { if (!bF.disabled) setDec(false); };
+  return {
+    check: function () {
+      var sel = items.filter(function (x) { return x.i.checked; })[0];
+      if (dec === null || !sel) return { inc: true, msg: 'Entscheide zuerst „richtig“ oder „falsch“ und wähle dann eine Begründung.' };
+      var good = items.filter(function (x) { return x.g[1]; })[0];
+      items.forEach(function (x) { x.i.disabled = true; if (x.g[1]) x.l.classList.add('right'); else if (x.i.checked) x.l.classList.add('wrong'); });
+      bR.disabled = bF.disabled = true;
+      return { ok: dec === t.wahr && !!sel.g[1], sol: 'Die Aussage ist <b>' + (t.wahr ? 'richtig' : 'falsch') + '</b>, ' + good.g[0].replace(/^./, function (c) { return c.toLowerCase(); }) };
+    }
+  };
+};
+
+/* ---- Fehler finden ---- */
+M.fehler = function (box, t) {
+  box.appendChild(h('div', 'hint', 'Tippe die Wörter oder Satzteile an, die <b>falsch</b> sind. Es gibt <b>' + (t.text.match(/~!/g) || []).length + '</b> Fehler.'));
+  var html = t.text.replace(/~(!?)([^~]*)~/g, function (m, b, s) { return '<span class="seg" role="button" tabindex="0" data-w="' + (b ? 1 : 0) + '">' + s + '</span>'; });
+  var p = h('div', 'fehlertext', html); box.appendChild(p);
+  var segs = arr(p.querySelectorAll('.seg'));
+  segs.forEach(function (s) {
+    function tg() { if (!s.classList.contains('locked')) s.classList.toggle('on'); }
+    s.onclick = tg; s.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tg(); } };
+  });
+  return {
+    check: function () {
+      if (!segs.some(function (s) { return s.classList.contains('on'); })) return { inc: true, msg: 'Tippe zuerst die Stellen an, die du für falsch hältst.' };
+      var ok = true, found = 0, total = 0;
+      segs.forEach(function (s) {
+        var w = s.getAttribute('data-w') === '1', on = s.classList.contains('on');
+        s.classList.add('locked');
+        if (w) { total++; if (on) { found++; s.classList.add('found'); } else { s.classList.add('miss'); ok = false; } }
+        else if (on) { s.classList.add('fp'); ok = false; }
+      });
+      return { ok: ok, sol: 'Du hast ' + found + ' von ' + total + ' Fehlern gefunden.<div class="muster"><b>Korrigierte Fassung:</b> ' + t.korrektur + '</div>' };
+    }
+  };
+};
+
+/* ---- Karten ablegen: Zuordnen, Kategorien, Reihenfolge ---- */
+function chipMount(box, t, cfg) {
+  var wrap = h('div', 'chipwrap'), pool = h('div', 'pool'), holder = h('div', cfg.kind === 'bins' ? 'bins' : ''), i;
+  pool.setAttribute('data-pool', '1');
+  cfg.slots.forEach(function (s, idx) {
+    var el = h('div', 'slot'); el.setAttribute('data-id', idx); el.setAttribute('data-cap', s.cap || 1); el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Ablagefeld ' + (idx + 1));
+    var row;
+    if (cfg.kind === 'bins') { row = h('div', 'bin'); row.appendChild(h('div', 'lbl', s.lbl)); }
+    else { row = h('div', 'zrow'); row.appendChild(h('div', 'lbl' + (cfg.kind === 'order' ? ' num' : ''), s.lbl)); }
+    row.appendChild(el); holder.appendChild(row);
+  });
+  var chips = shuffle(cfg.chips.map(function (c, k) { return { h: c.h, z: c.z, k: k }; }));
+  if (cfg.kind === 'order' && chips.length > 1) { var guard = 0; while (chips.every(function (c, k) { return c.z === k; }) && guard++ < 20) chips = shuffle(chips); }
+  chips.forEach(function (c) { var e = h('div', 'chip', c.h); e.tabIndex = 0; e.setAttribute('role', 'button'); e._z = c.z; pool.appendChild(e); });
+  wrap.appendChild(h('div', 'hint', 'Ziehe die Karten an die richtige Stelle. Oder: Tippe erst eine Karte an und dann das Feld, in das sie gehört. Zurück in den Kartenstapel: Karte antippen, dann auf den Stapel tippen.'));
+  wrap.appendChild(pool); wrap.appendChild(holder); box.appendChild(wrap);
+  wrap._api = {
+    place: function (chip, dest) {
+      var from = chip.parentNode;
+      if (dest === from) return;
+      if (dest.classList.contains('slot')) {
+        var cap = +dest.getAttribute('data-cap'), occ = arr(dest.querySelectorAll('.chip'));
+        if (occ.length >= cap) from.appendChild(occ[0]);
+      }
+      dest.appendChild(chip);
+      arr(wrap.querySelectorAll('.slot')).forEach(function (s) { s.classList.toggle('has', !!s.querySelector('.chip')); });
+    }
+  };
+  return {
+    check: function () {
+      var cs = arr(wrap.querySelectorAll('.chip'));
+      if (cs.some(function (c) { return !c.parentNode.classList.contains('slot'); })) return { inc: true, msg: 'Lege zuerst alle Karten in ein Feld.' };
+      var ok = true;
+      cs.forEach(function (c) { var good = +c.parentNode.getAttribute('data-id') === c._z; c.classList.add(good ? 'right' : 'wrong'); if (!good) ok = false; });
+      wrap.classList.add('locked');
+      if (selChip) { selChip.classList.remove('sel'); selChip = null; }
+      return { ok: ok, sol: cfg.sol };
+    }
+  };
+}
+M.zuordnen = function (box, t) {
+  return chipMount(box, t, {
+    kind: 'rows',
+    slots: t.paare.map(function (p) { return { lbl: p[0] }; }),
+    chips: t.paare.map(function (p, i) { return { h: p[1], z: i }; }),
+    sol: '<ul>' + t.paare.map(function (p) { return '<li><b>' + p[0] + '</b> → ' + p[1] + '</li>'; }).join('') + '</ul>'
+  });
+};
+M.kat = function (box, t) {
+  var sol = t.kategorien.map(function (k, ki) {
+    return '<li><b>' + k + ':</b> ' + t.items.filter(function (it) { return it[1] === ki; }).map(function (it) { return it[0]; }).join(', ') + '</li>';
+  }).join('');
+  return chipMount(box, t, {
+    kind: 'bins',
+    slots: t.kategorien.map(function (k) { return { lbl: k, cap: 99 }; }),
+    chips: t.items.map(function (it) { return { h: it[0], z: it[1] }; }),
+    sol: '<ul>' + sol + '</ul>'
+  });
+};
+M.reihe = function (box, t) {
+  return chipMount(box, t, {
+    kind: 'order',
+    slots: t.schritte.map(function (s, i) { return { lbl: String(i + 1) + '.' }; }),
+    chips: t.schritte.map(function (s, i) { return { h: s, z: i }; }),
+    sol: '<ol>' + t.schritte.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>'
+  });
+};
+
+var drag = null, selChip = null, lastUp = 0;
+function clearOver() { arr(document.querySelectorAll('.over')).forEach(function (e) { e.classList.remove('over'); }); }
+function chipWrapOf(el) { return el && el.closest ? el.closest('.chipwrap') : null; }
+function deselect() { if (selChip) selChip.classList.remove('sel'); selChip = null; }
+function tapChip(c) {
+  var w = chipWrapOf(c);
+  if (selChip && !document.body.contains(selChip)) selChip = null;
+  if (selChip === c) { deselect(); return; }
+  var par = c.parentNode;
+  if (selChip && chipWrapOf(selChip) === w && par.classList.contains('slot') && +par.getAttribute('data-cap') === 1) { w._api.place(selChip, par); deselect(); return; }
+  deselect(); selChip = c; c.classList.add('sel');
+}
+function tapDest(dest) {
+  if (!selChip || !document.body.contains(selChip)) return;
+  var w = chipWrapOf(dest);
+  if (!w || w !== chipWrapOf(selChip) || w.classList.contains('locked')) return;
+  w._api.place(selChip, dest); deselect();
+}
+document.addEventListener('pointerdown', function (e) {
+  var c = e.target.closest ? e.target.closest('.chip') : null;
+  if (!c || c.classList.contains('ghost')) return;
+  var w = chipWrapOf(c); if (!w || w.classList.contains('locked')) return;
+  drag = { c: c, w: w, x: e.clientX, y: e.clientY, moved: false };
+});
+document.addEventListener('pointermove', function (e) {
+  if (!drag) return;
+  if (!drag.moved) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    drag.moved = true;
+    var r = drag.c.getBoundingClientRect(), g = drag.c.cloneNode(true);
+    g.className = 'chip ghost'; g.style.width = r.width + 'px'; drag.g = g; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+    document.body.appendChild(g); drag.c.classList.add('dim');
+  }
+  drag.g.style.left = (e.clientX - drag.dx) + 'px'; drag.g.style.top = (e.clientY - drag.dy) + 'px';
+  clearOver();
+  var u = document.elementFromPoint(e.clientX, e.clientY), d = u && u.closest ? u.closest('.slot, .pool') : null;
+  if (d && drag.w.contains(d)) d.classList.add('over');
+});
+function endDrag(e, cancel) {
+  if (!drag) return;
+  var d = drag; drag = null; lastUp = Date.now();
+  if (d.moved) {
+    d.g.parentNode && d.g.parentNode.removeChild(d.g); d.c.classList.remove('dim'); clearOver();
+    if (!cancel) {
+      var u = document.elementFromPoint(e.clientX, e.clientY), dest = u && u.closest ? u.closest('.slot, .pool') : null;
+      if (dest && d.w.contains(dest)) { d.w._api.place(d.c, dest); deselect(); }
+    }
+  } else if (!cancel) tapChip(d.c);
+}
+document.addEventListener('pointerup', function (e) { endDrag(e, false); });
+document.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+document.addEventListener('click', function (e) {
+  if (Date.now() - lastUp < 250 && e.target.closest && e.target.closest('.chip')) return;
+  var dest = e.target.closest ? e.target.closest('.slot, .pool') : null;
+  if (dest) tapDest(dest);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target;
+  if (t.classList && t.classList.contains('chip') && !t.classList.contains('ghost')) { var w = chipWrapOf(t); if (w && !w.classList.contains('locked')) { e.preventDefault(); tapChip(t); } }
+  else if (t.classList && t.classList.contains('slot')) { e.preventDefault(); tapDest(t); }
+});
+
+/* ---- Offene Aufgabe ---- */
+M.offen = function (box, t, ctx) {
+  var ta = h('textarea'); ta.placeholder = 'Schreibe deine Antwort hier auf …'; ta.setAttribute('aria-label', 'Deine Antwort'); box.appendChild(ta);
+  var mu = h('div', 'muster', '<h4>Musterlösung</h4>' + t.muster); mu.hidden = true;
+  var cl = h('div', 'muster'); cl.hidden = true;
+  cl.appendChild(h('h4', '', 'Prüfe dich selbst: Hast du das erwähnt?'));
+  var boxes = t.check.map(function (c) {
+    var l = h('label', 'check'), i = h('input'); i.type = 'checkbox'; l.appendChild(i); l.appendChild(h('span', '', c)); cl.appendChild(l); return i;
+  });
+  var bt = h('button', '', 'Meine Punkte auswerten'); bt.type = 'button'; cl.style.marginBottom = '0';
+  bt.onclick = function () {
+    var n = boxes.filter(function (b) { return b.checked; }).length, tot = boxes.length, ok = n >= Math.ceil(tot * 0.6);
+    boxes.forEach(function (b) { b.disabled = true; }); bt.disabled = true;
+    ctx.finish(ok, '', 'Du hast <b>' + n + ' von ' + tot + ' Punkten</b>. ' + (ok ? 'Das ist eine gute Antwort.' : 'Lies die Musterlösung noch einmal genau und versuche es danach erneut mit eigenen Worten.'));
+  };
+  cl.appendChild(bt);
+  box.appendChild(mu); box.appendChild(cl);
+  return { noCheck: true, reveal: function () { mu.hidden = false; cl.hidden = false; } };
+};
+
+/* ---- Aufgabenkarte ---- */
+var AFBL = ['', 'I', 'II', 'III'];
+function makeCard(t, num, opt) {
+  opt = opt || {};
+  var card = h('article', 'task'), cur = opt.test ? null : store.st[t.id];
+  var typ = t.lbl || ((t.svg && t.typ === 'mc') ? 'Skizze deuten' : TYPNAME[t.typ]);
+  var head = h('div', 'thead', '<span class="nr">Aufgabe ' + num + '</span><span class="afb afb' + t.afb + '">AFB ' + AFBL[t.afb] + '</span><span class="typ">' + typ + '</span>');
+  var stat = h('span', 'stat'); head.appendChild(stat); card.appendChild(head);
+  function paint() {
+    card.classList.remove('ok', 'bad'); if (cur) card.classList.add(cur);
+    stat.textContent = cur === 'ok' ? '✔ gelöst' : (cur === 'bad' ? '✘ nochmal üben' : '');
+    stat.style.color = cur === 'ok' ? 'var(--ok)' : 'var(--bad)';
+  }
+  paint();
+  if (t.frage) card.appendChild(h('div', 'frage', t.frage));
+  if (t.svg) card.appendChild(h('div', 'fig', typeof t.svg === 'function' ? t.svg() : t.svg));
+  var body = h('div', 'body'); card.appendChild(body);
+  var btns = h('div', 'btns'), tipp = h('button', 'zweit', 'Tipp'), pruef = h('button', '', t.typ === 'offen' ? 'Musterlösung zeigen' : 'Prüfen'), nochmal = h('button', 'zweit', 'Nochmal versuchen');
+  tipp.type = pruef.type = nochmal.type = 'button'; nochmal.hidden = true;
+  if (!opt.test && t.tipp) btns.appendChild(tipp);
+  btns.appendChild(pruef); btns.appendChild(nochmal); card.appendChild(btns);
+  var tb = h('div', 'tippbox', '<b>Tipp:</b> ' + (t.tipp || '')); tb.hidden = true; card.appendChild(tb);
+  var fb = h('div', 'fb'); fb.hidden = true; fb.setAttribute('aria-live', 'polite'); card.appendChild(fb);
+  var api;
+  function finish(ok, sol, msg) {
+    store.st[t.id] = ok ? 'ok' : 'bad'; saveStore(); cur = store.st[t.id]; paint();
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    var s = '<div><b>' + (ok ? '✔ Richtig!' : '✘ Das stimmt noch nicht.') + '</b> ' + (msg || '') + '</div>';
+    if (!ok && sol) s += '<div><b>Richtige Lösung:</b> ' + sol + '</div>';
+    if (t.erkl) s += '<div>' + (t.typ === 'offen' ? '' : '<b>Warum?</b> ') + t.erkl + '</div>';
+    fb.innerHTML = s; fb.hidden = false; pruef.hidden = true; nochmal.hidden = false;
+    if (opt.onResult) opt.onResult(t, ok);
+  }
+  function mount() {
+    body.innerHTML = ''; fb.hidden = true; tb.hidden = true; pruef.hidden = false; pruef.disabled = false; nochmal.hidden = true;
+    api = M[t.typ](body, t, { finish: finish });
+  }
+  tipp.onclick = function () { tb.hidden = !tb.hidden; };
+  pruef.onclick = function () {
+    if (api.noCheck) { api.reveal(); pruef.disabled = true; return; }
+    var r = api.check();
+    if (r.inc) { fb.className = 'fb neutral'; fb.innerHTML = r.msg || 'Beantworte die Aufgabe zuerst.'; fb.hidden = false; return; }
+    finish(r.ok, r.sol, '');
+  };
+  nochmal.onclick = function () { mount(); };
+  mount();
+  return card;
+}
+/* ================= Inhalte ================= */
+var MERK = [[], [], [], []];
+function mk(k, txt) { MERK[k].push(txt); return '<div class="merk">' + txt + '</div>'; }
+var TASKS = [];
+function T(kap, o) { o.kap = kap; TASKS.push(o); }
+var CH = [
+  { k: 1, title: 'Elektrische Ladung', sub: 'Reiben, Ladungsarten, Atombau, Influenz, Elektroskop' },
+  { k: 2, title: 'Coulombkraft, Feld und Ionen', sub: 'Je-desto-Regeln, Feldlinien, pendelnder Ball, Ionen' },
+  { k: 3, title: 'Wirkungen des elektrischen Stroms', sub: 'Wärme, Licht, Magnetismus, Chemie' },
+  { k: 4, title: 'Leiter, Isolatoren und das Kabel', sub: 'Stromkreis, Metallmodell, Netzkabel, Metallwahl' }
+];
+
+/* ---------- Kapitel 1 ---------- */
+CH[0].lernen = `
+<h3>Zwei Ladungsarten</h3>
+<p>Reibst du Körper aneinander, werden sie <b>elektrisch geladen</b>. Es gibt genau zwei Ladungsarten: <span class="pos">positive Ladung (+)</span> und <span class="neg">negative Ladung (−)</span>.</p>
+${mk(0, 'Durch Reiben werden Körper elektrisch geladen. Es gibt zwei Ladungsarten: positive (+) und negative (−) Ladung. Gleichnamige Ladungen stoßen sich ab, ungleichnamige Ladungen ziehen sich an.')}
+<p>Ein <b>ungeladener (neutraler)</b> Körper ist nicht „ladungsfrei“: Er enthält gleich viele positive und negative Ladungen. Die Wirkungen heben sich dann nach außen auf.</p>
+${mk(0, 'Ein neutraler Körper enthält gleich viele positive und negative Ladungen.')}
+
+<h3>Aufbau des Atoms</h3>
+<div class="figs">${fig(atomSvg(7, 7, { marks: true }), '1 Atomkern · 2 Atomhülle · 3 Elektron')}</div>
+<ul>
+<li><b>Atomkern</b> (innen): <span class="pos">Protonen (+)</span> und Neutronen (ungeladen). Er sitzt fest im Inneren.</li>
+<li><b>Atomhülle</b> (außen): <span class="neg">Elektronen (−)</span>. Sie sitzen außen und lassen sich ablösen.</li>
+</ul>
+
+<h3>Ladungstrennung durch Reiben</h3>
+<p>Beispiel Luftballon und Lederlappen: Beide sind zuerst neutral. Beim Reiben gehen <span class="neg">Elektronen</span> vom Lederlappen auf den Ballon über. Danach hat der Ballon zu viele Elektronen (<span class="neg">negativ</span>), dem Lederlappen fehlen Elektronen (<span class="pos">positiv</span>). Nur die Elektronen gehen über, weil sie außen sitzen. Die Protonen bleiben fest im Kern.</p>
+${mk(0, 'Beim Reiben gehen nur Elektronen von einem Körper auf den anderen über. Reiben erzeugt keine Ladung, es trennt sie: Der Körper mit zu vielen Elektronen ist negativ, der mit zu wenigen positiv.')}
+${mk(0, 'Atom: Im Atomkern sitzen Protonen (+) und Neutronen (ungeladen), in der Atomhülle die Elektronen (−).')}
+
+<h3>Influenz – Ladungstrennung ohne Berührung</h3>
+<div class="figs">${fig(influenzSvg('ok'), 'Negativer Ballon nähert sich einem Papierschnipsel')}</div>
+<p>Ein negativ geladener Ballon nähert sich einem ungeladenen Papierschnipsel. Er <b>stößt die Elektronen im Papier ab</b>. Sie verschieben sich auf die abgewandte Seite. Die dem Ballon zugewandte Seite wird dadurch <span class="pos">positiv</span>, die abgewandte <span class="neg">negativ</span>. Die Entfernung zum Ballon ist bei der positiven Seite kleiner, deshalb überwiegt die Anziehung: <b>Ballon und Schnipsel ziehen sich an.</b></p>
+${mk(0, 'Influenz: Ein geladener Körper verschiebt die Elektronen in einem ungeladenen Körper, ohne ihn zu berühren. Die zugewandte Seite hat dann die ungleichnamige Ladung, deshalb ziehen sich beide an.')}
+
+<h3>Ladung als physikalische Größe</h3>
+<p>Formelzeichen <b>Q</b>, Einheit <b>1 C</b> (Coulomb, nach Charles-Augustin de Coulomb). Gemessen wird im Unterricht mit dem <b>Elektroskop</b>.</p>
+<table class="daten"><tr><th>Beispiel</th><th>Ladung</th></tr><tr><td>geriebener Luftballon</td><td>weniger als 0,000 001 C</td></tr><tr><td>Blitz</td><td>etwa 5 bis 20 C</td></tr></table>
+
+<h3>Das Elektroskop</h3>
+<div class="figs">${fig(elektroSvg(0, 'ungeladen'))}${fig(elektroSvg(25, 'wenig Ladung'))}${fig(elektroSvg(60, 'viel Ladung'))}</div>
+<ul>
+<li><b>Aufladen:</b> Stab und Zeiger sind gleichnamig geladen und stoßen sich ab, der Zeiger schlägt aus. Mehr Ladung bedeutet einen größeren Ausschlag.</li>
+<li><b>Entladen:</b> Berührst du den Teller mit der Hand, fließt die Ladung über deinen Körper zur Erde ab. Der Ausschlag geht auf null zurück.</li>
+<li>Lädst du mit einem PVC-Rohr (−) oder einem Glasstab (+) auf, sieht der Ausschlag <b>gleich</b> aus.</li>
+</ul>
+${mk(0, 'Ladung: Formelzeichen Q, Einheit 1 C (Coulomb). Das Elektroskop zeigt, OB ein Körper geladen ist und WIE VIEL Ladung er trägt – aber nicht die Ladungsart.')}
+
+<h3>Ladungsausgleich</h3>
+<p>Berühren sich ein negativ und ein positiv geladener Körper (oder sind sie durch einen Leiter verbunden), wandern <span class="neg">Elektronen</span> vom negativen zum positiven Körper, bis die Ladungen ausgeglichen sind. <b>Ein Blitz ist ein Ladungsausgleich.</b></p>
+${mk(0, 'Ladungsausgleich: Elektronen wandern vom negativ geladenen zum positiv geladenen Körper, bis die Ladungen ausgeglichen sind. Ein Blitz ist ein Ladungsausgleich.')}
+`;
+
+T(1, { afb: 1, typ: 'luecke', frage: 'Ergänze den Text.', text: 'Durch {=Reiben} werden Körper elektrisch geladen. Es gibt {=zwei|2} Ladungsarten: {=positive|positiv|plus} (+) und {=negative|negativ|minus} (−) Ladung. Gleichnamige Ladungen {=stoßen sich ab|stossen sich ab|stoßen sich gegenseitig ab|stossen sich gegenseitig ab}, ungleichnamige Ladungen {=ziehen sich an|ziehen sich gegenseitig an}.', tipp: 'Du hast Luftballons am Lederlappen gerieben. Und was machten gleiche Pole bei Magneten?', erkl: 'Gleichnamige Ladungen (+ und + oder − und −) stoßen sich ab, ungleichnamige (+ und −) ziehen sich an.' });
+T(1, { afb: 1, typ: 'mc', multi: true, frage: 'Welche Teilchen eines Atoms sind elektrisch geladen?', opts: [['Protonen', 1], ['Neutronen', 0, 'Neutronen sind ungeladen.'], ['Elektronen', 1], ['Atomkerne ohne Protonen', 0]], tipp: 'Denke an die Vorzeichen: Eines ist +, eines −, und eines hat keine Ladung.', erkl: 'Protonen sind positiv, Elektronen negativ geladen. Neutronen sind ungeladen.' });
+T(1, { afb: 1, typ: 'rf', aussage: 'Zwei positiv geladene Körper ziehen sich an.', wahr: false, gruende: [['Gleichnamige Ladungen stoßen sich ab, nur ungleichnamige ziehen sich an.', 1], ['Positive Ladungen ziehen alles an, was geladen ist.', 0], ['Körper mit gleicher Ladung sind immer neutral.', 0]], tipp: 'Sind „+ und +“ gleichnamig oder ungleichnamig?', erkl: 'Zwei positive Ladungen sind gleichnamig und stoßen sich daher ab.' });
+T(1, { afb: 1, typ: 'mc', frage: 'Welcher Teil des Atoms ist Nummer 2?', svg: function () { return atomSvg(7, 7, { marks: true, hull: true }); }, opts: [['Atomkern', 0], ['Atomhülle', 1], ['ein Proton', 0], ['ein Neutron', 0]], tipp: 'Nummer 2 zeigt auf den ganzen äußeren Bereich, in dem sich die Elektronen aufhalten.', erkl: 'Nummer 1 ist der Atomkern, Nummer 2 die Atomhülle mit den Elektronen, Nummer 3 ist ein einzelnes Elektron.' });
+T(1, { afb: 1, typ: 'kat', frage: 'Ordne die Teilchen zu: Wo im Atom sitzen sie?', kategorien: ['Atomkern', 'Atomhülle'], items: [['Protonen', 0], ['Neutronen', 0], ['Elektronen', 1]], tipp: 'Welche Teilchen sitzen fest innen, welche außen?', erkl: 'Protonen und Neutronen bilden den Atomkern. Die Elektronen sind in der Atomhülle außen. Deshalb gehen nur sie beim Reiben über.' });
+T(1, { afb: 1, typ: 'zuordnen', frage: 'Ordne jedem Begriff die passende Erklärung zu.', paare: [['Elektroskop', 'zeigt, ob und wie viel Ladung ein Körper trägt'], ['Coulomb (C)', 'Einheit der elektrischen Ladung'], ['Ladungstrennung', 'Elektronen gehen beim Reiben von einem Körper auf den anderen über'], ['Ladungsausgleich', 'Elektronen wandern vom negativen zum positiven Körper, bis die Ladungen ausgeglichen sind'], ['Influenz', 'Ladungsverschiebung in einem Körper, ohne dass ihn ein geladener Körper berührt']], tipp: 'Fange mit dem Begriff an, den du am sichersten kennst.', erkl: 'Das sind die Grundbegriffe des ersten Kapitels: Messgerät, Einheit, Ladungstrennung, Ladungsausgleich und Influenz.' });
+T(1, { afb: 1, typ: 'reihe', frage: 'Bringe die Schritte der Ladungstrennung bei Ballon und Lederlappen in die richtige Reihenfolge.', schritte: ['Ballon und Lederlappen sind ungeladen, beide enthalten gleich viele + und − Ladungen.', 'Du reibst den Ballon am Lederlappen.', 'Elektronen gehen vom Lederlappen auf den Ballon über.', 'Der Ballon hat zu viele Elektronen und ist negativ geladen.', 'Dem Lederlappen fehlen Elektronen, er ist positiv geladen.'], tipp: 'Zuerst der Ausgangszustand, dann das Reiben, dann der Übergang, dann die Folgen.', erkl: 'Beim Reiben werden nur Elektronen verschoben. So entstehen zwei entgegengesetzt geladene Körper. Es wurde keine Ladung erzeugt, sie wurde getrennt.' });
+T(1, { afb: 1, typ: 'luecke', lbl: 'Lückentext (Auswahl)', frage: 'Wähle jeweils die richtige Möglichkeit.', text: 'Die elektrische Ladung hat das Formelzeichen {?*Q|C|E} und die Einheit {?*Coulomb|Newton|Gramm}. Im Unterricht misst man sie mit dem {?*Elektroskop|Thermometer|Kompass}. Ein geriebener Luftballon trägt {?*weniger als 0,000 001 C|etwa 5 bis 20 C}, ein Blitz dagegen {?*etwa 5 bis 20 C|weniger als 0,000 001 C}.', tipp: 'Die Einheit ist nach einem französischen Physiker benannt. Ein Blitz ist viel gewaltiger als ein Luftballon.', erkl: 'Ladung: Formelzeichen Q, Einheit 1 C (Coulomb). Ein Blitz transportiert viel mehr Ladung als ein geriebener Luftballon.' });
+T(1, { afb: 2, typ: 'fehler', frage: 'Dieser Text enthält Fehler. Finde sie.', text: 'Ein Luftballon wird am Lederlappen gerieben. Dabei gehen ~!Protonen~ vom Lederlappen auf den Ballon über. Der Ballon ist danach ~!positiv~ geladen. Der Lederlappen ist ~positiv~ geladen. Beim Reiben wird neue Ladung ~!erzeugt~.', korrektur: 'Ein Luftballon wird am Lederlappen gerieben. Dabei gehen <b>Elektronen</b> vom Lederlappen auf den Ballon über. Der Ballon ist danach <b>negativ</b> geladen. Der Lederlappen ist positiv geladen. Beim Reiben wird Ladung <b>getrennt</b> (nicht erzeugt).', tipp: 'Es sind drei Fehler. Welche Teilchen sitzen außen und lassen sich ablösen? Und was bedeutet „zu viele Elektronen“?', erkl: 'Nur Elektronen gehen über. Ein Körper mit zu vielen Elektronen ist negativ. Ladung wird nicht erzeugt, sondern getrennt: Was der Ballon zu viel hat, fehlt dem Lappen.' });
+T(1, { afb: 2, typ: 'luecke', lbl: 'Lückentext (Auswahl)', frage: 'Das Elektroskop: Wähle jeweils die richtige Möglichkeit.', text: 'Wird ein Elektroskop aufgeladen, sind Stab und Zeiger {?*gleichnamig|ungleichnamig} geladen und {?*stoßen sich ab|ziehen sich an}. Der Zeiger schlägt aus. Je mehr Ladung, desto {?*größer|kleiner} ist der Ausschlag. Berührt man den Teller mit der Hand, fließt die Ladung über den Körper zur {?*Erde|Batterie} ab und der Ausschlag geht auf {?*null|das Maximum} zurück.', tipp: 'Zeiger und Stab bekommen dieselbe Ladungsart. Was passiert dann?', erkl: 'Gleichnamig geladene Teile stoßen sich ab, deshalb schlägt der Zeiger aus. Beim Entladen fließen die Elektronen über deinen Körper zur Erde ab.' });
+T(1, { afb: 2, typ: 'mc', frage: 'Welches Elektroskop trägt mehr Ladung?', svg: function () { return '<div class="two">' + fig(elektroSvg(25, 'Elektroskop A')) + fig(elektroSvg(65, 'Elektroskop B')) + '</div>'; }, opts: [['Elektroskop A', 0], ['Elektroskop B', 1], ['Beide gleich viel', 0], ['Das kann man am Ausschlag nicht erkennen', 0]], tipp: 'Wie hängt der Ausschlag mit der Ladung zusammen?', erkl: 'Je mehr Ladung, desto größer der Ausschlag. Bei B ist der Zeiger weiter ausgeschlagen, also trägt B mehr Ladung.' });
+T(1, { afb: 2, typ: 'mc', frage: 'Ein negativ geladener Körper und ein positiv geladener Körper werden mit einem Kupferdraht verbunden. Was passiert?', opts: [['Elektronen wandern vom negativen zum positiven Körper, bis die Ladungen ausgeglichen sind.', 1], ['Protonen wandern vom positiven zum negativen Körper.', 0, 'Protonen sitzen fest im Atomkern und wandern nicht.'], ['Elektronen wandern vom positiven zum negativen Körper.', 0, 'Es ist umgekehrt: Der negative Körper hat zu viele Elektronen.'], ['Nichts, weil Kupfer ein Isolator ist.', 0, 'Kupfer ist ein Metall und damit ein Leiter.']], tipp: 'Welcher Körper hat zu viele Elektronen, welcher zu wenige?', erkl: 'Der negative Körper hat zu viele Elektronen, der positive zu wenige. Über den Leiter wandern Elektronen zum positiven Körper: Ladungsausgleich.' });
+T(1, { afb: 2, typ: 'mc', frage: 'Du berührst den Teller eines aufgeladenen Elektroskops mit der Hand. Was geschieht?', opts: [['Der Ausschlag geht zurück, weil die Ladung über deinen Körper zur Erde abfließt.', 1], ['Der Ausschlag wird größer, weil du zusätzlich Ladung erzeugst.', 0], ['Nichts, weil Hände nicht leiten.', 0], ['Der Zeiger wechselt die Ladungsart.', 0]], tipp: 'Wohin kann die Ladung über deinen Körper gelangen?', erkl: 'Der Körper leitet. Die Ladung fließt zur Erde ab, das Elektroskop wird entladen und der Ausschlag geht auf null zurück.' });
+T(1, { afb: 2, typ: 'mc', frage: 'Welches Bild zeigt die Influenz am Papierschnipsel richtig? Der Ballon ist negativ geladen.', svg: null, grid: true, opts: [[fig(influenzSvg('ok'), 'Bild A'), 1], [fig(influenzSvg('swap'), 'Bild B'), 0], [fig(influenzSvg('beide'), 'Bild C'), 0]], fix: true, lbl: 'Skizze deuten', tipp: 'Der negative Ballon stößt Elektronen ab. Wohin gehen sie?', erkl: 'Die Elektronen im Papier werden vom negativen Ballon abgestoßen und wandern auf die abgewandte Seite. Die zugewandte Seite wird positiv (Bild A). In Bild B wäre es umgekehrt, in C wäre nichts getrennt.' });
+T(1, { afb: 3, typ: 'offen', frage: 'Nach dem Ausziehen eines Wollpullovers stehen deine Haare vom Kopf ab. Erkläre das mit Ladungstrennung und Coulombkraft.', muster: '<p>Beim Ausziehen reiben Pullover und Haare aneinander. Dabei gehen Elektronen von den Haaren auf die Wolle über (meist). Die Ladung wird getrennt: Die Haare sind jetzt positiv geladen, der Pullover negativ. Alle Haare tragen die gleiche (gleichnamige) Ladung. Gleichnamige Ladungen stoßen sich durch die Coulombkraft ab. Deshalb versuchen die Haare, möglichst weit voneinander wegzukommen, und stehen ab.</p>', check: ['Durch das Reiben gehen Elektronen von einem Körper auf den anderen über (Ladungstrennung).', 'Alle Haare tragen die gleiche Ladung.', 'Gleichnamige Ladungen stoßen sich ab (Coulombkraft).', 'Daher stehen die Haare auseinander / vom Kopf ab.'], tipp: 'Denke an den Ballon und den Lederlappen. Welche Ladung tragen alle Haare danach, und was tun gleiche Ladungen?' });
+T(1, { afb: 3, typ: 'offen', frage: 'Ein an der Wolle geriebener Luftballon bleibt an der ungeladenen Wand hängen. Erkläre mit Influenz.', muster: '<p>Der Ballon ist negativ geladen. Wenn er sich der ungeladenen Wand nähert, stößt er die Elektronen in der Wand ab. Sie verschieben sich ein Stück nach hinten, weg vom Ballon. Die Seite der Wand, die dem Ballon zugewandt ist, wird dadurch positiv. Die positive Seite ist näher am Ballon als die negative Seite. Je kleiner der Abstand, desto größer die Kraft: Die Anziehung überwiegt. Der Ballon wird von der Wand angezogen und bleibt hängen.</p>', check: ['Der Ballon ist negativ geladen, die Wand ist neutral.', 'Der Ballon stößt Elektronen in der Wand ab, sie verschieben sich auf die abgewandte Seite.', 'Die zugewandte Seite der Wand wird positiv.', 'Ungleichnamige Ladungen ziehen sich an (und die nähere positive Seite wirkt stärker): Ballon haftet.'], tipp: 'Zeichne Ballon und Wand und trage die Ladungen ein: Was machen die Elektronen der Wand, wenn der negative Ballon näher kommt?' });
+T(1, { afb: 3, typ: 'offen', frage: 'Jemand behauptet: „Mit dem Elektroskop sehe ich, dass mein Stab negativ geladen ist.“ Beurteile die Aussage.', muster: '<p>Die Aussage ist falsch. Das Elektroskop zeigt nur, <b>ob</b> ein Körper geladen ist und <b>wie viel</b> Ladung er trägt (je größer der Ausschlag, desto mehr Ladung). Die Ladungsart kann man nicht ablesen: Ein PVC-Rohr (−) und ein Glasstab (+) führen zu demselben Ausschlag, denn in beiden Fällen sind Stab und Zeiger gleichnamig geladen und stoßen sich ab. Man erkennt also nicht, ob der Stab positiv oder negativ ist.</p>', check: ['Das Elektroskop zeigt, OB ein Körper geladen ist.', 'Es zeigt auch, WIE VIEL Ladung er trägt (Größe des Ausschlags).', 'Die Ladungsart (+ oder −) zeigt es nicht, weil Stab und Zeiger in beiden Fällen gleichnamig geladen sind und sich abstoßen.', 'Die Behauptung ist daher falsch.'], tipp: 'Was sieht man beim Elektroskop bei einem PVC-Rohr, was bei einem Glasstab?' });
+T(1, { afb: 3, typ: 'offen', frage: 'Ein Blitz ist ein Ladungsausgleich. Erkläre, was dabei zwischen einer Gewitterwolke und der Erde passiert. Die Wolkenunterseite ist negativ geladen, die Erdoberfläche positiv.', muster: '<p>In der Gewitterwolke sind Ladungen getrennt worden: Die Unterseite hat zu viele Elektronen (negativ), die Erdoberfläche darunter ist positiv geladen. Zwischen beiden herrscht ein Ungleichgewicht. Bei einem Blitz wandern sehr viele Elektronen von der negativen Wolkenunterseite zur positiven Erde, bis die Ladungen ausgeglichen sind. Dabei werden etwa 5 bis 20 C transportiert, viel mehr als bei einem geriebenen Luftballon (weniger als 0,000 001 C).</p>', check: ['Die Wolkenunterseite hat zu viele Elektronen (negativ), die Erde ist positiv geladen.', 'Elektronen wandern vom negativen zum positiven Ort.', 'Das geht so lange, bis die Ladungen ausgeglichen sind (Ladungsausgleich).', 'Ein Blitz transportiert etwa 5 bis 20 C, ein Luftballon trägt weniger als 0,000 001 C.'], tipp: 'Welche Richtung nehmen die Elektronen beim Ladungsausgleich?' });
+
+/* ---------- Kapitel 2 ---------- */
+CH[1].lernen = `
+<h3>Die Coulombkraft</h3>
+<p>Die Kraft zwischen geladenen Körpern heißt <b>Coulombkraft</b>. Gleichnamige Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Wie stark die Kraft ist, hängt von den Ladungen und vom Abstand ab:</p>
+${mk(1, 'Je größer die Ladungen, desto größer die Coulombkraft. Je größer der Abstand, desto kleiner die Kraft.')}
+<table class="daten"><tr><th>Was du änderst</th><th>Die Kraft wird …</th></tr>
+<tr><td>eine Ladung verdoppeln</td><td>2-mal so groß</td></tr>
+<tr><td>beide Ladungen verdoppeln</td><td>4-mal so groß</td></tr>
+<tr><td>Abstand verdoppeln</td><td>nur noch ein Viertel</td></tr>
+<tr><td>Abstand halbieren</td><td>4-mal so groß</td></tr>
+<tr><td>Ladung verdoppeln und Abstand halbieren</td><td>2 · 4 = 8-mal so groß</td></tr></table>
+${mk(1, 'Eine Ladung verdoppeln: Kraft 2-mal so groß. Abstand verdoppeln: Kraft nur noch ein Viertel. Abstand halbieren: Kraft 4-mal so groß. Wirken mehrere Änderungen zusammen, multiplizierst du die Faktoren.')}
+
+<h3>Das elektrische Feld und Feldlinien</h3>
+<p>Um jeden geladenen Körper gibt es ein <b>elektrisches Feld</b>. In ihm wirkt auf andere geladene Körper eine Kraft. Man zeichnet das Feld mit <b>Feldlinien</b>.</p>
+${mk(1, 'Um jeden geladenen Körper gibt es ein elektrisches Feld, in dem auf andere Ladungen eine Kraft wirkt. Feldlinien zeigen von + nach −. Je dichter die Feldlinien, desto stärker das Feld. Feldlinien schneiden sich nie.')}
+<div class="figs">
+${fig(fieldSvg(PL), 'positive Ladung')}${fig(fieldSvg(MI), 'negative Ladung')}${fig(fieldSvg(PM), '+ und −')}
+${fig(fieldSvg(MM), 'zwei negative Ladungen')}${fig(fieldSvg(PP), 'zwei positive Ladungen')}${fig(fieldPlates(), 'zwei entgegengesetzt geladene Platten')}
+</div>
+<p>Bei <b>zwei gleichnamigen Ladungen</b> weichen sich die Linien aus. In der Mitte dazwischen gibt es einen (fast) feldfreien Bereich. Zwischen <b>zwei Platten</b> verlaufen die Linien parallel und gleichmäßig verteilt von + nach −: Das Feld ist überall gleich stark.</p>
+
+<h3>Der Ball zwischen den geladenen Platten</h3>
+<div class="figs">${fig(fieldPlates({ ball: { x: 110, s: '+' } }), 'positiver Ball: von + abgestoßen, von − angezogen')}</div>
+<p>Links ist die Platte +, rechts −. Der Ball berührt die positive Platte: Elektronen fließen vom Ball auf die Platte, der Ball wird <span class="pos">positiv</span>. Jetzt wird er von der positiven Platte <b>abgestoßen</b> und von der negativen <b>angezogen</b>. An der negativen Platte nimmt er Elektronen auf und wird <span class="neg">negativ</span>. Nun wird er zurückgestoßen und von der positiven Platte angezogen. So pendelt er hin und her und <b>transportiert dabei Elektronen von der negativen zur positiven Platte</b>.</p>
+${mk(1, 'Pendelnder Ball: Er wird an jeder Platte umgeladen, an der positiven positiv, an der negativen negativ, und pendelt so hin und her. Dabei transportiert er Elektronen von der negativen zur positiven Platte.')}
+
+<h3>Vom Atom zum Ion</h3>
+<div class="figs">${fig(atomSvg(11, 11), 'Na-Atom: 11 Protonen, 11 Elektronen → neutral')}${fig(atomSvg(11, 10), 'Na⁺-Ion: 11 Protonen, 10 Elektronen → positiv')}</div>
+<p>Ein Natrium-Atom hat 11 Protonen (+) und 11 Elektronen (−), nach außen ist es neutral. Gibt es ein Elektron ab, hat es nur noch 10 Elektronen: Es ist positiv geladen (Na⁺). Elektrisch geladene Atome heißen <b>Ionen</b>.</p>
+${mk(1, 'Gibt ein Atom Elektronen ab, wird es ein positives Ion. Nimmt es Elektronen auf, wird es ein negatives Ion. Die Zahl der Protonen ändert sich dabei nicht, sonst wäre es ein anderes Element.')}
+`;
+
+T(2, { afb: 1, typ: 'luecke', lbl: 'Je-desto', frage: 'Wähle die richtige Möglichkeit.', text: 'Je größer die Ladungen, desto {?*größer|kleiner} ist die Coulombkraft. Je größer der Abstand zwischen den Ladungen, desto {?*kleiner|größer} ist die Kraft. Die Kraft zwischen geladenen Körpern heißt {?*Coulombkraft|Schwerkraft|Reibungskraft}.', tipp: 'Denke an zwei Ballons: Näher aneinander → wirkt die Kraft stärker oder schwächer?', erkl: 'Mehr Ladung bedeutet mehr Kraft. Mehr Abstand bedeutet weniger Kraft.' });
+T(2, { afb: 1, typ: 'luecke', frage: 'Ergänze die Merksätze zu den Feldlinien.', text: 'Feldlinien zeigen von {?*+|−} nach {?*−|+}. Je {?*dichter|weiter auseinander} die Feldlinien, desto stärker das Feld. Feldlinien {?*schneiden sich nie|schneiden sich oft}. Um jeden geladenen Körper gibt es ein elektrisches {?*Feld|Gewicht}.', tipp: 'Die Linien zeigen in die Richtung, in die eine positive Probeladung wandern würde.', erkl: 'Feldlinien zeigen von + nach −, dichte Linien bedeuten ein starkes Feld, und sie schneiden sich nie.' });
+T(2, { afb: 1, typ: 'mc', lbl: 'Skizze deuten', grid: true, fix: true, frage: 'Welches Bild zeigt die Feldlinien einer einzelnen positiven Ladung richtig?', opts: [[fig(fieldSvg(PL), 'Bild A'), 1], [fig(fieldSvg(PL, { flip: true }), 'Bild B'), 0], [fig(fieldSvg(MI), 'Bild C'), 0]], tipp: 'Wohin zeigen Feldlinien: von + weg oder zu + hin?', erkl: 'Von einer positiven Ladung gehen die Feldlinien radial nach außen (Bild A). In B zeigen die Pfeile falsch herum. Bild C zeigt die Feldlinien einer negativen Ladung (die Pfeile zeigen zur Ladung hin).' });
+T(2, { afb: 1, typ: 'kat', frage: 'Atom, positives Ion oder negatives Ion? Ordne zu.', kategorien: ['Atom (neutral)', 'positives Ion', 'negatives Ion'], items: [['11 Protonen, 11 Elektronen', 0], ['11 Protonen, 10 Elektronen', 1], ['17 Protonen, 17 Elektronen', 0], ['17 Protonen, 18 Elektronen', 2], ['12 Protonen, 10 Elektronen', 1], ['8 Protonen, 10 Elektronen', 2]], tipp: 'Vergleiche die Zahl der Protonen (+) mit der Zahl der Elektronen (−).', erkl: 'Gleich viele Protonen und Elektronen: neutral. Mehr Protonen als Elektronen: positives Ion. Mehr Elektronen als Protonen: negatives Ion.' });
+T(2, { afb: 1, typ: 'luecke', frage: 'Vom Atom zum Ion.', text: 'Ein Natrium-Atom hat {=11|elf} Protonen und {=11|elf} Elektronen und ist nach außen {=neutral|ungeladen}. Gibt es ein Elektron ab, hat es nur noch {=10|zehn} Elektronen und ist {=positiv|plus} geladen (Na⁺). Elektrisch geladene Atome heißen {=Ionen|Ion}.', tipp: '11 Protonen bleiben, 1 Elektron geht weg. Was überwiegt dann?', erkl: 'Ein Elektron weniger heißt: 11 positive und nur 10 negative Ladungen, also insgesamt positiv.' });
+T(2, { afb: 1, typ: 'reihe', frage: 'Bringe den Ablauf des pendelnden Balls zwischen den Platten (links +, rechts −) in die richtige Reihenfolge.', schritte: ['Der Ball berührt die positive Platte.', 'Elektronen fließen vom Ball auf die Platte, der Ball wird positiv.', 'Die positive Platte stößt den Ball ab, die negative zieht ihn an: Er fliegt zur negativen Platte.', 'An der negativen Platte nimmt der Ball Elektronen auf und wird negativ.', 'Die negative Platte stößt ihn ab, die positive zieht ihn an: Er fliegt zurück. Das Spiel beginnt von vorn.'], tipp: 'Beginne mit der Berührung der positiven Platte und frage dich bei jedem Schritt: Welche Ladung hat der Ball jetzt?', erkl: 'Der Ball wird an jeder Platte umgeladen und deshalb abgestoßen und von der anderen Platte angezogen. Er pendelt so hin und her.' });
+T(2, { afb: 2, typ: 'mc', frage: 'Zwei geladene Kugeln stehen im gleichen Abstand. Du verdoppelst die Ladung einer Kugel. Wie ändert sich die Coulombkraft?', opts: [['Sie bleibt gleich.', 0], ['Sie wird 2-mal so groß.', 1], ['Sie wird 4-mal so groß.', 0], ['Sie wird halb so groß.', 0]], tipp: 'Je-desto: Doppelte Ladung → …?', erkl: 'Die Kraft ist proportional zur Ladung: Verdoppelst du eine Ladung, wird die Kraft 2-mal so groß. (Verdoppeln beider Ladungen: 4-mal.)' });
+T(2, { afb: 2, typ: 'luecke', lbl: 'Was passiert mit der Kraft?', frage: 'Zwei geladene Kugeln wirken mit einer Kraft aufeinander. Wähle aus, wie sich die Kraft ändert.', text: 'Der Abstand wird verdoppelt: Die Kraft wird {?*nur noch ein Viertel so groß|halb so groß|doppelt so groß|4-mal so groß}. Der Abstand wird halbiert: Die Kraft wird {?*4-mal so groß|doppelt so groß|nur noch ein Viertel so groß|halb so groß}. Beide Ladungen werden verdoppelt: Die Kraft wird {?*4-mal so groß|doppelt so groß|8-mal so groß|nur noch halb so groß}.', tipp: 'Abstand: der Faktor 2 wirkt „doppelt“ (2 · 2 = 4), aber in die andere Richtung. Bei zwei Ladungen: 2 · 2.', erkl: 'Abstand ×2 → Kraft ¼. Abstand ÷2 → Kraft ×4. Beide Ladungen ×2 → 2 · 2 = 4-mal so große Kraft.' });
+T(2, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', grid: true, fix: true, frage: 'Welches Bild zeigt die Feldlinien zwischen zwei negativen Ladungen richtig?', opts: [[fig(fieldSvg(MM), 'Bild A'), 1], [fig(fieldSvg(PM, { signs: ['-', '-'] }), 'Bild B'), 0], [fig(fieldSvg(MM, { flip: true }), 'Bild C'), 0]], tipp: 'Gleichnamige Ladungen stoßen sich ab. Was heißt das für die Feldlinien in der Mitte?', erkl: 'Bei zwei gleichnamigen Ladungen weichen sich die Linien aus (Bild A), in der Mitte ist ein feldfreier Bereich. Bild B zeigt Linien wie bei + und −, in Bild C zeigen die Pfeile von den negativen Ladungen weg, statt zu ihnen hin.' });
+T(2, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return fieldSvg(PM, { points: [{ x: 108, y: 90, l: 'A' }, { x: 150, y: 40, l: 'B' }, { x: 270, y: 190, l: 'C' }] }); }, frage: 'An welchem der markierten Punkte ist das elektrische Feld am stärksten?', opts: [['Punkt A', 1], ['Punkt B', 0], ['Punkt C', 0]], fix: true, tipp: 'Wo liegen die Feldlinien am dichtesten?', erkl: 'Je dichter die Feldlinien, desto stärker das Feld. Nahe an der positiven Ladung (Punkt A) liegen die Linien am dichtesten, bei C kaum noch Linien.' });
+T(2, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return fieldPlates(); }, frage: 'Was zeigt das Feldlinienbild zwischen den beiden Platten?', opts: [['Das Feld ist überall zwischen den Platten gleich stark, die Feldlinien verlaufen parallel von + nach −.', 1], ['Das Feld ist in der Mitte stärker als an den Platten.', 0], ['Die Feldlinien zeigen von der rechten (−) zur linken (+) Platte.', 0, 'Feldlinien zeigen von + nach −, also von links nach rechts.'], ['Zwischen den Platten gibt es kein Feld.', 0]], tipp: 'Schau auf Abstand und Richtung der Linien.', erkl: 'Gleichmäßig verteilte, parallele Linien bedeuten ein überall gleich starkes Feld. Die Richtung ist von + nach −.' });
+T(2, { afb: 2, typ: 'fehler', frage: 'Diese Beschreibung des pendelnden Balls enthält Fehler. Finde sie.', text: 'Der Ball berührt die positive Platte. Dabei fließen Elektronen ~!von der Platte auf den Ball~. Der Ball ist danach ~positiv~ geladen und wird von der positiven Platte ~!angezogen~. Er fliegt zur negativen Platte und nimmt dort ~Elektronen~ auf.', korrektur: 'Der Ball berührt die positive Platte. Dabei fließen Elektronen <b>vom Ball auf die Platte</b>. Der Ball ist danach positiv geladen und wird von der positiven Platte <b>abgestoßen</b>. Er fliegt zur negativen Platte und nimmt dort Elektronen auf.', tipp: 'Die positive Platte hat zu wenige Elektronen. Woher bekommt sie welche? Und: Gleiche Ladungen …?', erkl: 'Die positive Platte zieht Elektronen vom Ball an, deshalb wird der Ball positiv. Weil beide dann positiv sind, stoßen sie sich ab.' });
+T(2, { afb: 2, typ: 'rf', aussage: 'Ein Atom wird zum positiven Ion, wenn es ein Proton abgibt.', wahr: false, gruende: [['Protonen sitzen fest im Kern. Ein positives Ion entsteht, wenn das Atom Elektronen abgibt.', 1], ['Atome können gar keine Ionen werden.', 0], ['Ein positives Ion entsteht, wenn das Atom Elektronen aufnimmt.', 0]], tipp: 'Was lässt sich beim Reiben ablösen: Teilchen im Kern oder in der Hülle?', erkl: 'Nur Elektronen der Hülle werden abgegeben oder aufgenommen. Würde sich die Protonenzahl ändern, wäre es ein anderes Element.' });
+T(2, { afb: 3, typ: 'offen', frage: 'Bei zwei geladenen Kugeln wird eine Ladung verdoppelt und gleichzeitig der Abstand halbiert. Bestimme, wie sich die Kraft ändert, und begründe.', muster: '<p>Die Kraft wird <b>8-mal so groß</b>. Begründung: Eine Ladung verdoppeln macht die Kraft 2-mal so groß. Den Abstand halbieren macht sie 4-mal so groß. Beide Änderungen wirken zusammen, also 2 · 4 = 8.</p>', check: ['Ladung verdoppelt → Kraft 2-mal so groß.', 'Abstand halbiert → Kraft 4-mal so groß.', 'Die Faktoren werden multipliziert.', 'Ergebnis: 8-mal so groß.'], tipp: 'Teile die Aufgabe in zwei Schritte und verknüpfe die Ergebnisse.' });
+T(2, { afb: 3, typ: 'mc', frage: 'Beide Ladungen werden verdoppelt und gleichzeitig wird auch der Abstand verdoppelt. Wie ändert sich die Kraft?', opts: [['Sie bleibt gleich groß.', 1], ['Sie wird 4-mal so groß.', 0], ['Sie wird 2-mal so groß.', 0], ['Sie wird nur noch ein Viertel so groß.', 0]], tipp: 'Rechne die Faktoren einzeln aus: Ladungen, dann Abstand.', erkl: 'Beide Ladungen ×2 → Kraft ×4. Abstand ×2 → Kraft ×¼. Zusammen: 4 · ¼ = 1, die Kraft bleibt gleich.' });
+T(2, { afb: 3, typ: 'offen', frage: 'Ein Ball pendelt zwischen zwei geladenen Platten, die von einer Influenzmaschine aufgeladen werden. Die Influenzmaschine wird ausgeschaltet. Begründe, warum der Ball nach einiger Zeit aufhört zu pendeln.', muster: '<p>Bei jedem Pendeln transportiert der Ball Elektronen von der negativen zur positiven Platte. Dadurch gleichen sich die Ladungen der Platten immer weiter aus. Solange die Influenzmaschine läuft, lädt sie die Platten nach. Ist sie ausgeschaltet, sind die Platten nach einiger Zeit nicht mehr (oder kaum noch) geladen. Dann gibt es kein starkes Feld und keine Coulombkraft mehr, die den Ball hin- und herbewegt. Der Ball hört auf zu pendeln.</p>', check: ['Der Ball transportiert bei jedem Hin und Her Elektronen von der negativen zur positiven Platte.', 'Dadurch gleichen sich die Ladungen der Platten aus.', 'Ohne Influenzmaschine werden die Platten nicht nachgeladen.', 'Ohne Ladung auf den Platten gibt es keine Coulombkraft mehr: Der Ball pendelt nicht weiter.'], tipp: 'Was bringt der Ball bei jedem Pendeln von der einen zur anderen Platte?' });
+T(2, { afb: 3, typ: 'offen', frage: 'Ein Atom hat 17 Protonen und 18 Elektronen. Beurteile, ob es ein Atom oder ein Ion ist, und gib die Ladung an.', muster: '<p>Es ist ein <b>Ion</b>, kein neutrales Atom: Ein neutrales Atom hätte 17 Elektronen (gleich viele wie Protonen). Hier gibt es ein Elektron zu viel: 17 positive und 18 negative Ladungen. Insgesamt überwiegt die negative Ladung um eine Einheit, es ist ein <b>negatives Ion</b>. Es hat ein Elektron aufgenommen. Die Zahl der Protonen (17) ist gleich geblieben, es ist also dasselbe Element.</p>', check: ['Ein neutrales Atom hätte gleich viele Protonen wie Elektronen (17).', 'Hier gibt es mehr Elektronen als Protonen (18 zu 17).', 'Es ist ein negatives Ion (ein Elektron aufgenommen).', 'Die Protonenzahl hat sich nicht geändert.'], tipp: 'Vergleiche die beiden Zahlen. Welche Ladungsart überwiegt?' });
+/* ---------- Kapitel 3 ---------- */
+CH[2].lernen = `
+${mk(2, 'Der elektrische Strom hat vier Wirkungen: Wärmewirkung, Lichtwirkung, magnetische Wirkung und chemische Wirkung. Bei jeder Wirkung wird elektrische Energie in eine andere Energieform umgewandelt.')}
+<div class="eff">
+<div><b>Wärmewirkung</b><br>Strom durch einen Draht → er wird warm. Elektrische Energie → thermische Energie (Wärme).</div>
+<div><b>Lichtwirkung</b><br>Elektrische Energie → Lichtenergie.</div>
+<div><b>Magnetische Wirkung</b><br>Gegenstände aus Eisen werden angezogen. Elektrische Energie → oft Bewegungsenergie.</div>
+<div><b>Chemische Wirkung</b><br>Durch bestimmte Flüssigkeiten fließt Strom → neue Stoffe entstehen.</div>
+</div>
+
+<h3>Wärmewirkung</h3>
+<p>Fließt Strom durch einen Draht, wird er warm. Bei <b>gleichem Strom</b> wird ein <b>dünner Draht viel heißer</b> als ein dicker. Bei genug Strom glüht er. Genutzt wird das in <b>Wasserkocher, Föhn, Herdplatte, Toaster</b> (Heizdrähte). Manchmal ist die Wärme <b>unerwünscht</b>: Ladekabel, Handy und Laptop werden warm, diese Energie geht verloren. Fließt zu viel Strom, kann ein Kabel so heiß werden, dass ein Brand entsteht. Deshalb gibt es <b>Sicherungen</b>.</p>
+${mk(2, 'Wärmewirkung: Ein stromdurchflossener Draht wird warm, ein dünner Draht bei gleichem Strom viel heißer als ein dicker. Genutzt in Wasserkocher, Föhn, Herdplatte, Toaster. Unerwünscht, wenn Geräte warm werden (Energie geht verloren). Sicherungen verhindern Brände.')}
+
+<h3>Lichtwirkung</h3>
+<table class="daten"><tr><th></th><th>Glühlampe</th><th>LED</th></tr>
+<tr><td>Wie leuchtet sie?</td><td>sehr dünner Draht glüht</td><td>winziges Bauteil aus besonderem Material leuchtet direkt</td></tr>
+<tr><td>Energie → Licht</td><td>nur etwa 5 %, der Rest wird Wärme</td><td>viel mehr, braucht für gleiche Helligkeit viel weniger Energie</td></tr>
+<tr><td>Temperatur</td><td>sehr heiß</td><td>bleibt fast kalt</td></tr>
+<tr><td>Lebensdauer</td><td>ca. 1000 Stunden</td><td>15 000 Stunden und länger</td></tr></table>
+<p>Auch <b>Gase</b> können leuchten (Blitz, Leuchtreklame, gelbe Straßenlaternen).</p>
+${mk(2, 'Lichtwirkung: Die Glühlampe wandelt nur etwa 5 % der Energie in Licht um, der Rest wird Wärme (Lebensdauer ca. 1000 h). Die LED leuchtet direkt, bleibt fast kalt, braucht viel weniger Energie und hält 15 000 h und länger.')}
+
+<h3>Magnetische Wirkung</h3>
+<p>Wo Strom fließt, können Gegenstände aus <b>Eisen</b> angezogen werden. Ein <b>Elektromagnet</b> ist nur magnetisch, solange Strom fließt. Ohne Strom ist er so gut wie gar nicht magnetisch. Man kann ihn also <b>ein- und ausschalten</b>. Genutzt in Lautsprecher, Türklingel, Elektromotor und Schrottplatz-Kran. Beim Kran hängt das Auto am Elektromagneten, wenn der Strom an ist. Wird der Strom ausgeschaltet, fällt es herunter. Ein Dauermagnet geht nicht, weil man ihn nicht ausschalten kann: Das Auto bliebe hängen.</p>
+${mk(2, 'Magnetische Wirkung: Ein Elektromagnet ist nur magnetisch, solange Strom fließt, und lässt sich ein- und ausschalten. Genutzt in Lautsprecher, Türklingel, Elektromotor, Schrottplatz-Kran (elektrische Energie → oft Bewegungsenergie).')}
+
+<h3>Chemische Wirkung</h3>
+<p>Fließt Strom durch bestimmte Flüssigkeiten, können neue Stoffe entstehen. Genutzt beim <b>Verchromen</b> (Wasserhahn), <b>Vergolden</b> (Modeschmuck), bei der Herstellung von <b>Aluminium</b> aus Aluminiumoxid und beim <b>Laden eines Akkus</b>: Elektrische Energie wird als chemische Energie gespeichert und beim Benutzen wieder in elektrische umgewandelt.</p>
+<div class="figs">${fig(verkupfernSvg())}</div>
+<p><b>Verkupfern:</b> Schlüssel und Kupferplatte hängen in einer blauen Kupferlösung, in der positiv geladene Kupferteilchen (Kupfer-Ionen) schwimmen. Der Schlüssel wird mit dem <span class="neg">Minuspol</span> verbunden, die Kupferplatte mit dem <span class="pos">Pluspol</span>. Die positiv geladenen Kupferteilchen werden vom negativ geladenen Schlüssel angezogen, wandern zu ihm und lagern sich als Kupferschicht ab.</p>
+${mk(2, 'Chemische Wirkung: Fließt Strom durch bestimmte Flüssigkeiten, können neue Stoffe entstehen (Verchromen, Vergolden, Aluminium-Herstellung, Akku laden). Beim Verkupfern hängt der Schlüssel am Minuspol und zieht die positiven Kupferteilchen an.')}
+<p>Viele Geräte nutzen <b>mehrere</b> Wirkungen. Die Glühlampe nutzt die Lichtwirkung, wird aber auch heiß (Wärmewirkung).</p>
+`;
+
+T(3, { afb: 1, typ: 'kat', frage: 'Welche Wirkung des elektrischen Stroms wird genutzt? Ordne zu.', kategorien: ['Wärmewirkung', 'Lichtwirkung', 'magnetische Wirkung', 'chemische Wirkung'], items: [['Toaster', 0], ['Herdplatte', 0], ['LED-Lampe', 1], ['Leuchtreklame', 1], ['Türklingel', 2], ['Lautsprecher', 2], ['Verchromen eines Wasserhahns', 3], ['Laden eines Akkus', 3]], tipp: 'Toaster und Herdplatte haben Heizdrähte. Die Türklingel zieht mit einem Elektromagneten einen Klöppel an.', erkl: 'Heizdrähte: Wärmewirkung. Lampen: Lichtwirkung. Klingel und Lautsprecher: magnetische Wirkung. Verchromen und Akku laden: neue Stoffe entstehen, chemische Wirkung.' });
+T(3, { afb: 1, typ: 'luecke', frage: 'Ergänze die vier Wirkungen.', text: 'Der elektrische Strom hat vier Wirkungen: {=Wärmewirkung|Wärme|Waermewirkung|thermische Wirkung}, {=Lichtwirkung|Licht}, {=magnetische|magnetisch|magnetische Wirkung} Wirkung und {=chemische|chemisch|chemische Wirkung} Wirkung. Bei jeder Wirkung wird {=elektrische|elektrische Energie} Energie in eine andere Energieform umgewandelt.', tipp: 'Wärme, Licht, Magnet, Chemie.', erkl: 'Das sind die vier Wirkungen. Bei jeder wird elektrische Energie in eine andere Energieform (z. B. Wärme, Licht, Bewegung) umgewandelt.' });
+T(3, { afb: 1, typ: 'mc', frage: 'Durch einen dünnen und einen dicken Draht fließt der gleiche Strom. Was beobachtest du?', opts: [['Der dünne Draht wird viel heißer.', 1], ['Der dicke Draht wird viel heißer.', 0], ['Beide bleiben kalt.', 0], ['Beide werden gleich heiß.', 0]], tipp: 'Denke an den Glühdraht in der Glühlampe: Er ist sehr dünn.', erkl: 'Bei gleichem Strom wird der dünne Draht viel heißer. Darum ist der Glühdraht einer Glühlampe sehr dünn, und darum haben Kabel für große Ströme dicke Adern.' });
+T(3, { afb: 1, typ: 'rf', aussage: 'Ein Elektromagnet ist nur magnetisch, solange Strom fließt.', wahr: true, gruende: [['Ohne Strom ist er so gut wie gar nicht magnetisch, man kann ihn also ein- und ausschalten.', 1], ['Er ist immer magnetisch, aber nur manchmal stark.', 0], ['Er ist nur magnetisch, wenn er warm ist.', 0]], tipp: 'Denke an den Schrottplatz-Kran.', erkl: 'Ein Elektromagnet lässt sich mit dem Strom ein- und ausschalten. Das ist sein großer Vorteil gegenüber dem Dauermagneten.' });
+T(3, { afb: 1, typ: 'mc', multi: true, frage: 'Welche Beispiele nutzen die chemische Wirkung des elektrischen Stroms?', opts: [['Verchromen eines Wasserhahns', 1], ['Vergolden von Modeschmuck', 1], ['Herstellung von Aluminium aus Aluminiumoxid', 1], ['Toaster', 0, 'Der Toaster nutzt die Wärmewirkung.'], ['Türklingel', 0, 'Die Türklingel nutzt die magnetische Wirkung.']], tipp: 'Bei der chemischen Wirkung entstehen neue Stoffe oder neue Schichten.', erkl: 'Verchromen, Vergolden und die Aluminium-Herstellung sind chemische Wirkungen. Toaster (Wärme) und Türklingel (Magnetismus) gehören nicht dazu.' });
+T(3, { afb: 1, typ: 'reihe', frage: 'Bringe das Verkupfern eines Schlüssels in die richtige Reihenfolge.', schritte: ['Schlüssel und Kupferplatte werden in die blaue Kupferlösung gehängt.', 'Der Schlüssel wird mit dem Minuspol, die Kupferplatte mit dem Pluspol verbunden.', 'Die positiv geladenen Kupferteilchen werden vom negativ geladenen Schlüssel angezogen.', 'Die Kupferteilchen wandern zum Schlüssel.', 'Sie lagern sich dort als Kupferschicht ab.'], tipp: 'Erst der Aufbau, dann der Anschluss, dann die Wanderung der Teilchen.', erkl: 'Der Schlüssel am Minuspol ist negativ geladen. Er zieht die positiven Kupferteilchen an, sie wandern zu ihm und bilden die Kupferschicht.' });
+T(3, { afb: 2, typ: 'luecke', lbl: 'Lückentext (Auswahl)', frage: 'Glühlampe und LED.', text: 'Bei der Glühlampe werden nur etwa {?*5 %|50 %|95 %} der Energie zu Licht, der Rest wird {?*Wärme|Strom}. Ihre Lebensdauer beträgt etwa {?*1000|15 000} Stunden. Die LED leuchtet {?*direkt|durch einen glühenden Draht}, bleibt fast {?*kalt|heiß} und hält {?*15 000|1000} Stunden und länger.', tipp: 'Eine Glühlampe wird sehr heiß, das ist verschwendete Energie.', erkl: 'Die Glühlampe wandelt etwa 95 % der Energie in Wärme um. Die LED leuchtet direkt, wird kaum warm und hält viel länger.' });
+T(3, { afb: 2, typ: 'fehler', frage: 'Dieser Text über den Schrottplatz-Kran enthält Fehler. Finde sie.', text: 'Der Kran hebt Autos mit einem Elektromagneten. Ein Elektromagnet ist ~!auch ohne Strom stark magnetisch~. Man kann ihn mit dem Strom ~ein- und ausschalten~. Beim Ausschalten ~!bleibt das Auto am Magneten hängen~. Mit einem Dauermagneten ~ginge das nicht~.', korrektur: 'Der Kran hebt Autos mit einem Elektromagneten. Ein Elektromagnet ist <b>nur magnetisch, solange Strom fließt</b>. Man kann ihn mit dem Strom ein- und ausschalten. Beim Ausschalten <b>fällt das Auto herunter</b>. Mit einem Dauermagneten ginge das nicht.', tipp: 'Was passiert mit dem Elektromagneten, wenn kein Strom mehr fließt?', erkl: 'Ohne Strom ist der Elektromagnet so gut wie nicht magnetisch, das Auto fällt herunter. Genau das will der Kranführer.' });
+T(3, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return verkupfernSvg(); }, frage: 'Ein Schlüssel (A) soll verkupfert werden. Wie müssen Schlüssel und Kupferplatte (B) angeschlossen werden?', opts: [['Schlüssel A an den Minuspol, Kupferplatte B an den Pluspol.', 1], ['Schlüssel A an den Pluspol, Kupferplatte B an den Minuspol.', 0, 'Dann würde der Schlüssel die positiven Kupferteilchen abstoßen.'], ['Beide an den Pluspol.', 0], ['Schlüssel und Platte werden gar nicht angeschlossen.', 0]], tipp: 'Die Kupferteilchen in der Lösung sind positiv geladen. Wohin sollen sie wandern?', erkl: 'Der Schlüssel muss negativ geladen sein (Minuspol), damit er die positiven Kupferteilchen anzieht. Sie lagern sich dann als Kupferschicht an ihm ab.' });
+T(3, { afb: 2, typ: 'mc', frage: 'Ein Akku wird geladen. Welche Energieumwandlung findet statt?', opts: [['elektrische Energie → chemische Energie', 1], ['chemische Energie → elektrische Energie', 0, 'Das passiert beim Benutzen, nicht beim Laden.'], ['elektrische Energie → Lichtenergie', 0], ['thermische Energie → elektrische Energie', 0]], tipp: 'Beim Laden wird Energie im Akku gespeichert, und zwar in Form von neuen Stoffen.', erkl: 'Beim Laden wandelt die chemische Wirkung elektrische Energie in chemische Energie um. Beim Benutzen läuft es umgekehrt.' });
+T(3, { afb: 2, typ: 'rf', aussage: 'Die Wärme, die beim Laden eines Handys entsteht, ist erwünscht.', wahr: false, gruende: [['Sie ist unerwünscht: Diese Energie geht für das Laden verloren.', 1], ['Sie ist erwünscht, weil das Handy dann schneller lädt.', 0], ['Beim Laden entsteht überhaupt keine Wärme.', 0]], tipp: 'Wozu soll die Energie beim Laden benutzt werden?', erkl: 'Die Wärmewirkung tritt hier nebenbei auf. Die in Wärme umgewandelte Energie steht nicht mehr zum Laden zur Verfügung.' });
+T(3, { afb: 2, typ: 'mc', frage: 'Warum gibt es in Häusern Sicherungen?', opts: [['Sie unterbrechen den Strom, bevor ein Kabel durch zu viel Strom so heiß wird, dass ein Brand entsteht.', 1], ['Sie machen den Strom stärker.', 0], ['Sie laden die Geräte auf.', 0], ['Sie sorgen dafür, dass Kabel leuchten.', 0]], tipp: 'Welche Wirkung des Stroms kann ein Kabel gefährlich machen?', erkl: 'Zu viel Strom macht Kabel heiß (Wärmewirkung). Die Sicherung schaltet dann ab und verhindert einen Brand.' });
+T(3, { afb: 2, typ: 'zuordnen', frage: 'Ordne jeder Wirkung die passende Energieumwandlung zu.', paare: [['Wärmewirkung (Toaster)', 'elektrische Energie → thermische Energie'], ['Lichtwirkung (LED)', 'elektrische Energie → Lichtenergie'], ['magnetische Wirkung (Elektromotor)', 'elektrische Energie → Bewegungsenergie'], ['chemische Wirkung (Akku laden)', 'elektrische Energie → chemische Energie']], tipp: 'Auf der linken Seite steht, was entsteht oder was genutzt wird.', erkl: 'Bei jeder Wirkung wird elektrische Energie in eine andere Energieform umgewandelt.' });
+T(3, { afb: 2, typ: 'mc', frage: 'Ben benutzt am Schrottplatz-Kran einen Elektromagneten. Warum ist ein Dauermagnet dafür ungeeignet?', opts: [['Ein Dauermagnet lässt sich nicht ausschalten, das Auto würde nicht mehr herunterfallen.', 1], ['Ein Dauermagnet zieht kein Eisen an.', 0], ['Ein Dauermagnet ist zu schwach, um irgendetwas zu halten.', 0], ['Ein Dauermagnet wird sofort heiß.', 0]], tipp: 'Was soll nach dem Knopfdruck über der Schrottpresse passieren?', erkl: 'Das Auto soll über der Presse loslassen. Der Elektromagnet verliert ohne Strom fast seine ganze magnetische Wirkung, der Dauermagnet nicht.' });
+T(3, { afb: 3, typ: 'offen', frage: 'Ein Elektroauto hat im Winter eine kleinere Reichweite als im Sommer. Nenne die Wirkungen des Stroms, die im Auto vorkommen, und erkläre, warum die Reichweite im Winter kleiner ist.', muster: '<p>Im Elektroauto kommen vor: die <b>magnetische Wirkung</b> (Elektromotor, Bewegungsenergie), die <b>Wärmewirkung</b> (Heizung, Sitzheizung), die <b>Lichtwirkung</b> (Scheinwerfer, Innenlicht) und die <b>chemische Wirkung</b> (Akku wird geladen und entladen: elektrische ↔ chemische Energie).</p><p>Im Winter braucht das Auto Energie zum Heizen. Die Heizung und die Sitzheizung wandeln elektrische Energie in Wärme um. Diese Energie fehlt dann dem Motor, das Auto kommt weniger weit. Außerdem kann ein kalter Akku weniger Energie abgeben.</p>', check: ['Wirkungen genannt: magnetisch (Motor), Wärme (Heizung), Licht und chemisch (Akku).', 'Heizung/Sitzheizung wandeln elektrische Energie in Wärme um.', 'Diese Energie fehlt dem Motor, deshalb sinkt die Reichweite.', 'Ein kalter Akku kann weniger Energie abgeben.'], tipp: 'Welche Geräte im Auto sind nur im Winter zusätzlich im Einsatz? Woher bekommen sie ihre Energie?' });
+T(3, { afb: 3, typ: 'offen', frage: 'Beurteile, ob für eine Schreibtischlampe eine LED oder eine Glühlampe besser geeignet ist. Nutze Energie, Wärme und Lebensdauer.', muster: '<p>Die <b>LED</b> ist besser geeignet. <b>Energie:</b> Eine Glühlampe wandelt nur etwa 5 % der Energie in Licht um, der Rest wird Wärme. Die LED braucht für dieselbe Helligkeit viel weniger Energie. <b>Wärme:</b> Die Glühlampe wird sehr heiß, das ist an einem Schreibtisch unangenehm und kann gefährlich sein. Die LED bleibt fast kalt. <b>Lebensdauer:</b> Die Glühlampe hält etwa 1000 Stunden, die LED 15 000 Stunden und länger, man muss sie also viel seltener wechseln.</p>', check: ['Energie: Glühlampe nur etwa 5 % Licht, der Rest Wärme; LED braucht viel weniger Energie.', 'Wärme: Glühlampe sehr heiß, LED fast kalt.', 'Lebensdauer: Glühlampe ca. 1000 h, LED 15 000 h und länger.', 'Eindeutiges Urteil: LED ist besser geeignet.'], tipp: 'Gehe die drei Kriterien nacheinander durch und vergleiche jeweils beide Lampen.' });
+T(3, { afb: 3, typ: 'offen', frage: 'Ein Lautsprecher und ein Wasserkocher hängen an derselben Steckdose. Vergleiche, welche Wirkungen des Stroms jeweils genutzt werden und welche Wirkung jeweils unerwünscht ist.', muster: '<p><b>Wasserkocher:</b> Er nutzt die Wärmewirkung. Ein Heizdraht wird heiß und erwärmt das Wasser (elektrische → thermische Energie). Unerwünscht ist, wenn Wärme nach außen verloren geht und Gehäuse oder Kabel unnötig warm werden.</p><p><b>Lautsprecher:</b> Er nutzt die magnetische Wirkung. Ein Elektromagnet bewegt die Membran (elektrische Energie → Bewegungsenergie, die den Schall erzeugt). Unerwünscht ist die Wärmewirkung: Der Lautsprecher und seine Drähte werden warm, diese Energie geht verloren.</p><p><b>Vergleich:</b> Beim Wasserkocher ist die Wärme der Zweck, beim Lautsprecher ist sie ein unerwünschter Nebeneffekt.</p>', check: ['Wasserkocher nutzt die Wärmewirkung (Heizdraht).', 'Lautsprecher nutzt die magnetische Wirkung (Elektromagnet bewegt die Membran).', 'Beim Lautsprecher ist die Wärme unerwünscht (Energie geht verloren).', 'Vergleich: Beim Wasserkocher ist Wärme gewollt, beim Lautsprecher ein Nebeneffekt.'], tipp: 'Frage dich bei jedem Gerät: Was ist der Zweck? Was passiert nebenbei?' });
+
+/* ---------- Kapitel 4 ---------- */
+CH[3].lernen = `
+<h3>Leiter und Isolatoren</h3>
+<ul>
+<li><b>Leiter:</b> Stoffe, durch die elektrischer Strom fließen kann. Alle <b>Metalle</b> (z. B. Kupfer, Eisen, Aluminium, Silber, Gold) und <b>Graphit</b> (kein Metall, leitet aber trotzdem).</li>
+<li><b>Isolatoren:</b> Stoffe, durch die kein Strom fließt, z. B. Kunststoff, Gummi, Holz, Glas, Porzellan, trockene Luft.</li>
+</ul>
+${mk(3, 'Leiter sind Stoffe, durch die elektrischer Strom fließen kann: alle Metalle und Graphit. Isolatoren (z. B. Kunststoff, Gummi, Holz, Glas, Porzellan, trockene Luft) leiten nicht.')}
+
+<h3>Stromkreis und Prüfstelle</h3>
+<div class="figs">${fig(kreisSvg(true, 'Nagel'), 'Die Glühlampe leuchtet: Der Nagel ist ein Leiter.')}</div>
+<p>Eine <b>Spannungsquelle</b> (z. B. Batterie) hat zwei Pole. Am <span class="neg">Minuspol</span> sind zu viele Elektronen (negativ geladen), am <span class="pos">Pluspol</span> zu wenige (positiv geladen). Verbindest du die Pole über einen Leiter, kommt es zum <b>Ladungsausgleich</b>: Elektronen wandern vom Minuspol zum Pluspol. In der Batterie laufen <b>chemische Vorgänge</b> ab, die dafür sorgen, dass die Pole geladen bleiben. Dabei werden die Stoffe in der Batterie in andere Stoffe umgewandelt. Eine leere Batterie hat also nicht „keine Elektronen mehr“, sondern die Stoffe sind umgewandelt, sodass sie die Pole nicht mehr geladen halten kann.</p>
+<p>Ein <b>geschlossener Weg</b> vom Minuspol zum Pluspol heißt <b>Stromkreis</b>. Können die Elektronen den ganzen Weg wandern, fließt Strom und die Glühlampe leuchtet. Leitet ein Teil des Weges nicht, gibt es keinen Ladungsausgleich und die Glühlampe bleibt aus. Eine Lücke im Stromkreis, in die man Gegenstände klemmt, ist eine <b>Prüfstelle</b>: Leuchtet die Glühlampe, ist der Gegenstand ein Leiter.</p>
+${mk(3, 'Stromkreis: Eine Spannungsquelle hat einen Minuspol (zu viele Elektronen) und einen Pluspol (zu wenige). Ist der Weg dazwischen geschlossen und leitend, wandern Elektronen vom Minuspol zum Pluspol und die Lampe leuchtet. In der Batterie werden Stoffe chemisch umgewandelt, damit die Pole geladen bleiben. Prüfstelle: Leuchtet die Lampe, ist der Gegenstand ein Leiter.')}
+
+<h3>Wie leitet ein Metall? Das Modell</h3>
+<div class="figs">${fig(metalSvg('aus'), 'Enden nicht geladen')}${fig(metalSvg('strom'), 'Enden geladen (− links, + rechts)')}${fig(metalSvg('kunst'), 'Kunststoff')}</div>
+<p>Ein Metall besteht aus <span class="pos">positiv geladenen Atomrümpfen</span>, die fest an ihrem Platz sitzen (sie schwingen nur leicht). Von jedem Atom hat sich ein Elektron gelöst: Diese <span class="neg">freien Elektronen</span> bewegen sich zwischen den Atomrümpfen. Ein <b>Atomrumpf</b> ist der Atomkern mit den übrigen Elektronen, insgesamt positiv geladen. Es ist <b>nicht</b> ein einzelnes Proton.</p>
+<ul>
+<li><b>Enden nicht geladen:</b> Die freien Elektronen bewegen sich schnell und ungeordnet im Zickzack, insgesamt in keine bestimmte Richtung. Es fließt kein Strom.</li>
+<li><b>Ein Ende negativ, das andere positiv</b> (mit Minus- und Pluspol verbunden): Das negative Ende stößt die Elektronen ab, das positive zieht sie an. Sie bewegen sich weiter im Zickzack, wandern aber insgesamt vom negativen zum positiven Ende. Es fließt Strom.</li>
+<li><b>Kunststoff (Isolator):</b> Jedes Elektron ist fest an sein Atom gebunden. Es gibt keine freien Elektronen. Es fließt kein Strom, auch wenn die Enden geladen sind.</li>
+<li><b>Heißer Draht:</b> Die Atomrümpfe schwingen stärker, die Elektronen stoßen öfter mit ihnen zusammen und kommen schlechter voran. Es fließt weniger Strom, ein heißer Draht leitet schlechter. Stoßen die Elektronen an die Atomrümpfe, bringen sie diese stärker zum Schwingen. So wird der Draht bei Stromfluss warm.</li>
+</ul>
+${mk(3, 'Elektrischer Strom in Metallen ist die gerichtete Bewegung freier Elektronen. Die Atomrümpfe bleiben an ihrem Platz. Die Elektronen wandern vom negativen zum positiven Ende.')}
+${mk(3, 'In Isolatoren (z. B. Kunststoff) ist jedes Elektron fest an sein Atom gebunden: keine freien Elektronen, kein Strom. In einem heißen Draht schwingen die Atomrümpfe stärker, die Elektronen kommen schlechter voran: ein heißer Draht leitet schlechter.')}
+
+<h3>Aufbau eines Netzkabels</h3>
+<div class="figs">${fig(kabelSvg(true), '1 Mantel · 2 Isolierung einer Ader · 3 Litze · 4 grün-gelbe Ader')}</div>
+<p>Von außen nach innen: <b>Mantel</b> aus Kunststoff (hält die Adern zusammen, schützt, isoliert nach außen) → mehrere <b>Adern</b>, jede mit eigener <b>Isolierung</b> aus Kunststoff (trennt die Adern, damit sie sich nicht berühren) → innen die <b>Litze</b> aus vielen feinen Kupferdrähten (leitet den Strom, viele dünne Drähte machen das Kabel biegsam).</p>
+<table class="daten"><tr><th>Ader</th><th>Aufgabe</th></tr>
+<tr><td><b style="color:#8b5a2b">braun</b> = Außenleiter</td><td>Über sie fließt der Strom zum Gerät hin. Sie ist mit dem Anschluss der Steckdose verbunden, der über das Stromnetz mit dem Kraftwerk verbunden ist. Berührt man ihn, fließt Strom durch den Körper zur Erde: lebensgefährlich!</td></tr>
+<tr><td><b style="color:#2563EB">blau</b> = Neutralleiter</td><td>Über sie fließt der Strom vom Gerät zurück. Erst mit beiden Adern ist der Stromkreis geschlossen. Mit nur einer Ader würde kein Strom fließen.</td></tr>
+<tr><td><b style="color:#15803d">grün-gelb</b> = Schutzleiter</td><td>Führt normalerweise keinen Strom. Ist ein Gerät mit Metallgehäuse kaputt und berührt eine Ader das Gehäuse, leitet der Schutzleiter den Strom ab und die Sicherung schaltet den Strom aus.</td></tr></table>
+<p>Beim Anfassen eines intakten Kabels bekommst du keinen Stromschlag, weil die Kupferadern ringsum von Kunststoff (Isolator) umgeben sind. <i>(An der Steckdose wechselt die Richtung ständig. Das lernt ihr später.)</i></p>
+${mk(3, 'Netzkabel (außen nach innen): Kunststoffmantel → Adern mit Kunststoff-Isolierung → Litze aus vielen feinen Kupferdrähten. Braune Ader: Strom zum Gerät hin (Außenleiter, lebensgefährlich). Blaue Ader: Strom zurück (Neutralleiter), erst beide Adern schließen den Stromkreis. Grün-gelbe Ader: Schutzleiter, leitet bei einem Defekt den Strom ab.')}
+
+<h3>Welches Metall für welche Leitung?</h3>
+<table class="daten"><tr><th>Metall</th><th>Leitfähigkeit (Kupfer = 100 %)</th><th>Preis pro kg (Ende 2026)</th><th>1 Liter wiegt</th><th>Haltbarkeit</th></tr>
+<tr><td>Silber</td><td>106 %</td><td>ca. 1300 €</td><td>10,5 kg</td><td>läuft dunkel an</td></tr>
+<tr><td>Kupfer</td><td>100 %</td><td>ca. 11 €</td><td>9,0 kg</td><td>hält sehr lange</td></tr>
+<tr><td>Gold</td><td>76 %</td><td>ca. 108 000 €</td><td>19,3 kg</td><td>läuft nicht an, rostet nicht</td></tr>
+<tr><td>Aluminium</td><td>63 %</td><td>ca. 2,60 €</td><td>2,7 kg</td><td>Schutzschicht</td></tr>
+<tr><td>Eisen</td><td>17 %</td><td>ca. 0,75 € (als Stahl)</td><td>7,9 kg</td><td>rostet</td></tr></table>
+<ul>
+<li><b>Hauskabel → Kupfer:</b> leitet fast so gut wie Silber, aber viel billiger, haltbar.</li>
+<li><b>Überlandleitung → Aluminium:</b> sehr leicht und billig. Wegen der geringeren Leitfähigkeit etwas dicker. In der Praxis mit Stahlkern für die Festigkeit.</li>
+<li><b>Steckerkontakte am Handy → Gold</b> als hauchdünne Schicht: läuft nicht an, guter Kontakt. Nur wenig Material, daher bezahlbar.</li>
+<li>Kupfer lässt sich ohne Qualitätsverlust recyceln. Aluminium-Recycling spart etwa 95 % der Energie.</li>
+</ul>
+${mk(3, 'Hauskabel: Kupfer (leitet fast so gut wie Silber, aber viel billiger, haltbar). Überlandleitung: Aluminium (sehr leicht und billig, dafür etwas dicker). Handy-Steckerkontakt: hauchdünne Goldschicht (läuft nicht an).')}
+
+<h3>Der Vogel auf der Hochspannungsleitung</h3>
+<div class="figs">${fig(vogelSvg(false), 'Berührt nur eine Leitung: ungefährlich')}${fig(vogelSvg(true), 'Berührt zwei Leitungen: tödlich')}</div>
+<p>Der Vogel berührt nur eine Leitung. Durch seinen Körper gibt es keinen geschlossenen Weg zu einer anderen Leitung oder zur Erde. Es findet kein Ladungsausgleich durch ihn statt, es fließt kein Strom. Berührt er gleichzeitig zwei Leitungen oder Leitung und Mast, ist der Weg geschlossen: tödlich. Überlandleitungen haben <b>keine Kunststoffhülle</b>: Bei kilometerlangen Leitungen wäre sie sehr schwer und teuer. Die Leitungen hängen hoch und weit auseinander, die Luft dazwischen isoliert, und an den Masten hängen sie an Isolatoren aus Glas oder Porzellan.</p>
+${mk(3, 'Ein Vogel auf nur einer Leitung ist ungefährlich: Es gibt keinen geschlossenen Weg durch seinen Körper, also keinen Ladungsausgleich. Berührt er zwei Leitungen oder Leitung und Mast, ist der Weg geschlossen. Überlandleitungen hängen weit auseinander, die Luft isoliert, am Mast halten Isolatoren aus Glas oder Porzellan.')}
+`;
+
+T(4, { afb: 1, typ: 'kat', frage: 'Leiter oder Isolator? Ordne zu.', kategorien: ['Leiter', 'Isolator'], items: [['Kupfer', 0], ['Graphit (Bleistiftmine)', 0], ['Aluminium', 0], ['Eisen', 0], ['Gummi', 1], ['Glas', 1], ['Holz', 1], ['Porzellan', 1], ['Kunststoff', 1]], tipp: 'Alle Metalle leiten. Graphit ist die Ausnahme unter den Nichtmetallen.', erkl: 'Metalle und Graphit sind Leiter. Gummi, Glas, Holz, Porzellan und Kunststoff sind Isolatoren.' });
+T(4, { afb: 1, typ: 'luecke', frage: 'Ergänze die Definitionen.', text: '{=Leiter} sind Stoffe, durch die elektrischer {=Strom} fließen kann. Alle {=Metalle|Metall} und {=Graphit} gehören dazu. {=Isolatoren|Isolator|Nichtleiter} leiten nicht, zum Beispiel {=Kunststoff|Gummi|Holz|Glas|Porzellan|trockene Luft}.', tipp: 'Welche Gruppe von Stoffen leitet immer? Und ein Stoff, der kein Metall ist, leitet auch.', erkl: 'Alle Metalle und Graphit sind Leiter. Kunststoff, Gummi, Holz, Glas und Porzellan sind Isolatoren.' });
+T(4, { afb: 1, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return kreisSvg(true, 'Gegenstand'); }, frage: 'In der Prüfstelle klemmt ein Gegenstand. Die Glühlampe leuchtet. Was folgt daraus?', opts: [['Der Gegenstand ist ein Leiter.', 1], ['Der Gegenstand ist ein Isolator.', 0], ['Der Gegenstand ist aus Kunststoff.', 0], ['Die Batterie ist leer.', 0]], tipp: 'Wann leuchtet die Lampe? Wenn der Weg an jeder Stelle …?', erkl: 'Die Lampe leuchtet nur, wenn der Stromkreis geschlossen ist und die Elektronen durch den ganzen Weg wandern können. Dann leitet auch der Gegenstand.' });
+T(4, { afb: 1, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return kabelSvg(true); }, frage: 'Welcher Teil des Kabels ist Nummer 3?', opts: [['der Kunststoffmantel', 0], ['die Isolierung einer Ader', 0], ['die Litze aus vielen feinen Kupferdrähten', 1], ['der Schutzleiter', 0]], tipp: 'Nummer 3 zeigt auf ganz innen, auf die vielen kleinen orangefarbenen Kreise.', erkl: 'Nummer 1 ist der Mantel, Nummer 2 die Isolierung einer Ader, Nummer 3 die Litze aus feinen Kupferdrähten. Nummer 4 zeigt die grün-gelbe Ader (Schutzleiter).' });
+T(4, { afb: 1, typ: 'zuordnen', frage: 'Ordne jeder Ader ihre Aufgabe zu.', paare: [['braune Ader (Außenleiter)', 'Strom fließt zum Gerät hin; Berühren ist lebensgefährlich'], ['blaue Ader (Neutralleiter)', 'Strom fließt vom Gerät zurück; schließt den Stromkreis'], ['grün-gelbe Ader (Schutzleiter)', 'führt normalerweise keinen Strom; leitet ihn bei einem Defekt ab']], tipp: 'Ohne die blaue Ader wäre der Stromkreis nicht geschlossen.', erkl: 'Braun: hin zum Gerät. Blau: zurück. Grün-gelb: Sicherheit bei einem Defekt am Metallgehäuse.' });
+T(4, { afb: 1, typ: 'reihe', frage: 'Ordne den Aufbau eines Netzkabels von außen nach innen.', schritte: ['Mantel aus Kunststoff (hält zusammen, schützt, isoliert nach außen)', 'Isolierung jeder einzelnen Ader aus Kunststoff', 'Litze aus vielen feinen Kupferdrähten (leitet den Strom)'], tipp: 'Zuerst kommt, was du beim Anfassen berührst.', erkl: 'Außen schützt der Mantel, dann trennt die Isolierung die Adern, ganz innen leitet die Kupferlitze den Strom.' });
+T(4, { afb: 2, typ: 'luecke', lbl: 'Lückentext (Auswahl)', frage: 'Das Metallmodell. Wähle jeweils die richtige Möglichkeit.', text: 'In einem Metall sitzen positiv geladene {?*Atomrümpfe|Elektronen|Protonen} fest an ihrem Platz. Dazwischen bewegen sich {?*freie Elektronen|freie Protonen|Atomkerne}. Sind die Enden nicht geladen, bewegen sich die Elektronen {?*ungeordnet im Zickzack|alle in eine Richtung}, es fließt kein Strom. Sind die Enden geladen, wandern die Elektronen insgesamt vom {?*negativen zum positiven|positiven zum negativen} Ende: Es fließt Strom.', tipp: 'Das negative Ende stößt die negativen Elektronen ab, das positive zieht sie an.', erkl: 'Elektrischer Strom in Metallen ist die gerichtete Bewegung freier Elektronen vom negativen zum positiven Ende. Die Atomrümpfe bleiben an ihrem Platz.' });
+T(4, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', grid: true, fix: true, frage: 'Welches Bild zeigt ein Metall, dessen Enden mit Minus- und Pluspol verbunden sind (links −, rechts +)?', opts: [[fig(metalSvg('aus'), 'Bild A'), 0], [fig(metalSvg('strom'), 'Bild B'), 1], [fig(metalSvg('falsch'), 'Bild C'), 0], [fig(metalSvg('kunst'), 'Bild D'), 0]], tipp: 'Die Elektronen wandern insgesamt in eine Richtung, aber sie bewegen sich weiter im Zickzack.', erkl: 'In Bild B wandern die freien Elektronen im Zickzack insgesamt vom negativen (links) zum positiven (rechts) Ende. In A sind die Enden ungeladen, in C wandern die Elektronen in die falsche Richtung, in D sind die Elektronen fest an die Atome gebunden (Kunststoff).' });
+T(4, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return metalSvg('kunst'); }, frage: 'Dieser Draht besteht aus Kunststoff. Seine Enden sind geladen (links −, rechts +). Warum fließt trotzdem kein Strom?', opts: [['Jedes Elektron ist fest an sein Atom gebunden, es gibt keine freien Elektronen.', 1], ['Kunststoff hat keine Elektronen.', 0], ['Die Atomrümpfe sind im Kunststoff negativ geladen.', 0], ['Die Enden sind zu weit voneinander entfernt.', 0]], tipp: 'Wer müsste im Metall wandern, damit Strom fließt? Gibt es diese Teilchen hier?', erkl: 'Ohne freie Elektronen kann nichts wandern. Kunststoff ist ein Isolator.' });
+T(4, { afb: 2, typ: 'fehler', frage: 'Dieser Text zum Metallmodell enthält Fehler. Finde sie.', text: 'In einem Metall bewegen sich ~!freie Protonen~ zwischen den Atomrümpfen. Die Atomrümpfe ~sitzen fest an ihrem Platz~. Sind die Enden geladen, wandern die frei beweglichen Teilchen ~!vom positiven zum negativen Ende~. Dann ~fließt Strom~.', korrektur: 'In einem Metall bewegen sich <b>freie Elektronen</b> zwischen den Atomrümpfen. Die Atomrümpfe sitzen fest an ihrem Platz. Sind die Enden geladen, wandern die Elektronen <b>vom negativen zum positiven Ende</b>. Dann fließt Strom.', tipp: 'Welche Teilchen sind frei beweglich, und welche Richtung nehmen sie? Das negative Ende stößt sie ab.', erkl: 'Nur freie Elektronen bewegen sich im Metall, nie Protonen. Sie werden vom negativen Ende abgestoßen und vom positiven angezogen.' });
+T(4, { afb: 2, typ: 'rf', aussage: 'Eine leere Batterie hat keine Elektronen mehr.', wahr: false, gruende: [['In der Batterie werden Stoffe chemisch umgewandelt. Sind sie umgewandelt, werden die Pole nicht mehr geladen gehalten.', 1], ['Batterien bestehen nur aus Elektronen, die irgendwann verschwinden.', 0], ['Eine leere Batterie hat zu viele Elektronen am Pluspol.', 0]], tipp: 'Was passiert in der Batterie, damit Minus- und Pluspol geladen bleiben?', erkl: 'Die Elektronen werden nicht verbraucht. Die Stoffe in der Batterie wandeln sich um, danach reichen die chemischen Vorgänge nicht mehr aus, um die Pole geladen zu halten.' });
+T(4, { afb: 2, typ: 'mc', frage: 'Warum hat ein Gerät am Netzkabel mindestens zwei Adern, die braune und die blaue?', opts: [['Erst mit beiden Adern ist der Stromkreis geschlossen. Eine fürs Hin, eine fürs Zurück.', 1], ['Die blaue Ader ist nur Reserve, falls die braune reißt.', 0], ['Die blaue Ader macht das Kabel dicker und biegsamer.', 0], ['Die braune Ader schützt vor Stromschlägen.', 0, 'Das tut der Mantel und die Isolierung. Die braune Ader ist sogar die gefährliche.']], tipp: 'Elektronen brauchen einen geschlossenen Weg.', erkl: 'Die braune Ader führt zum Gerät hin, die blaue zurück. Mit nur einer Ader gäbe es keinen Ladungsausgleich über das Gerät.' });
+T(4, { afb: 2, typ: 'mc', frage: 'Warum nimmt man für Hauskabel Kupfer?', opts: [['Kupfer leitet fast so gut wie Silber, ist aber viel billiger und hält sehr lange.', 1], ['Kupfer ist ein Isolator und deshalb sicher.', 0], ['Kupfer ist das leichteste Metall.', 0, 'Aluminium ist viel leichter.'], ['Kupfer ist das einzige Metall, das leitet.', 0]], tipp: 'Schau in die Tabelle: Leitfähigkeit und Preis.', erkl: 'Kupfer: 100 % Leitfähigkeit, ca. 11 € pro kg, haltbar. Silber leitet nur wenig besser, kostet aber über 100-mal so viel.' });
+T(4, { afb: 2, typ: 'zuordnen', frage: 'Ordne jedem Einsatz die passende Begründung zu.', paare: [['Hauskabel: Kupfer', 'leitet fast so gut wie Silber, aber viel billiger und haltbar'], ['Überlandleitung: Aluminium', 'sehr leicht und billig (dafür etwas dicker)'], ['Handy-Steckerkontakt: Gold', 'läuft nicht an, hauchdünne Schicht reicht, daher bezahlbar']], tipp: 'Bei kilometerlangen Leitungen zählt das Gewicht. Bei Kontakten die Haltbarkeit.', erkl: 'Jede Verwendung hat ihr eigenes Argument: Preis und Leitfähigkeit bei Hauskabeln, Gewicht und Preis bei Überlandleitungen, Haltbarkeit bei Kontakten.' });
+T(4, { afb: 2, typ: 'mc', lbl: 'Skizze deuten', svg: function () { return vogelSvg(false); }, frage: 'Ein Vogel sitzt auf nur einer Hochspannungsleitung. Warum passiert ihm nichts?', opts: [['Durch seinen Körper gibt es keinen geschlossenen Weg, also keinen Ladungsausgleich und keinen Strom.', 1], ['Vögel sind Isolatoren.', 0], ['Die Leitung hat eine dicke Kunststoffhülle.', 0, 'Überlandleitungen haben keine Kunststoffhülle.'], ['Die Leitung führt gerade keinen Strom.', 0]], tipp: 'Strom fließt nur in einem geschlossenen Weg. Gibt es hier einen Weg durch den Vogel?', erkl: 'Ein Stromfluss durch den Vogel bräuchte einen Weg zu einer anderen Leitung oder zur Erde. Den gibt es nicht.' });
+T(4, { afb: 3, typ: 'offen', frage: 'Graphit ist kein Metall und leitet trotzdem. Erkläre mit dem Modell der freien Elektronen, was daraus für Graphit folgt.', muster: '<p>Strom ist die gerichtete Bewegung freier, beweglicher Ladungsträger. In Metallen sind das die freien Elektronen. Da Graphit trotzdem leitet, muss es auch in Graphit <b>freie Elektronen</b> geben. Sie lösen sich von ihren Atomen und können sich bewegen, sobald die Enden geladen sind. Sie wandern dann vom negativen zum positiven Ende. Es kommt also nicht darauf an, dass ein Stoff ein Metall ist, sondern dass er freie Elektronen hat.</p>', check: ['Strom bedeutet: Gerichtete Bewegung freier Elektronen.', 'Weil Graphit leitet, muss es freie Elektronen enthalten.', 'Sind die Enden geladen, wandern sie vom negativen zum positiven Ende.', 'Entscheidend sind freie Elektronen, nicht ob der Stoff ein Metall ist.'], tipp: 'Was braucht ein Stoff, damit in ihm Strom fließen kann? Auch Kunststoff hat Elektronen – was ist dort anders?' });
+T(4, { afb: 3, typ: 'offen', frage: 'Eine Glühlampe geht meistens genau beim Einschalten kaputt. Erkläre mit dem Modell der freien Elektronen: Im ersten Moment fließt mehr Strom als im heißen Zustand.', muster: '<p>Im ausgeschalteten Zustand ist der Draht kalt. Die Atomrümpfe schwingen nur wenig. Die freien Elektronen kommen gut voran und stoßen selten mit den Atomrümpfen zusammen. Der kalte Draht leitet gut, deshalb fließt im ersten Moment viel Strom. Dieser Strom bringt die Atomrümpfe stärker zum Schwingen: Der Draht wird heiß und glüht. Im heißen Zustand stoßen die Elektronen oft mit den Atomrümpfen zusammen und kommen schlechter voran. Der heiße Draht leitet schlechter, es fließt weniger Strom. Beim Einschalten ist die Belastung für den dünnen Draht also am größten, deshalb brennt er dann am ehesten durch.</p>', check: ['Kalter Draht: Atomrümpfe schwingen wenig, Elektronen kommen gut voran.', 'Deshalb fließt im ersten Moment viel Strom.', 'Der Strom erwärmt den Draht: Atomrümpfe schwingen stärker, Elektronen stoßen öfter mit ihnen zusammen.', 'Heißer Draht leitet schlechter, es fließt weniger Strom: Der Einschaltmoment ist die größte Belastung.'], tipp: 'Was ändert sich im Draht, wenn er heiß wird? Wie wirkt sich das auf die Elektronen aus?' });
+T(4, { afb: 3, typ: 'offen', frage: 'Warum haben Elektriker-Werkzeuge Griffe aus Kunststoff? Warum hilft das nicht, wenn der Griff kaputt oder nass ist?', muster: '<p>Kunststoff ist ein Isolator: Es gibt keine freien Elektronen, die wandern können. Wenn ein Elektriker mit einem Metallwerkzeug aus Versehen eine Ader berührt, kann der Strom nicht durch den Griff in seine Hand und durch seinen Körper zur Erde fließen. Es gibt keinen geschlossenen Weg, deshalb keinen Ladungsausgleich und keinen Stromschlag.</p><p>Ist der Griff kaputt, liegt das Metall frei, und der Strom kann durch den Körper zur Erde fließen. Auch Wasser (z. B. mit gelösten Stoffen) kann leiten und so einen Weg am Griff vorbei schaffen. Dann ist der Weg geschlossen, und es besteht Lebensgefahr.</p>', check: ['Kunststoff ist ein Isolator (keine freien Elektronen).', 'Der Strom kann nicht durch den Griff und den Körper zur Erde fließen: kein geschlossener Weg.', 'Ist der Griff kaputt, liegt das leitende Metall frei: Ein Weg durch den Körper ist möglich.', 'Nasse Griffe bieten einen leitenden Weg, der Schutz geht verloren.'], tipp: 'Strom fließt nur im geschlossenen Weg. Was unterbricht diesen Weg beim Griff?' });
+T(4, { afb: 3, typ: 'offen', frage: 'Ein Verlängerungskabel wird so geknickt, dass die braune Ader innen reißt. Beurteile, ob das angeschlossene Gerät noch funktioniert, und begründe mit dem Stromkreis.', muster: '<p>Das Gerät funktioniert <b>nicht mehr</b>. Der Stromkreis braucht einen geschlossenen Weg: Der Strom fließt über die braune Ader zum Gerät hin und über die blaue Ader zurück. Ist die braune Ader gerissen, ist der Weg unterbrochen. Die Elektronen können nicht mehr durch das Gerät wandern, es findet kein Ladungsausgleich statt. (An der Bruchstelle kann es außerdem gefährlich werden, wenn der Kupferdraht freiliegt. Darum solltest du ein solches Kabel nicht mehr benutzen.)</p>', check: ['Das Gerät funktioniert nicht mehr.', 'Ein Stromkreis braucht einen geschlossenen Weg: braune Ader hin, blaue Ader zurück.', 'Die gerissene Ader unterbricht den Weg, die Elektronen können nicht mehr durch das Gerät wandern.', 'Ohne geschlossenen Weg gibt es keinen Ladungsausgleich und keinen Strom.'], tipp: 'Zeichne den Weg der Elektronen und markiere die Stelle, an der die Ader reißt.' });
+T(4, { afb: 3, typ: 'offen', frage: 'Beurteile, ob man für Hauskabel Silber nehmen sollte, weil es am besten leitet. Nutze die Daten aus der Tabelle.', muster: '<p>Silber leitet zwar am besten (106 %), aber nur 6 % besser als Kupfer (100 %). Dafür kostet Silber etwa 1300 € pro kg, Kupfer nur etwa 11 €, also rund das Hundertfache. Außerdem läuft Silber dunkel an, Kupfer hält sehr lange. Der kleine Vorteil bei der Leitfähigkeit rechtfertigt den viel höheren Preis nicht. Man sollte für Hauskabel Kupfer nehmen.</p>', check: ['Silber leitet am besten (106 %), aber nur wenig besser als Kupfer (100 %).', 'Silber ist viel teurer (ca. 1300 € zu ca. 11 € pro kg).', 'Silber läuft an, Kupfer hält sehr lange.', 'Urteil: Kupfer ist die bessere Wahl, weil der Vorteil von Silber den Preis nicht rechtfertigt.'], tipp: 'Vergleiche Leitfähigkeit, Preis und Haltbarkeit in der Tabelle und wäge ab.' });
+T(4, { afb: 3, typ: 'offen', frage: 'Ein Vogel landet so auf zwei nebeneinanderliegenden Leitungen, dass er beide berührt. Erkläre, was passiert, und begründe, warum Hochspannungsleitungen weit auseinander hängen.', muster: '<p>Berührt der Vogel beide Leitungen, ist ein geschlossener Weg durch seinen Körper von der einen zur anderen Leitung möglich. Es kommt zu einem Ladungsausgleich über den Vogel: Elektronen fließen durch seinen Körper, der Vogel stirbt.</p><p>Deshalb hängen die Leitungen weit auseinander. Die Luft zwischen den Leitungen ist ein Isolator, und kein Vogel kann beide Leitungen gleichzeitig berühren. Sie haben keine Kunststoffhülle, denn die wäre bei kilometerlangen Leitungen zu schwer und zu teuer. An den Masten hängen sie an Isolatoren aus Glas oder Porzellan.</p>', check: ['Berührt der Vogel beide Leitungen, ist der Weg durch seinen Körper geschlossen.', 'Es fließt Strom (Ladungsausgleich) durch den Vogel, das ist tödlich.', 'Die Luft zwischen den weit auseinanderliegenden Leitungen isoliert.', 'Eine Kunststoffhülle wäre zu schwer und zu teuer; die Leitungen hängen an Isolatoren aus Glas oder Porzellan.'], tipp: 'Wann fließt Strom durch den Vogel? Und woran liegt es, dass es normalerweise nicht passiert?' });
+
+/* ================= Seiten ================= */
+(function () {
+  var cnt = [0, 0, 0, 0, 0];
+  TASKS.forEach(function (t) { cnt[t.kap]++; t.id = 'k' + t.kap + '-' + (('0' + cnt[t.kap]).slice(-2)); t.nr = cnt[t.kap]; });
+})();
+
+var main = document.getElementById('main'), topbar = document.getElementById('topbar');
+var curTest = null, testRes = {};
+
+function counts(k) {
+  var ts = TASKS.filter(function (t) { return t.kap === k; });
+  return { ok: ts.filter(function (t) { return store.st[t.id] === 'ok'; }).length, n: ts.length };
+}
+function wrongTasks() { return TASKS.filter(function (t) { return store.st[t.id] === 'bad'; }); }
+function barHtml(ok, n) { return '<div class="bar" role="progressbar" aria-valuenow="' + ok + '" aria-valuemax="' + n + '"><i style="width:' + (n ? Math.round(100 * ok / n) : 0) + '%"></i></div>'; }
+
+function setTop(home) {
+  topbar.innerHTML = '';
+  if (home) return;
+  var a = h('a', 'btn zweit', '← Startseite'); a.href = '#'; topbar.appendChild(a);
+  topbar.appendChild(h('span', 'sp'));
+  [['#test', 'Probetest'], ['#spick', 'Spickzettel']].forEach(function (x) { var b = h('a', 'btn zweit', x[1]); b.href = x[0]; topbar.appendChild(b); });
+}
+
+function pageHome() {
+  setTop(true);
+  var w = wrongTasks().length, html = '<header><h1>Fit für den Test: Elektrische Ladung und elektrischer Strom</h1>' +
+    '<p>Hier lernst du selbstständig für den Test. Die Seite wiederholt die vier Stunden der Einheit und lässt dich viele Aufgaben lösen.</p></header>' +
+    '<details class="intro" open><summary style="font-weight:700;font-size:20px;color:var(--head);cursor:pointer;min-height:44px;line-height:44px">So lernst du mit dieser Seite</summary><ol>' +
+    '<li>Wähle ein Kapitel und lies zuerst <b>„Das musst du wissen“</b>. Die Merksätze sind gelb hervorgehoben.</li>' +
+    '<li>Löse danach die Aufgaben von oben nach unten. Sie werden schwerer: <span class="afb afb1">AFB I</span> Wiedergeben, <span class="afb afb2">AFB II</span> Anwenden, <span class="afb afb3">AFB III</span> Zusammenhänge erklären und beurteilen.</li>' +
+    '<li>Brauchst du Hilfe? Tippe auf <b>Tipp</b>, dort steht ein Denkanstoß, aber nicht die Lösung. Mit <b>Prüfen</b> siehst du, ob es stimmt, und bekommst eine Erklärung.</li>' +
+    '<li>Bei offenen Aufgaben schreibst du erst deine Antwort auf, öffnest dann die Musterlösung und bewertest dich mit der Checkliste selbst.</li>' +
+    '<li>Wenn du alle Kapitel geübt hast, mache den <b>Probetest</b>. Danach siehst du, was du noch üben solltest.</li>' +
+    '<li>Vor dem Test: Lies den <b>Spickzettel</b> mit allen Merksätzen.</li></ol>' +
+    '<p style="font-size:16px;color:#4b5866">Dein Fortschritt wird nur auf diesem Gerät gespeichert. Es werden keine Daten gesendet.</p></details>' +
+    '<div class="tiles">';
+  CH.forEach(function (c) {
+    var n = counts(c.k);
+    html += '<a class="tile t' + c.k + '" href="#k' + c.k + '"><span class="nr">Kapitel ' + c.k + '</span><h3>' + c.title + '</h3><p>' + c.sub + '</p>' + barHtml(n.ok, n.n) + '<div class="barlbl">' + n.ok + ' von ' + n.n + ' Aufgaben richtig gelöst</div></a>';
+  });
+  var last = store.pt ? '<div class="barlbl">Letzter Probetest: ' + store.pt + ' % richtig</div>' : '';
+  html += '<a class="tile tt" href="#test"><span class="nr">Test-Simulation</span><h3>Probetest</h3><p>18 gemischte Aufgaben aus allen Kapiteln in zufälliger Reihenfolge, mit Auswertung.</p>' + last + '</a>';
+  html += '<a class="tile ts" href="#spick"><span class="nr">Zum Nachlesen und Ausdrucken</span><h3>Spickzettel</h3><p>Alle Merksätze aller Kapitel auf einer Seite.</p></a></div>';
+  html += '<div class="home-actions"><a class="btn' + (w ? '' : ' zweit') + '" href="#ueben">Falsche Aufgaben nochmal üben (' + w + ')</a><button type="button" class="zweit" id="resetBtn">Fortschritt zurücksetzen</button></div>' +
+    '<div class="panel" id="resetPanel" hidden><b>Wirklich alles zurücksetzen?</b> Dein gesamter Fortschritt wird gelöscht.<div class="btns"><button type="button" id="resetJa">Ja, zurücksetzen</button><button type="button" class="zweit" id="resetNein">Abbrechen</button></div></div>';
+  main.innerHTML = html;
+  document.getElementById('resetBtn').onclick = function () { document.getElementById('resetPanel').hidden = false; };
+  document.getElementById('resetNein').onclick = function () { document.getElementById('resetPanel').hidden = true; };
+  document.getElementById('resetJa').onclick = function () { store = { st: {} }; saveStore(); curTest = null; testRes = {}; pageHome(); };
+}
+
+function pageChapter(k) {
+  setTop(false);
+  var c = CH[k - 1], ts = TASKS.filter(function (t) { return t.kap === k; });
+  main.innerHTML = '<h1>Kapitel ' + k + ': ' + c.title + '</h1><h2>Das musst du wissen</h2><div class="lernen">' + c.lernen + '</div>' +
+    '<div class="btns"><button type="button" id="zuAuf">Weiter zu den Aufgaben ↓</button></div>' +
+    '<h2 id="aufgaben">Aufgaben (' + ts.length + ')</h2><p>Von leicht nach schwer. Das Etikett zeigt dir die Schwierigkeit: <span class="afb afb1">AFB I</span> <span class="afb afb2">AFB II</span> <span class="afb afb3">AFB III</span></p><div id="tasks"></div>';
+  var box = document.getElementById('tasks');
+  ts.forEach(function (t) { box.appendChild(makeCard(t, t.nr)); });
+  document.getElementById('zuAuf').onclick = function () { document.getElementById('aufgaben').scrollIntoView(); };
+  var nav = h('div', 'navrow');
+  if (k < 4) nav.innerHTML += '<a class="btn" href="#k' + (k + 1) + '">Weiter: Kapitel ' + (k + 1) + '</a>';
+  else nav.innerHTML += '<a class="btn" href="#test">Weiter: Probetest</a>';
+  nav.innerHTML += '<a class="btn zweit" href="#">Startseite</a>';
+  main.appendChild(nav);
+}
+
+function pickTest() {
+  var tot = [5, 5, 4, 4], hard = [1, 1, 1, 1], i, sel = [];
+  for (i = 0; i < 2; i++) { var r = Math.floor(Math.random() * 4); if (hard[r] < 2) hard[r]++; else hard[(r + 1) % 4]++; }
+  for (var k = 1; k <= 4; k++) {
+    var ts = TASKS.filter(function (t) { return t.kap === k; });
+    var hs = shuffle(ts.filter(function (t) { return t.afb === 3; })).slice(0, hard[k - 1]);
+    var es = shuffle(ts.filter(function (t) { return t.afb < 3; })).slice(0, tot[k - 1] - hs.length);
+    sel = sel.concat(hs, es);
+  }
+  return shuffle(sel);
+}
+
+function pageTest() {
+  setTop(false);
+  if (!curTest) { curTest = pickTest(); testRes = {}; }
+  var hardN = curTest.filter(function (t) { return t.afb === 3; }).length;
+  main.innerHTML = '<h1>Probetest</h1><p>' + curTest.length + ' Aufgaben aus allen Kapiteln in zufälliger Reihenfolge, davon ' + hardN + ' mit AFB III. Tipps gibt es hier nicht. Bearbeite alle Aufgaben und tippe am Ende auf „Test auswerten“.</p><div id="tasks"></div>';
+  var box = document.getElementById('tasks');
+  curTest.forEach(function (t, i) {
+    box.appendChild(makeCard(t, i + 1, { test: true, onResult: function (tt, ok) { testRes[tt.id] = ok; } }));
+  });
+  var bt = h('div', 'btns'); bt.innerHTML = '<button type="button" id="auswerten">Test auswerten</button><button type="button" class="zweit" id="neuerTest">Neuer Probetest</button>';
+  main.appendChild(bt);
+  var res = h('div'); res.id = 'ergebnis'; main.appendChild(res);
+  document.getElementById('neuerTest').onclick = function () { curTest = null; pageTest(); window.scrollTo(0, 0); };
+  document.getElementById('auswerten').onclick = function () {
+    var html = '<h2>Auswertung</h2>', sumOk = 0, open = 0, weak = [];
+    for (var k = 1; k <= 4; k++) {
+      var ts = curTest.filter(function (t) { return t.kap === k; }), ok = ts.filter(function (t) { return testRes[t.id] === true; }).length;
+      var un = ts.filter(function (t) { return testRes[t.id] === undefined; }).length;
+      sumOk += ok; open += un;
+      html += '<div class="resrow"><div><b>Kapitel ' + k + ': ' + CH[k - 1].title + '</b>' + barHtml(ok, ts.length) + '</div><div><b>' + ok + ' / ' + ts.length + '</b></div></div>';
+      if (ts.length && ok / ts.length < 0.75) weak.push(k);
+    }
+    var pct = Math.round(100 * sumOk / curTest.length);
+    store.pt = pct; saveStore();
+    html += '<p><b>Gesamt: ' + sumOk + ' von ' + curTest.length + ' Aufgaben richtig (' + pct + ' %).</b>' + (open ? ' ' + open + ' Aufgabe(n) hast du nicht bearbeitet, sie zählen als nicht gelöst.' : '') + '</p>';
+    if (weak.length) html += '<div class="merk" style="font-weight:400"><b>Hier solltest du noch üben:</b><ul>' + weak.map(function (k) { return '<li><a href="#k' + k + '">Kapitel ' + k + ': ' + CH[k - 1].title + '</a></li>'; }).join('') + '</ul></div>';
+    else html += '<div class="fb ok"><b>Sehr gut!</b> In allen Kapiteln hast du mindestens drei Viertel der Aufgaben richtig. Lies noch einmal den Spickzettel durch.</div>';
+    html += '<div class="btns"><a class="btn" href="#ueben">Falsche Aufgaben nochmal üben</a><a class="btn zweit" href="#spick">Spickzettel</a></div>';
+    res.innerHTML = html; res.scrollIntoView();
+  };
+}
+
+function pageSpick() {
+  setTop(false);
+  var html = '<div class="spick"><h1>Spickzettel: Elektrische Ladung und elektrischer Strom</h1><div class="btns noprint"><button type="button" id="druck">Drucken</button></div>';
+  CH.forEach(function (c, i) {
+    html += '<h3>Kapitel ' + c.k + ': ' + c.title + '</h3><ul>' + MERK[i].map(function (m) { return '<li>' + m + '</li>'; }).join('') + '</ul>';
+  });
+  html += '<h3>Daten zum Metall (Leitfähigkeit, Kupfer = 100 %)</h3><p>Silber 106 % · Kupfer 100 % · Gold 76 % · Aluminium 63 % · Eisen 17 %. Silber ca. 1300 €/kg, Kupfer ca. 11 €/kg, Gold ca. 108 000 €/kg, Aluminium ca. 2,60 €/kg, Eisen (Stahl) ca. 0,75 €/kg.</p></div>';
+  main.innerHTML = html;
+  document.getElementById('druck').onclick = function () { window.print(); };
+}
+
+function pageUeben() {
+  setTop(false);
+  var ts = wrongTasks();
+  main.innerHTML = '<h1>Falsche Aufgaben nochmal üben</h1>';
+  if (!ts.length) { main.innerHTML += '<div class="fb ok"><b>Super!</b> Im Moment gibt es keine Aufgabe, die du falsch beantwortet hast.</div><div class="navrow"><a class="btn" href="#">Zur Startseite</a></div>'; return; }
+  main.appendChild(h('p', '', 'Hier sind <b>' + ts.length + '</b> Aufgaben, die du zuletzt falsch beantwortet hast. Löse sie noch einmal.'));
+  var box = h('div'); main.appendChild(box);
+  ts.forEach(function (t) { box.appendChild(makeCard(t, 'k' + t.kap + '-' + t.nr)); });
+  var nav = h('div', 'navrow'); nav.innerHTML = '<a class="btn zweit" href="#">Startseite</a>'; main.appendChild(nav);
+}
+
+function route() {
+  var r = (location.hash || '').replace('#', '');
+  if (selChip) { selChip = null; }
+  if (/^k[1-4]$/.test(r)) pageChapter(+r.charAt(1));
+  else if (r === 'test') pageTest();
+  else if (r === 'spick') pageSpick();
+  else if (r === 'ueben') pageUeben();
+  else pageHome();
+  window.scrollTo(0, 0);
+}
+loadStore();
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+</body>
+</html>
