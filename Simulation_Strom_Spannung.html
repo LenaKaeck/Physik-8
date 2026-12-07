@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulationen: Stromstärke und Spannung</title>
+<style>
+  :root { --blue:#1F4E79; --red:#C0392B; --gray:#6B7280; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#F8FAFC; color:#111827; }
+  header { background: var(--blue); color:#fff; padding:10px 20px 0; }
+  header h1 { margin:0 0 8px; font-size: clamp(18px, 2.2vw, 26px); }
+  nav { display:flex; gap:6px; flex-wrap:wrap; }
+  nav button { border:none; border-radius:10px 10px 0 0; background:#3B6A96; color:#fff; font-size:clamp(14px,1.6vw,18px); padding:10px 16px; cursor:pointer; font-weight:bold; }
+  nav button.on { background:#F8FAFC; color:var(--blue); }
+  section { display:none; }
+  section.on { display:block; }
+  .intro { max-width:1250px; margin:12px auto 0; padding:0 14px; font-size:17px; color:#374151; }
+  .grid { max-width: 1250px; margin: 0 auto; padding: 12px 14px 14px; display:grid; grid-template-columns: 1fr 310px; gap:14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:12px; }
+  svg { width:100%; height:auto; display:block; }
+  .panel h2 { margin:0 0 6px; font-size:17px; color:var(--blue); }
+  .btns { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-bottom:10px; }
+  .btns.three { grid-template-columns: 1fr 1fr 1fr; }
+  .panel button { font-size:16px; padding:9px 6px; border-radius:10px; border:2px solid var(--blue); background:#fff; color:var(--blue); cursor:pointer; font-weight:bold; }
+  .three button { font-size:14px !important; }
+  .panel button.on { background: var(--blue); color:#fff; }
+  button.start { background:#16A34A !important; border-color:#16A34A !important; color:#fff !important; width:100%; font-size:19px !important; padding:13px !important; }
+  button.start:disabled { background:#9CA3AF !important; border-color:#9CA3AF !important; cursor:default; }
+  button.wide { width:100%; margin-top:8px; }
+  .timer { font-size: 52px; font-weight:bold; text-align:center; color:var(--blue); margin:8px 0 2px; font-variant-numeric: tabular-nums; }
+  .timerlbl { text-align:center; color:var(--gray); font-size:14px; margin-bottom:8px; }
+  .status { text-align:center; font-size:17px; min-height:24px; font-weight:bold; color:var(--red); }
+  .counter { margin-top:12px; border-top:1px solid #E5E7EB; padding-top:10px; }
+  .counter label { font-size:15px; color:var(--gray); cursor:pointer; }
+  .count { font-size:40px; font-weight:bold; text-align:center; color:var(--red); display:none; }
+  .legend { font-size:14px; line-height:1.6; margin-top:4px; }
+  .dot { display:inline-block; width:18px; height:18px; border-radius:50%; color:#fff; text-align:center; font-weight:bold; line-height:18px; margin-right:6px; vertical-align:middle; font-size:14px; }
+  .bar { display:inline-block; width:26px; height:12px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+  .hint { font-size:14px; color:var(--gray); line-height:1.4; margin-top:10px; }
+  .task { grid-column: 1 / -1; font-size:16px; line-height:1.5; }
+  .task ol { margin:6px 0 0 0; padding-left: 22px; }
+  table.cmp { border-collapse: collapse; width:100%; margin-top:10px; font-size:16px; }
+  table.cmp th, table.cmp td { border:1px solid #CBD5E1; padding:7px 10px; text-align:left; }
+  table.cmp th { background:#E5E7EB; }
+  #cmpBox { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stromstärke und Spannung</h1>
+  <nav>
+    <button data-tab="t1" class="on">1 · Stromstärke: Elektronen zählen</button>
+    <button data-tab="t2">2 · Wasserkreislauf</button>
+    <button data-tab="t3">3 · Stromkreis: Spannung und Stromstärke</button>
+  </nav>
+</header>
+
+<!-- ============================ TAB 1: Stromstärke ============================ -->
+<section id="t1" class="on">
+  <p class="intro">Zähle, wie oft ein Elektron die rote Zählstelle überfährt.</p>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 900 520" aria-label="Stromkreis mit Batterie, Lampe und Zählstelle">
+        <defs><radialGradient id="glow1"><stop offset="0%" stop-color="#FDE047" stop-opacity="1"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs>
+        <path d="M 150 150 L 150 80 L 750 80 L 750 440 L 150 440 L 150 330" fill="none" stroke="#B45309" stroke-width="34" stroke-linejoin="round"/>
+        <path d="M 150 150 L 150 80 L 750 80 L 750 440 L 150 440 L 150 330" fill="none" stroke="#FCD9A5" stroke-width="26" stroke-linejoin="round"/>
+        <rect x="95" y="150" width="110" height="180" rx="12" fill="#374151"/>
+        <rect x="95" y="150" width="110" height="60" rx="12" fill="#C0392B"/>
+        <rect x="95" y="190" width="110" height="20" fill="#C0392B"/>
+        <text x="150" y="195" font-size="44" fill="#fff" text-anchor="middle" font-weight="bold">+</text>
+        <text x="150" y="305" font-size="52" fill="#fff" text-anchor="middle" font-weight="bold">−</text>
+        <text x="40" y="245" font-size="20" fill="#374151" text-anchor="middle" font-weight="bold">Batterie</text>
+        <circle id="s1glow" cx="750" cy="260" r="110" fill="url(#glow1)" opacity="0.4"/>
+        <rect x="725" y="215" width="50" height="90" fill="#fff"/>
+        <circle cx="750" cy="245" r="42" fill="#FEF9C3" stroke="#6B7280" stroke-width="3" id="s1bulb"/>
+        <path d="M 735 285 L 735 262 Q 750 232 765 262 L 765 285" fill="none" stroke="#6B7280" stroke-width="3"/>
+        <rect x="732" y="283" width="36" height="26" rx="4" fill="#9CA3AF"/>
+        <text x="820" y="250" font-size="20" fill="#374151" font-weight="bold">Lampe</text>
+        <line id="s1gate" x1="450" y1="405" x2="450" y2="475" stroke="#C0392B" stroke-width="6" stroke-dasharray="8 6"/>
+        <text x="450" y="505" font-size="20" fill="#C0392B" text-anchor="middle" font-weight="bold">Zählstelle</text>
+        <g id="s1el"></g>
+        <text x="450" y="45" font-size="16" fill="#6B7280" text-anchor="middle">Die Elektronen bewegen sich vom Minuspol durch die Lampe zum Pluspol.</text>
+      </svg>
+    </div>
+    <div class="card panel">
+      <h2>1. Stromkreis wählen</h2>
+      <div class="btns">
+        <button data-c="1" class="on">Stromkreis 1</button>
+        <button data-c="2">Stromkreis 2</button>
+      </div>
+      <h2>2. Zählen</h2>
+      <button id="s1start" class="start">Start: 10 Sekunden zählen</button>
+      <div class="timer" id="s1timer">10,0</div>
+      <div class="timerlbl">Sekunden</div>
+      <div class="status" id="s1status"></div>
+      <button id="s1reset" class="wide">Zurücksetzen</button>
+      <div class="counter">
+        <label><input type="checkbox" id="s1show"> Zähler anzeigen (zur Kontrolle)</label>
+        <div class="count" id="s1count">0</div>
+      </div>
+      <p class="hint">Die Elektronen fließen immer weiter. Gezählt wird nur, solange die Zeit läuft.</p>
+    </div>
+    <div class="card task">
+      <b>Aufgabe</b>
+      <ol>
+        <li>Wähle Stromkreis 1. Drücke auf Start und zähle, wie viele Elektronen in 10 Sekunden die Zählstelle überfahren.</li>
+        <li>Berechne, wie viele Elektronen in 1 Sekunde vorbeifließen.</li>
+        <li>Wiederhole das für Stromkreis 2. Vergleiche: In welchem Stromkreis leuchtet die Lampe heller?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 2: Wasserkreislauf ============================ -->
+<section id="t2">
+  <p class="intro">Ein Wasserkreislauf: Eine Pumpe treibt Wasser durch Rohre und ein Wasserrad.</p>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 920 590" aria-label="Wasserkreislauf mit Pumpe, Hahn, Wasserrad und Messgeräten">
+        <path d="M 300 150 L 300 80 L 750 80 L 750 440 L 300 440 L 300 330" fill="none" stroke="#475569" stroke-width="36" stroke-linejoin="round"/>
+        <path d="M 300 150 L 300 80 L 750 80 L 750 440 L 300 440 L 300 330" fill="none" stroke="#E0F2FE" stroke-width="26" stroke-linejoin="round"/>
+        <!-- Pumpe -->
+        <rect x="240" y="150" width="120" height="180" rx="16" fill="#334155"/>
+        <circle cx="300" cy="240" r="46" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+        <g id="s2imp" transform="translate(300,240)">
+          <path d="M0 -40 Q 14 -18 0 0 Q -14 -18 0 -40 Z" fill="#1E293B"/>
+          <path d="M0 -40 Q 14 -18 0 0 Q -14 -18 0 -40 Z" fill="#1E293B" transform="rotate(90)"/>
+          <path d="M0 -40 Q 14 -18 0 0 Q -14 -18 0 -40 Z" fill="#1E293B" transform="rotate(180)"/>
+          <path d="M0 -40 Q 14 -18 0 0 Q -14 -18 0 -40 Z" fill="#1E293B" transform="rotate(270)"/>
+          <circle r="8" fill="#E2E8F0"/>
+        </g>
+        <text x="380" y="245" font-size="20" fill="#334155" font-weight="bold">Pumpe</text>
+        <!-- Wasserrad -->
+        <g id="s2narrow" style="display:none">
+          <rect x="724" y="126" width="52" height="268" fill="#fff"/>
+          <polygon points="732,126 768,126 760,170 760,350 768,394 732,394 740,350 740,170" fill="#475569"/>
+          <polygon points="737,126 763,126 756,170 756,350 763,394 737,394 744,350 744,170" fill="#E0F2FE"/>
+        </g>
+        <rect id="s2wbg" x="712" y="205" width="76" height="110" fill="#fff"/>
+        <circle id="s2wheelc" cx="750" cy="260" r="48" fill="#F1F5F9" stroke="#475569" stroke-width="4"/>
+        <g id="s2wheel" transform="translate(750,260)"></g>
+        <text id="s2wlbl" x="685" y="266" font-size="20" fill="#334155" font-weight="bold" text-anchor="end">Wasserrad A</text>
+        <!-- Hahn -->
+        <rect x="490" y="56" width="60" height="48" rx="6" fill="#64748B"/>
+        <rect id="s2gate" x="512" y="60" width="16" height="40" fill="#E0F2FE"/>
+        <line id="s2handle" x1="520" y1="56" x2="520" y2="26" stroke="#B91C1C" stroke-width="10" stroke-linecap="round"/>
+        <text x="575" y="38" font-size="18" fill="#334155" font-weight="bold">Hahn</text>
+        <g id="s2el"></g>
+        <!-- Durchflussmesser -->
+        <circle cx="525" cy="440" r="34" fill="#fff" stroke="#334155" stroke-width="4"/>
+        <text x="525" y="449" font-size="22" text-anchor="middle" font-weight="bold" fill="#334155">L/s</text>
+        <rect x="445" y="482" width="160" height="40" rx="8" fill="#111827"/>
+        <text id="s2ftext" x="525" y="512" font-size="24" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,00 L/s</text>
+        <text x="525" y="545" font-size="15" text-anchor="middle" fill="#334155">Durchflussmesser (Wassermenge pro Sekunde)</text>
+        <!-- Druckmessgerät an drei Stellen -->
+        <g id="s2pm-pump">
+          <path d="M 240 175 L 120 175 L 120 215" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 240 305 L 120 305 L 120 265" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="120" cy="240" r="34" fill="#fff" stroke="#334155" stroke-width="4"/>
+          <text x="120" y="250" font-size="16" text-anchor="middle" font-weight="bold" fill="#334155">Druck</text>
+          <rect x="45" y="345" width="150" height="44" rx="8" fill="#111827"/>
+          <text class="s2ptext" x="120" y="377" font-size="26" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 bar</text>
+          <text x="120" y="410" font-size="15" text-anchor="middle" fill="#334155">Druckmessgerät</text>
+        </g>
+        <g id="s2pm-wheel" style="display:none">
+          <path d="M 769 210 L 850 210 L 850 225" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 769 312 L 850 312 L 850 295" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="769" cy="210" r="5" fill="#111827"/><circle cx="769" cy="312" r="5" fill="#111827"/>
+          <circle cx="850" cy="260" r="34" fill="#fff" stroke="#334155" stroke-width="4"/>
+          <text x="850" y="270" font-size="16" text-anchor="middle" font-weight="bold" fill="#334155">Druck</text>
+          <rect x="785" y="350" width="132" height="44" rx="8" fill="#111827"/>
+          <text class="s2ptext" x="851" y="381" font-size="24" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 bar</text>
+        </g>
+        <g id="s2pm-pipe" style="display:none">
+          <path d="M 600 100 L 600 130 L 621 130" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 700 100 L 700 130 L 679 130" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="600" cy="97" r="5" fill="#111827"/><circle cx="700" cy="97" r="5" fill="#111827"/>
+          <circle cx="650" cy="130" r="29" fill="#fff" stroke="#334155" stroke-width="4"/>
+          <text x="650" y="139" font-size="15" text-anchor="middle" font-weight="bold" fill="#334155">Druck</text>
+          <rect x="580" y="168" width="140" height="42" rx="8" fill="#111827"/>
+          <text class="s2ptext" x="650" y="197" font-size="24" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 bar</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card panel">
+      <h2>Pumpe</h2>
+      <div class="btns">
+        <button data-p="0">aus</button>
+        <button data-p="0.5">schwach</button>
+        <button data-p="1.5">mittel</button>
+        <button data-p="3">stark</button>
+      </div>
+      <h2>Hahn</h2>
+      <div class="btns">
+        <button data-h="1">offen</button>
+        <button data-h="0">zu</button>
+      </div>
+      <h2>Wasserrad</h2>
+      <div class="btns">
+        <button data-w="A">Rad A</button>
+        <button data-w="B">Rad B (enger)</button>
+      </div>
+      <h2>Druckmessgerät anschließen an …</h2>
+      <div class="btns three">
+        <button data-pm="pump">Pumpe</button>
+        <button data-pm="wheel">Wasserrad</button>
+        <button data-pm="pipe">Rohr</button>
+      </div>
+      <div class="legend">
+        <div><span class="dot" style="background:#0EA5E9"></span>Wasserteilchen</div>
+      </div>
+    </div>
+    <div class="card task">
+      <b>Aufgabe</b>
+      <ol>
+        <li>Hahn offen, Wasserrad A: Schalte die Pumpe von „aus“ bis „stark“. Beschreibe, was sich am Druckmessgerät, am Durchflussmesser, beim Wasser und beim Wasserrad verändert.</li>
+        <li>Pumpe „mittel“: Schließe das Druckmessgerät nacheinander an die Pumpe, an das Wasserrad und an ein Stück Rohr an. Wo gibt es einen Druckunterschied?</li>
+        <li>Dreh den Hahn zu. Was zeigen die Messgeräte jetzt? Was macht das Wasser?</li>
+        <li>Öffne den Hahn und tausche Wasserrad A gegen das engere Wasserrad B. Was ändert sich, was bleibt gleich?</li>
+      </ol>
+      <button id="cmpBtn" class="wide" style="font-size:16px;padding:10px;border-radius:10px;border:2px solid #1F4E79;background:#fff;color:#1F4E79;font-weight:bold;cursor:pointer;max-width:420px">Vergleich mit dem Stromkreis anzeigen</button>
+      <div id="cmpBox">
+        <table class="cmp">
+          <tr><th>Wasserkreislauf</th><th>Stromkreis</th></tr>
+          <tr><td>Pumpe</td><td>Batterie</td></tr>
+          <tr><td>Rohr</td><td>Leitung</td></tr>
+          <tr><td>Hahn</td><td>Schalter</td></tr>
+          <tr><td>Wasserrad</td><td>Lampe</td></tr>
+          <tr><td>Wasserteilchen</td><td>Elektronen</td></tr>
+          <tr><td>Druckunterschied</td><td>Spannung</td></tr>
+          <tr><td>Wassermenge pro Sekunde</td><td>Stromstärke</td></tr>
+          <tr><td>Druckmessgerät</td><td>Spannungsmessgerät</td></tr>
+          <tr><td>Durchflussmesser</td><td>Stromstärkemessgerät</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TAB 3: Spannung ============================ -->
+<section id="t3">
+  <p class="intro">Ist es im Stromkreis genauso wie im Wasserkreislauf? Überprüfe es.</p>
+  <div class="grid">
+    <div class="card">
+      <svg viewBox="0 0 920 590" aria-label="Stromkreis mit Batterie, Schalter, Lampe und zwei Messgeräten">
+        <defs><radialGradient id="glow3"><stop offset="0%" stop-color="#FDE047" stop-opacity="1"/><stop offset="100%" stop-color="#FDE047" stop-opacity="0"/></radialGradient></defs>
+        <path d="M 300 150 L 300 80 L 750 80 L 750 440 L 300 440 L 300 330" fill="none" stroke="#B45309" stroke-width="34" stroke-linejoin="round"/>
+        <path d="M 300 150 L 300 80 L 750 80 L 750 440 L 300 440 L 300 330" fill="none" stroke="#FCD9A5" stroke-width="26" stroke-linejoin="round"/>
+        <rect x="245" y="150" width="110" height="180" rx="12" fill="#374151"/>
+        <rect x="245" y="150" width="110" height="80" rx="12" fill="#C0392B"/>
+        <rect x="245" y="200" width="110" height="30" fill="#C0392B"/>
+        <g id="s3plus"></g><g id="s3minus"></g>
+        <text x="372" y="196" font-size="18" fill="#C0392B" font-weight="bold">Pluspol</text>
+        <text x="372" y="300" font-size="18" fill="#374151" font-weight="bold">Minuspol</text>
+        <circle id="s3glow" cx="750" cy="260" r="120" fill="url(#glow3)" opacity="0"/>
+        <rect x="725" y="215" width="50" height="90" fill="#fff"/>
+        <circle cx="750" cy="245" r="42" fill="#F3F4F6" stroke="#6B7280" stroke-width="3" id="s3bulb"/>
+        <path d="M 735 285 L 735 262 Q 750 232 765 262 L 765 285" fill="none" stroke="#6B7280" stroke-width="3"/>
+        <rect x="732" y="283" width="36" height="26" rx="4" fill="#9CA3AF"/>
+        <text id="s3lamplbl" x="690" y="255" font-size="20" fill="#374151" font-weight="bold" text-anchor="end">Lampe A</text>
+        <rect x="493" y="58" width="54" height="44" fill="#fff"/>
+        <circle cx="495" cy="80" r="7" fill="#374151"/><circle cx="545" cy="80" r="7" fill="#374151"/>
+        <line id="s3lever" x1="495" y1="80" x2="545" y2="80" stroke="#B45309" stroke-width="10" stroke-linecap="round"/>
+        <text x="520" y="38" font-size="18" fill="#374151" text-anchor="middle" font-weight="bold">Schalter</text>
+        <g id="s3el"></g>
+        <circle cx="525" cy="440" r="34" fill="#fff" stroke="#374151" stroke-width="4"/>
+        <text x="525" y="452" font-size="34" text-anchor="middle" font-weight="bold" fill="#374151">A</text>
+        <rect x="455" y="482" width="140" height="40" rx="8" fill="#111827"/>
+        <text id="s3atext" x="525" y="512" font-size="26" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,00 A</text>
+        <text x="525" y="545" font-size="15" text-anchor="middle" fill="#374151">Stromstärkemessgerät</text>
+        <g id="s3vm-bat">
+          <path d="M 245 175 L 120 175 L 120 215" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 245 305 L 120 305 L 120 265" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="120" cy="240" r="34" fill="#fff" stroke="#374151" stroke-width="4"/>
+          <text x="120" y="252" font-size="34" text-anchor="middle" font-weight="bold" fill="#374151">V</text>
+          <rect x="50" y="345" width="140" height="44" rx="8" fill="#111827"/>
+          <text class="s3vtext" x="120" y="377" font-size="28" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 V</text>
+          <text x="120" y="410" font-size="15" text-anchor="middle" fill="#374151">Spannungsmessgerät</text>
+        </g>
+        <g id="s3vm-lamp" style="display:none">
+          <path d="M 767 205 L 850 205 L 850 225" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 767 318 L 850 318 L 850 295" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="767" cy="205" r="5" fill="#111827"/><circle cx="767" cy="318" r="5" fill="#111827"/>
+          <circle cx="850" cy="260" r="34" fill="#fff" stroke="#374151" stroke-width="4"/>
+          <text x="850" y="272" font-size="34" text-anchor="middle" font-weight="bold" fill="#374151">V</text>
+          <rect x="790" y="350" width="122" height="44" rx="8" fill="#111827"/>
+          <text class="s3vtext" x="851" y="382" font-size="26" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 V</text>
+        </g>
+        <g id="s3vm-wire" style="display:none">
+          <path d="M 600 100 L 600 130 L 621 130" fill="none" stroke="#111827" stroke-width="4"/>
+          <path d="M 700 100 L 700 130 L 679 130" fill="none" stroke="#111827" stroke-width="4"/>
+          <circle cx="600" cy="97" r="5" fill="#111827"/><circle cx="700" cy="97" r="5" fill="#111827"/>
+          <circle cx="650" cy="130" r="29" fill="#fff" stroke="#374151" stroke-width="4"/>
+          <text x="650" y="141" font-size="30" text-anchor="middle" font-weight="bold" fill="#374151">V</text>
+          <rect x="585" y="168" width="130" height="42" rx="8" fill="#111827"/>
+          <text class="s3vtext" x="650" y="198" font-size="26" text-anchor="middle" fill="#4ADE80" font-family="Courier New, monospace" font-weight="bold">0,0 V</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card panel">
+      <h2>Spannung der Batterie</h2>
+      <div class="btns">
+        <button data-u="0">0 V</button>
+        <button data-u="1.5">1,5 V</button>
+        <button data-u="4.5">4,5 V</button>
+        <button data-u="9">9 V</button>
+      </div>
+      <h2>Schalter</h2>
+      <div class="btns">
+        <button data-sw="1">geschlossen</button>
+        <button data-sw="0">offen</button>
+      </div>
+      <h2>Lampe</h2>
+      <div class="btns">
+        <button data-l="A">Lampe A</button>
+        <button data-l="B">Lampe B</button>
+      </div>
+      <h2>Spannungsmessgerät anschließen an …</h2>
+      <div class="btns three">
+        <button data-vm="bat">Batterie</button>
+        <button data-vm="lamp">Lampe</button>
+        <button data-vm="wire">Leitung</button>
+      </div>
+      <div class="legend">
+        <div><span class="dot" style="background:#2563EB">−</span>Elektron</div>
+        <div><span class="dot" style="background:#C0392B">+</span>fehlendes Elektron</div>
+      </div>
+    </div>
+    <div class="card task">
+      <b>Aufgabe</b>
+      <ol>
+        <li>Schalter geschlossen, Lampe A: Erhöhe die Spannung von 0 V bis 9 V. Beschreibe, was sich an den Polen, bei den Elektronen, bei der Lampe und an beiden Messgeräten verändert.</li>
+        <li>Stelle 4,5 V ein. Schließe das Spannungsmessgerät nacheinander an die Batterie, an die Lampe und an ein Stück Leitung an. Wo gibt es eine Spannung?</li>
+        <li>Öffne den Schalter. Was zeigen die Messgeräte jetzt? Was machen die Elektronen?</li>
+        <li>Schließe den Schalter und tausche Lampe A gegen Lampe B. Was ändert sich, was bleibt gleich?</li>
+        <li>Erkläre mit deinen Beobachtungen den Unterschied zwischen Spannung und Stromstärke.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+const svgNS = "http://www.w3.org/2000/svg";
+const mod = (a, m) => ((a % m) + m) % m;
+// Streckenzug: Länge und Punkt bei Weglänge s (ohne getPointAtLength, funktioniert auch in ausgeblendeten Reitern)
+function polyline(pts) {
+  const seg = []; let L = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], l = Math.hypot(x2 - x1, y2 - y1);
+    seg.push({ x1, y1, x2, y2, l, s0: L }); L += l;
+  }
+  return { L, at(s) { for (const g of seg) if (s <= g.s0 + g.l) { const f = (s - g.s0) / g.l; return { x: g.x1 + f * (g.x2 - g.x1), y: g.y1 + f * (g.y2 - g.y1) }; } const g = seg[seg.length - 1]; return { x: g.x2, y: g.y2 }; } };
+}
+function particle(parent, sign, r = 11) {
+  const c = document.createElementNS(svgNS, "g");
+  const ci = document.createElementNS(svgNS, "circle");
+  ci.setAttribute("r", r); ci.setAttribute("fill", sign === "+" ? "#C0392B" : sign === "w" ? "#0EA5E9" : "#2563EB");
+  ci.setAttribute("stroke", "#fff"); ci.setAttribute("stroke-width", 2);
+  c.appendChild(ci);
+  if (sign !== "w") {
+    const t = document.createElementNS(svgNS, "text");
+    t.setAttribute("y", 6); t.setAttribute("font-size", 20); t.setAttribute("fill", "#fff");
+    t.setAttribute("text-anchor", "middle"); t.setAttribute("font-weight", "bold"); t.textContent = sign === "+" ? "+" : "−";
+    c.appendChild(t);
+  }
+  parent.appendChild(c); return c;
+}
+const setOn = (sel, attr, val) => document.querySelectorAll(sel).forEach(b => b.classList.toggle("on", b.dataset[attr] === val));
+
+// ---------------- Reiter ----------------
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+  S1.reset();
+});
+
+// ---------------- 1: Elektronen zählen ----------------
+const S1 = (function () {
+  const P = polyline([[150,150],[150,80],[750,80],[750,440],[150,440],[150,330]]);
+  const N = 30, sp = P.L / N, g = document.getElementById("s1el");
+  const sGate = 70 + 600 + 360 + 300;          // Lage der Zählstelle (x = 450 auf der unteren Leitung)
+  const circuits = { 1: { rate: 1.2, glow: 0.35, fill: "#FEF9C3" }, 2: { rate: 2.5, glow: 0.95, fill: "#FDE047" } };
+  const els = []; for (let i = 0; i < N; i++) els.push(particle(g, "-"));
+  let cur = 1, offset = 0, running = false, tStart = 0, count = 0;
+  const $ = id => document.getElementById(id);
+  function reset() {
+    running = false; count = 0; $("s1count").textContent = "0"; $("s1timer").textContent = "10,0";
+    $("s1status").textContent = ""; $("s1start").disabled = false;
+    offset = mod(-(sGate + sp / 2), sp);         // erstes Elektron eine halbe Taktzeit vor der Zählstelle → genau 10·Rate Durchgänge
+  }
+  function setC(k) { cur = k; setOn("button[data-c]", "c", String(k)); $("s1glow").setAttribute("opacity", circuits[k].glow); $("s1bulb").setAttribute("fill", circuits[k].fill); reset(); }
+  const pos = i => mod(i * sp - offset, P.L);
+  function step(now, dt) {
+    const before = els.map((_, i) => pos(i));
+    offset += circuits[cur].rate * sp * dt;
+    els.forEach((e, i) => {
+      const s = pos(i), p = P.at(s);
+      e.setAttribute("transform", `translate(${p.x},${p.y})`);
+      if (before[i] >= sGate && s < sGate && before[i] - s < P.L / 2) {
+        $("s1gate").setAttribute("stroke", "#F59E0B"); setTimeout(() => $("s1gate").setAttribute("stroke", "#C0392B"), 180);
+        if (running) { count++; $("s1count").textContent = count; }
+      }
+    });
+    if (running) {
+      const rest = Math.max(0, 10 - (now - tStart) / 1000);
+      $("s1timer").textContent = rest.toFixed(1).replace(".", ",");
+      if (rest <= 0) { running = false; $("s1status").textContent = "Zeit abgelaufen!"; $("s1start").disabled = false; }
+    }
+  }
+  document.querySelectorAll("button[data-c]").forEach(b => b.onclick = () => setC(+b.dataset.c));
+  $("s1reset").onclick = reset;
+  $("s1start").onclick = () => { reset(); running = true; tStart = performance.now(); $("s1start").disabled = true; $("s1status").textContent = "Zählen!"; };
+  $("s1show").onchange = e => $("s1count").style.display = e.target.checked ? "block" : "none";
+  setC(1);
+  return { step, reset };
+})();
+
+// ---------------- gemeinsame Logik für Tab 2 und 3 ----------------
+const PTS = [[300,150],[300,80],[750,80],[750,440],[300,440],[300,330]];
+const GAP_A = 263, GAP_B = 317;              // Lage von Hahn/Schalter auf der Leitung
+const HI_CLOSED = "M 750 308 L 750 440 L 300 440 L 300 330";
+const LO_CLOSED = "M 300 150 L 300 80 L 750 80 L 750 212";
+const HI_OPEN = "M 548 80 L 750 80 L 750 440 L 300 440 L 300 330";
+const LO_OPEN = "M 300 150 L 300 80 L 492 80";
+
+// ---------------- 2: Wasserkreislauf ----------------
+const S2 = (function () {
+  const P = polyline(PTS), N = 40, sp = P.L / N, g = document.getElementById("s2el");
+  const els = []; for (let i = 0; i < N; i++) els.push({ n: particle(g, "w", 7), ph: Math.random() * 6.28 });
+  const wheel = document.getElementById("s2wheel");
+  for (let k = 0; k < 8; k++) {
+    const r = document.createElementNS(svgNS, "rect");
+    r.setAttribute("x", -4); r.setAttribute("y", -44); r.setAttribute("width", 8); r.setAttribute("height", 32);
+    r.setAttribute("fill", "#B45309"); r.setAttribute("transform", `rotate(${k * 45})`); wheel.appendChild(r);
+  }
+  const hub = document.createElementNS(svgNS, "circle"); hub.setAttribute("r", 10); hub.setAttribute("fill", "#475569"); wheel.appendChild(hub);
+  const R = { A: 5, B: 15 };
+  let p = "0", H = "1", W = "A", PM = "pump", offset = 0, ang = 0, angP = 0;
+  const flow = () => H === "1" ? parseFloat(p) / R[W] : 0;
+  function update() {
+    setOn("button[data-p]", "p", p); setOn("button[data-h]", "h", H); setOn("button[data-w]", "w", W); setOn("button[data-pm]", "pm", PM);
+    const pv = parseFloat(p);
+    let dp = PM === "pump" ? pv : PM === "wheel" ? (H === "1" ? pv : 0) : 0;
+    ["pump", "wheel", "pipe"].forEach(k => document.getElementById("s2pm-" + k).style.display = k === PM ? "" : "none");
+    document.querySelectorAll(".s2ptext").forEach(t => t.textContent = dp.toFixed(1).replace(".", ",") + " bar");
+    document.getElementById("s2ftext").textContent = flow().toFixed(2).replace(".", ",") + " L/s";
+    document.getElementById("s2wlbl").textContent = "Wasserrad " + W;
+    document.getElementById("s2narrow").style.display = W === "B" ? "" : "none";
+    document.getElementById("s2wheelc").setAttribute("r", W === "B" ? 32 : 48);
+    document.getElementById("s2wbg").setAttribute("opacity", W === "B" ? 0 : 1);
+    document.getElementById("s2gate").setAttribute("fill", H === "1" ? "#E0F2FE" : "#475569");
+    const hd = document.getElementById("s2handle");
+    if (H === "1") { hd.setAttribute("x2", 520); hd.setAttribute("y2", 26); } else { hd.setAttribute("x2", 552); hd.setAttribute("y2", 56); }
+  }
+  function step(now, dt) {
+    const f = flow();
+    offset += f * 350 * dt; ang -= f * 400 * dt; angP += (parseFloat(p) > 0 ? 120 + parseFloat(p) * 60 : 0) * dt;
+    wheel.setAttribute("transform", `translate(750,260) rotate(${ang}) scale(${W === "B" ? 0.66 : 1})`);
+    document.getElementById("s2imp").setAttribute("transform", `translate(300,240) rotate(${angP})`);
+    const t = now / 1000;
+    els.forEach((e, i) => {
+      const s = mod(i * sp - offset + 4 * Math.sin(2.7 * t + e.ph), P.L), q = P.at(s);
+      e.n.setAttribute("transform", `translate(${q.x + 3 * Math.sin(3.3 * t + e.ph)},${q.y + 3 * Math.cos(2.9 * t + e.ph)})`);
+      e.n.setAttribute("opacity", (H === "0" && s > GAP_A + 8 && s < GAP_B - 8) ? 0 : 1);
+      e.n.firstChild.setAttribute("r", (W === "B" && s > 566 && s < 834) ? 4.5 : 7);   // im engen Rohr kleiner zeichnen
+    });
+  }
+  document.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => { p = b.dataset.p; update(); });
+  document.querySelectorAll("button[data-h]").forEach(b => b.onclick = () => { H = b.dataset.h; update(); });
+  document.querySelectorAll("button[data-w]").forEach(b => b.onclick = () => { W = b.dataset.w; update(); });
+  document.querySelectorAll("button[data-pm]").forEach(b => b.onclick = () => { PM = b.dataset.pm; update(); });
+  document.getElementById("cmpBtn").onclick = () => {
+    const box = document.getElementById("cmpBox"), on = box.style.display === "block";
+    box.style.display = on ? "none" : "block";
+    document.getElementById("cmpBtn").textContent = on ? "Vergleich mit dem Stromkreis anzeigen" : "Vergleich ausblenden";
+  };
+  update();
+  return { step };
+})();
+
+// ---------------- 3: Spannung und Stromstärke im Stromkreis ----------------
+const S3 = (function () {
+  const P = polyline(PTS), N = 28, sp = P.L / N, g = document.getElementById("s3el");
+  const els = []; for (let i = 0; i < N; i++) els.push({ n: particle(g, "-"), ph: Math.random() * 6.28, ph2: Math.random() * 6.28 });
+  const plusG = document.getElementById("s3plus"), minusG = document.getElementById("s3minus");
+  const plusSlots = [], minusSlots = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { plusSlots.push([267 + c * 22, 166 + r * 22]); minusSlots.push([267 + c * 22, 270 + r * 22]); }
+  const levels = { "0": 0, "1.5": 2, "4.5": 6, "9": 12 };
+  const Rl = { A: 15, B: 45 };          // Modell: Lampe B lässt bei gleicher Spannung weniger Elektronen pro Sekunde durch
+  let U = "0", SW = "1", LA = "A", VM = "bat", offset = 0;
+  const I = () => SW === "1" ? parseFloat(U) / Rl[LA] : 0;
+  function put(parent, xy, sign) { const n = particle(parent, sign); n.setAttribute("transform", `translate(${xy[0]},${xy[1]})`); }
+  function update() {
+    setOn("button[data-u]", "u", U); setOn("button[data-sw]", "sw", SW); setOn("button[data-l]", "l", LA); setOn("button[data-vm]", "vm", VM);
+    const u = parseFloat(U), i = I();
+    const uv = VM === "bat" ? u : VM === "lamp" ? (SW === "1" ? u : 0) : 0;
+    ["bat", "lamp", "wire"].forEach(k => document.getElementById("s3vm-" + k).style.display = k === VM ? "" : "none");
+    document.querySelectorAll(".s3vtext").forEach(t => t.textContent = uv.toFixed(1).replace(".", ",") + " V");
+    document.getElementById("s3atext").textContent = i.toFixed(2).replace(".", ",") + " A";
+    document.getElementById("s3lamplbl").textContent = "Lampe " + LA;
+    plusG.innerHTML = ""; minusG.innerHTML = "";
+    for (let k = 0; k < levels[U]; k++) { put(plusG, plusSlots[k], "+"); put(minusG, minusSlots[k], "-"); }
+    const gl = Math.min(1, i / 0.6);
+    document.getElementById("s3glow").setAttribute("opacity", gl);
+    document.getElementById("s3bulb").setAttribute("fill", gl === 0 ? "#F3F4F6" : gl < 0.3 ? "#FEF9C3" : gl < 0.7 ? "#FEF08A" : "#FDE047");
+    const lev = document.getElementById("s3lever");
+    if (SW === "1") { lev.setAttribute("x2", 545); lev.setAttribute("y2", 80); } else { lev.setAttribute("x2", 533); lev.setAttribute("y2", 46); }
+  }
+  function step(now, dt) {
+    offset += I() * 350 * dt;            // Elektronen: vom Minuspol durch die Lampe zum Pluspol
+    const t = now / 1000;
+    els.forEach((e, k) => {
+      const s = mod(k * sp - offset + 6 * Math.sin(3.1 * t + e.ph), P.L), q = P.at(s);
+      e.n.setAttribute("transform", `translate(${q.x + 3 * Math.sin(4.3 * t + e.ph2)},${q.y + 3 * Math.cos(3.7 * t + e.ph)})`);
+      e.n.setAttribute("opacity", (SW === "0" && s > GAP_A && s < GAP_B) ? 0 : 1);
+    });
+  }
+  document.querySelectorAll("button[data-u]").forEach(b => b.onclick = () => { U = b.dataset.u; update(); });
+  document.querySelectorAll("button[data-sw]").forEach(b => b.onclick = () => { SW = b.dataset.sw; update(); });
+  document.querySelectorAll("button[data-l]").forEach(b => b.onclick = () => { LA = b.dataset.l; update(); });
+  document.querySelectorAll("button[data-vm]").forEach(b => b.onclick = () => { VM = b.dataset.vm; update(); });
+  update();
+  return { step };
+})();
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  S1.step(now, dt); S2.step(now, dt); S3.step(now, dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
