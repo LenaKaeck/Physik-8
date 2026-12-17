@@ -22,13 +22,14 @@ main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:10px 16p
 .card button.show{background:#166534;color:#fff}.card button.minus{border-color:#B91C1C;color:#B91C1C}.card .award{display:none;margin-top:6px}
 .card .award .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 #clip{position:fixed;right:14px;bottom:14px;z-index:4;width:52px;height:52px;border-radius:12px;border:2px solid #CA8A04;background:#FEF3C7;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #CA8A04;transition:transform .1s}#clip:hover{transform:translateY(-2px) rotate(-4deg)}
+#fs{position:fixed;right:76px;bottom:14px;z-index:4;width:52px;height:52px;border-radius:12px;border:2px solid #CA8A04;background:#FEF3C7;color:#7F1D1D;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #CA8A04;transition:transform .1s}#fs:hover{transform:translateY(-2px)}
 #qlist{position:fixed;inset:0;background:rgba(2,20,10,.85);display:none;align-items:center;justify-content:center;z-index:6}
 .sheet{background:#FEF3C7;color:#111827;border-radius:14px;max-width:900px;width:92%;max-height:88vh;overflow:auto;padding:22px 28px;box-shadow:0 10px 40px rgba(0,0,0,.5);border-top:16px solid #78350F}
 .sheet h2{margin:0 0 10px;color:#7F1D1D}.sheet h3{margin:16px 0 6px;color:#B91C1C;border-bottom:2px dashed #CA8A04}
 .sheet ol{margin:0;padding-left:26px}.sheet li{margin:6px 0;line-height:1.4}.sheet details{margin-top:3px;color:#166534}.sheet summary{cursor:pointer;font-size:14px}
 .sheet .x{float:right;font-size:17px;padding:6px 12px;border-radius:8px;border:2px solid #7F1D1D;background:#fff;color:#7F1D1D;font-weight:bold;cursor:pointer}
 </style></head><body><canvas id="snow"></canvas>
-<button id="clip" title="Alle Fragen ansehen">📋</button>
+<button id="clip" title="Alle Fragen ansehen">📋</button><button id="fs" title="Vollbild">⛶</button>
 <div id="qlist"><div class="sheet"><button class="x" id="qx">Schließen</button><h2>📋 Alle Fragen</h2><div id="qbody"></div></div></div>
 <header><h1>🎄 Weihnachts-<span>Jeopardy</span> 🎄</h1><div class="sub">Physik 8a · Ladung · Feld · Leiter · Strom &amp; Spannung</div></header>
 <main><div class="board" id="board"></div><div class="teams" id="teams"></div>
@@ -60,6 +61,9 @@ function finish(){done[cur.ci+'_'+cur.r]=1;save();closeM();renderBoard();renderT
 function closeM(){document.getElementById('modal').style.display='none'}
 document.getElementById('showA').onclick=()=>{document.getElementById('mA').style.display='block';document.getElementById('award').style.display='block';document.getElementById('showA').style.display='none'};
 document.getElementById('close').onclick=closeM;document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeL()}});
+document.getElementById('fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{document.getElementById('fs').textContent=document.fullscreenElement?'✕':'⛶'});
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test(e.target.tagName))document.getElementById('fs').click()});
 function closeL(){document.getElementById('qlist').style.display='none'}
 document.getElementById('clip').onclick=()=>{document.getElementById('qbody').innerHTML=DATA.map(c=>`<h3>${c.cat}</h3><ol>${c.qs.map((q,i)=>`<li><b>${(i+1)*100}:</b> ${q.q}<details><summary>Lösung</summary>${q.a}</details></li>`).join('')}</ol>`).join('');document.getElementById('qlist').style.display='flex'};
 document.getElementById('qx').onclick=closeL;document.getElementById('qlist').onclick=e=>{if(e.target.id==='qlist')closeL()};
