@@ -23,6 +23,15 @@ main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:10px 16p
 .card .award .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 #clip{position:fixed;right:14px;bottom:14px;z-index:4;width:52px;height:52px;border-radius:12px;border:2px solid #CA8A04;background:#FEF3C7;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #CA8A04;transition:transform .1s}#clip:hover{transform:translateY(-2px) rotate(-4deg)}
 #fs{position:fixed;right:76px;bottom:14px;z-index:4;width:52px;height:52px;border-radius:12px;border:2px solid #CA8A04;background:#FEF3C7;color:#7F1D1D;font-size:28px;cursor:pointer;box-shadow:0 4px 0 #CA8A04;transition:transform .1s}#fs:hover{transform:translateY(-2px)}
+html:fullscreen body,body:fullscreen{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+html:fullscreen header{padding:6px 10px 0;flex:none}html:fullscreen h1{font-size:clamp(20px,3.6vh,38px)}html:fullscreen .sub{font-size:clamp(11px,1.8vh,16px)}
+html:fullscreen main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:6px 16px 8px}
+html:fullscreen .board{flex:1;min-height:0;gap:8px;grid-template-rows:auto repeat(5,minmax(0,1fr))}
+html:fullscreen .cat{min-height:0;padding:6px;font-size:clamp(13px,2.4vh,22px)}
+html:fullscreen .tile{padding:0;font-size:clamp(20px,5vh,44px);min-height:0}
+html:fullscreen .teams{flex:none;margin:8px 0 2px;gap:8px}html:fullscreen .team{padding:3px 12px}html:fullscreen .team input{font-size:clamp(13px,2.2vh,18px)}html:fullscreen .score{font-size:clamp(20px,3.6vh,34px)}
+html:fullscreen .ctrl{flex:none;margin:2px 0 0}html:fullscreen .ctrl button{padding:4px 12px;font-size:clamp(12px,1.9vh,15px)}
+html:fullscreen #clip,html:fullscreen #fs{width:44px;height:44px;font-size:22px;bottom:8px}html:fullscreen #fs{right:66px}html:fullscreen #clip{right:10px}
 #qlist{position:fixed;inset:0;background:rgba(2,20,10,.85);display:none;align-items:center;justify-content:center;z-index:6}
 .sheet{background:#FEF3C7;color:#111827;border-radius:14px;max-width:900px;width:92%;max-height:88vh;overflow:auto;padding:22px 28px;box-shadow:0 10px 40px rgba(0,0,0,.5);border-top:16px solid #78350F}
 .sheet h2{margin:0 0 10px;color:#7F1D1D}.sheet h3{margin:16px 0 6px;color:#B91C1C;border-bottom:2px dashed #CA8A04}
